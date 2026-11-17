@@ -15,7 +15,7 @@ Every balancing round must record the following. The concrete file format is ope
 | Agent commit | Exact `industrial-merchant-agent-lab` commit hash |
 | Agents | Agent names and agent parameters |
 | Seed list | Every seed used, fixed before running |
-| Results | Raw or summarized per-seed outputs |
+| Results | Raw or summarized per-seed outputs, including the net worth breakdown (cash, cargo valuation, house, car, ship, debt) |
 | Summary | Key statistics per validation area |
 | Rationale | Reasoning behind the proposed change |
 | Decision | Proposed parameter change for the next round, or "accept" |

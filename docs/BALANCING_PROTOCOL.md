@@ -12,12 +12,18 @@
 | Ship | Are upgrade costs and capacities worth it, and at the right time? |
 | Bank | Do interest rates make loans meaningful but not free money? |
 | Insurance | Are premiums, accident rates, and compensation fair and meaningful? |
-| House exploit | Can repeated house buy/sell become a profit strategy? (must not) |
+| House exploit | Can repeated house buy/sell become a profit strategy? (must not) With the confirmed rule (value revealed only after an irreversible commit, ±20% range), expected gain per cycle should be ≈ 0 if the distribution within the range is symmetric (main repo `OP-HOUSE-03`); verify the variance does not make it attractive to risk-seeking agents. |
 | Starting cash and outcomes | Is the starting cash appropriate, and what is the final net worth distribution? |
+| Sell-back inventory | Player sales add to local inventory for the rest of the day. Check this does not enable same-day loops (e.g. selling into a thin market to unlock later buys) that distort outcomes. |
+| Per-pair market coefficients | With `K` per (country, commodity), check that cross-country spreads are neither too flat (no arbitrage) nor dominated by one pair. |
+| Information constraint | Compare standard agents (current-country prices + dated observations only) with oracle agents that see all countries' current prices, to measure the value of the visibility rule. |
+| Final cargo valuation | Cargo is valued at the unweighted Day 60 mean across trading countries. Measure the Day-60 buy-and-hold gap (buy below the mean on Day 60, hold, valued at the mean) and how much of `N` comes from unsold cargo (main repo `OP-EVAL-04`). |
 
 ## 2. Parameters Under Test
 
 The parameter set is defined by the open items marked **Balance** in `industrial-merchant/docs/OPEN_PARAMETERS.md`. This lab never invents rules; it only tunes values the main spec leaves open, and proposes design changes as recommendations.
+
+Items listed as **Resolved** in the main repo (e.g. `OP-ECON-05`, `OP-ECON-10`, `OP-EVAL-01`, `OP-GAME-03`, `OP-GAME-08`, `OP-HOUSE-04`, `OP-HOUSE-05`) are fixed rules. Experiments must not vary them. If results suggest one should change, record a recommendation; the change itself is a spec revision in the main repo.
 
 ## 3. Round Procedure
 
