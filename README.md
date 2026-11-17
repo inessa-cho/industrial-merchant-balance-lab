@@ -14,8 +14,8 @@ Monte Carlo economic simulation and balance tuning for **Industrial Merchant**, 
 
 ## Relationship to other repositories
 
-- Uses the engine from `industrial-merchant` at a pinned version or commit. Does **not** re-implement the economic engine.
-- Uses agents from `industrial-merchant-agent-lab` at a pinned commit.
+- Uses the engine from `industrial-merchant` pinned to an exact Git commit hash. Does **not** re-implement the economic engine.
+- Uses agents from `industrial-merchant-agent-lab` pinned to an exact Git commit hash, recorded whenever agents are used.
 - Recommended parameters are applied to `industrial-merchant` configuration by an explicit change that cites the round ID.
 
 ## Documentation

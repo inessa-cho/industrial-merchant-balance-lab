@@ -9,7 +9,7 @@
 
 Blocked until the headless engine (`industrial-merchant`) and baseline agents (`industrial-merchant-agent-lab`) exist.
 
-- Pin engine and agent commits
+- Pin exact engine and agent commit hashes
 - Monte Carlo runner across seed lists
 - Record writer following `EXPERIMENT_RECORD_FORMAT.md`
 
