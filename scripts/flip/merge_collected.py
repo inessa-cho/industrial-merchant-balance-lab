@@ -42,14 +42,19 @@ def main():
         problems = bad + ([] if sha(snap) == summ["snapshot"]["sha256"] else ["adapter snapshot sha256 mismatch"])
         if summ["plan_id"] != plan:
             problems.append(f"plan {summ['plan_id']} != {plan}")
-        shard = Store(snap)
+        if problems:                      # never open a file that failed verification
+            report.append({"result": str(rd), "merged": False, "problems": problems})
+            continue
+        shard = Store(snap, readonly=True)
         problems += shard.integrity()
         shard_counts = shard.counts()
         shard.close()
         if problems:
             report.append({"result": str(rd), "merged": False, "problems": problems})
             continue
+        before = sha(snap)
         added = st.merge_from(snap)
+        assert sha(snap) == before, "merge modified the collected snapshot"
         report.append({"result": str(rd), "merged": True, "added": added, "shard_terminal": shard_counts["completed"] + shard_counts["incomplete"] + shard_counts["failed"],
                        "device_counts_at_snapshot": summ["counts"], "job_seconds": summ["seconds"], "workers": summ["workers"]})
     c = st.counts()

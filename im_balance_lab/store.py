@@ -35,8 +35,11 @@ class StoreError(RuntimeError):
 
 
 class Store:
-    def __init__(self, path):
+    def __init__(self, path, readonly=False):
         self.path = Path(path)
+        if readonly:   # never modifies the file (collected snapshots must keep their verified sha256)
+            self.db = sqlite3.connect(f"file:{self.path}?mode=ro", uri=True, timeout=30, isolation_level=None)
+            return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(str(self.path), timeout=30, isolation_level=None)
         self.db.execute("PRAGMA journal_mode=WAL")
@@ -181,7 +184,7 @@ class Store:
     # ------------------------------------------------------------------ merge (partition shards)
     def merge_from(self, other_path):
         """Copy terminal runs from a shard store with the same plan. Identical runs are skipped; conflicting results refused."""
-        other = Store(other_path)
+        other = Store(other_path, readonly=True)
         try:
             if other.get_meta("plan_id") != self.get_meta("plan_id"):
                 raise StoreError("shard belongs to a different plan")

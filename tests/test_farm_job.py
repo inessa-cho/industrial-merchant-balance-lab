@@ -52,7 +52,7 @@ class TestFarmJob(unittest.TestCase):
         out = self.t / "job/out.tmp"
         summ = json.loads((out / "im_job_summary.json").read_text())
         self.assertEqual(summ["integrity"], "ok")
-        import hashlib
+        import hashlib, shutil
         self.assertEqual(hashlib.sha256((out / "state.sqlite").read_bytes()).hexdigest(), summ["snapshot"]["sha256"])
         p = self.progress()
         self.assertEqual((p["phase"], p["units_total"]), ("completed", 24))
@@ -65,17 +65,18 @@ class TestFarmJob(unittest.TestCase):
         E.execute(ref)
         main = ST.Store(self.t / "merged.sqlite")
         main.init_plan(sp, S.build_plan(sp))
+        before = hashlib.sha256((out / "state.sqlite").read_bytes()).hexdigest()
         main.merge_from(out / "state.sqlite")
+        self.assertEqual(hashlib.sha256((out / "state.sqlite").read_bytes()).hexdigest(), before)   # sources opened read-only
         self.assertEqual(results(main), results(ref))         # snapshot delivered via merge = uninterrupted reference
         # Mac-side helper on a farm-style result directory (out/ + result.json with sha256)
-        import shutil, hashlib
         rd = self.t / "collected/job1"
         shutil.copytree(out, rd / "out")
         files = [{"path": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()} for f in sorted((rd / "out").iterdir())]
         (rd / "result.json").write_text(json.dumps({"files": files}))
         m = subprocess.run([sys.executable, str(ROOT / "scripts/flip/merge_collected.py"), str(self.spec), str(rd), "--state", str(self.t / "mac")],
                            cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(m.returncode, 0, m.stderr[-2000:])
+        self.assertEqual(m.returncode, 0, m.stdout[-3000:] + m.stderr[-2000:])
         rep = json.loads(m.stdout)
         self.assertEqual((rep["mac_counts"]["completed"], rep["device_cleanup_safe"]), (24, True))
         self.assertTrue(json.loads(subprocess.run([sys.executable, str(ROOT / "scripts/flip/merge_collected.py"), str(self.spec), str(rd),
