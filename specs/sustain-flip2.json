@@ -1,0 +1,36 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "sustain-flip2",
+ "version": 1,
+ "kind": "smoke",
+ "question": {
+  "refs": [],
+  "text": "Flip-2 sustained-operation test (infrastructure only, not a balancing round): throughput, temperature, memory and storage over up to 60 minutes."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline"
+ },
+ "design": {
+  "method": "baseline"
+ },
+ "agents": "all",
+ "seeds": {
+  "set": "exploratory",
+  "count": 300,
+  "offset": 8200
+ },
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "limits": {
+  "max_games": 4500,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ },
+ "notes": "Bounded by the job's --max-seconds; 4,500 planned games (300 reserved exploratory seeds 9200-9499 x 15) is an upper bound, not a target."
+}
