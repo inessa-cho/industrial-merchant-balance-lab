@@ -90,7 +90,8 @@ def _seeds(spec):
     start = lo + spec["seeds"].get("offset", 0)
     seeds = list(range(start, start + spec["seeds"]["count"]))
     if seeds[-1] > hi:
-        raise SpecError(f"seed set {spec['seeds']['set']} has only {hi - lo + 1} seeds")
+        raise SpecError(f"seed set {spec['seeds']['set']} ({lo}..{hi}, {hi - lo + 1} seeds) cannot supply offset "
+                        f"{spec['seeds'].get('offset', 0)} + count {spec['seeds']['count']}")
     return seeds
 
 

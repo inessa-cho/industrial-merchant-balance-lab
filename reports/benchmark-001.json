@@ -1,0 +1,44 @@
+{
+ "balance_lab_version": "0.1.0",
+ "python": "3.15.2",
+ "machine": "arm64",
+ "deps_load_and_verify_ms": 112.4,
+ "plan_build": {
+  "smoke-001.json": {
+   "games": 360,
+   "sets": 4,
+   "seconds": 0.048
+  },
+  "baseline-characterization.json": {
+   "games": 3000,
+   "sets": 1,
+   "seconds": 0.065
+  },
+  "op-bal-07-ship-upgrades.json": {
+   "games": 4320,
+   "sets": 9,
+   "seconds": 0.179
+  },
+  "search-001-random.json": {
+   "games": 8610,
+   "sets": 41,
+   "seconds": 0.514
+  }
+ },
+ "per_game_seconds": {
+  "agent_lab_only": 0.1315,
+  "with_run_instrument": 0.1349,
+  "instrument_overhead_pct": 2.6
+ },
+ "economy_probe_seconds": 0.04,
+ "executor": {
+  "games": 80,
+  "store_init_s": 0.014,
+  "seconds_per_game": 0.1334,
+  "harness_overhead_vs_instrumented_pct": -1.1,
+  "aggregate_and_evaluate_s": 0.151,
+  "sqlite_bytes_per_game": 8602,
+  "sqlite_commit_ms": 0.004
+ },
+ "process_max_rss_mib": 36.5
+}

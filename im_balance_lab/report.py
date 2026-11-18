@@ -15,6 +15,7 @@ def atomic_write(path, text):
         f.write(text)
         f.flush()
         os.fsync(f.fileno())
+    os.chmod(tmp, 0o644)
     os.replace(tmp, path)
 
 
