@@ -1,0 +1,369 @@
+{
+ "agents": [
+  {
+   "config": {
+    "upgrade_policy": "never"
+   },
+   "label": "arbitrage__never",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "arbitrage__eager",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "arbitrage__pb1",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_payback": 3.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "arbitrage__pb3",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 1.0
+   },
+   "label": "arbitrage__wc",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_policy": "never"
+   },
+   "label": "news__never",
+   "name": "news"
+  },
+  {
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "news__eager",
+   "name": "news"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "news__pb1",
+   "name": "news"
+  },
+  {
+   "config": {
+    "upgrade_payback": 3.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "news__pb3",
+   "name": "news"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 1.0
+   },
+   "label": "news__wc",
+   "name": "news"
+  },
+  {
+   "config": {
+    "upgrade_policy": "never"
+   },
+   "label": "inventory_optimizer__never",
+   "name": "inventory_optimizer"
+  },
+  {
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "inventory_optimizer__eager",
+   "name": "inventory_optimizer"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "inventory_optimizer__pb1",
+   "name": "inventory_optimizer"
+  },
+  {
+   "config": {
+    "upgrade_payback": 3.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "inventory_optimizer__pb3",
+   "name": "inventory_optimizer"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 1.0
+   },
+   "label": "inventory_optimizer__wc",
+   "name": "inventory_optimizer"
+  },
+  {
+   "config": {
+    "upgrade_policy": "never"
+   },
+   "label": "route_optimizer__never",
+   "name": "route_optimizer"
+  },
+  {
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "route_optimizer__eager",
+   "name": "route_optimizer"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "route_optimizer__pb1",
+   "name": "route_optimizer"
+  },
+  {
+   "config": {
+    "upgrade_payback": 3.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "route_optimizer__pb3",
+   "name": "route_optimizer"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 1.0
+   },
+   "label": "route_optimizer__wc",
+   "name": "route_optimizer"
+  },
+  {
+   "config": {
+    "upgrade_policy": "never"
+   },
+   "label": "hybrid__never",
+   "name": "hybrid"
+  },
+  {
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "hybrid__eager",
+   "name": "hybrid"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "hybrid__pb1",
+   "name": "hybrid"
+  },
+  {
+   "config": {
+    "upgrade_payback": 3.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "hybrid__pb3",
+   "name": "hybrid"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 1.0
+   },
+   "label": "hybrid__wc",
+   "name": "hybrid"
+  }
+ ],
+ "balance_lab_commit": "4b366b2dbc33f9bc921fc85a31a764c980074309",
+ "balance_lab_version": "0.1.0",
+ "counts": {
+  "completed": 2600,
+  "error": 0,
+  "failed": 0,
+  "incomplete": 0,
+  "planned": 0,
+  "running": 0,
+  "total": 2600
+ },
+ "deps": {
+  "agent_lab": {
+   "commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38",
+   "record_schema_version": "1.0",
+   "source_fingerprint": "cad0ccbac8a00448417e1513c1480083cc834091a7132aeef915e7228f61c6e0",
+   "version": "0.1.0"
+  },
+  "engine": {
+   "commit": "6cecf127da334d58f899dff865d5860c98337513",
+   "rng": "im-rng-1",
+   "source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+   "version": "0.3.0"
+  },
+  "platform": "Darwin-arm64",
+  "python": "3.15.2"
+ },
+ "experiment_id": "r002-a1-upgrade-policy",
+ "parameter_sets": [
+  {
+   "config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+   "name": "baseline",
+   "overrides": {},
+   "raw_overrides": {},
+   "values": {}
+  }
+ ],
+ "plan_id": "p-5cc5c416b8c79574a792fca2",
+ "question": {
+  "refs": [
+   "OP-BAL-07",
+   "OP-EVAL-02",
+   "OP-SHIP-01"
+  ],
+  "text": "Separate trading logic from ship-upgrade policy: five trading logics x {never, eager, payback 1.0, payback 3.0, payback 1.0 with working-capital reserve = starting cash}."
+ },
+ "question_definitions": {
+  "OP-BAL-07": "Ship upgrade credit and capital compounding. After the OP-SHIP-05 credit rule (engine 0.2.0), the reference seed-0 scripted game rose from 24,201 to 515,866 final net worth; the first divergence was the Day 5 upgrade credit (2,952). This is not necessarily a defect, and one seed is not evidence of imbalance. Investigate early upgrade timing, capital accumulation and reinvestment, growth in trading volume, whether early upgrades create dominant strategies, the net worth distribution across many seeds, and sensitivity to ship prices, capacities and starting capital. The rule and its numbers stay unchanged in this phase.",
+  "OP-EVAL-02": "Starting cash",
+  "OP-SHIP-01": "Tier count and cargo capacity per tier"
+ },
+ "rejected_sets": [],
+ "seeds": [
+  2000,
+  2001,
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026,
+  2027,
+  2028,
+  2029,
+  2030,
+  2031,
+  2032,
+  2033,
+  2034,
+  2035,
+  2036,
+  2037,
+  2038,
+  2039,
+  2040,
+  2041,
+  2042,
+  2043,
+  2044,
+  2045,
+  2046,
+  2047,
+  2048,
+  2049,
+  2050,
+  2051,
+  2052,
+  2053,
+  2054,
+  2055,
+  2056,
+  2057,
+  2058,
+  2059,
+  2060,
+  2061,
+  2062,
+  2063,
+  2064,
+  2065,
+  2066,
+  2067,
+  2068,
+  2069,
+  2070,
+  2071,
+  2072,
+  2073,
+  2074,
+  2075,
+  2076,
+  2077,
+  2078,
+  2079,
+  2080,
+  2081,
+  2082,
+  2083,
+  2084,
+  2085,
+  2086,
+  2087,
+  2088,
+  2089,
+  2090,
+  2091,
+  2092,
+  2093,
+  2094,
+  2095,
+  2096,
+  2097,
+  2098,
+  2099
+ ],
+ "spec_version": 1
+}

@@ -1,0 +1,7 @@
+set,values,viable_strategies,best_to_second_median_ratio,experienced_to_inexperienced_ratio,first_upgrade_day_median,tier1_profit_share,severe_setback_share,commodity_effective_number,country_effective_number,upper_bound_saturation,provisional_pass,checks,pareto
+baseline,{},8,1.0,,1.0,0.4418,0.0,9.0489,3.5519,,6,7,True
+moderate,"{""ship.t1.capacity"": 40, ""ship.t2.capacity"": 70, ""ship.t3.capacity"": 120, ""ship.t4.capacity"": 200}",8,1.0,,1.0,0.4502,0.0,8.4944,3.5583,,6,7,False
+linear,"{""ship.t1.capacity"": 40, ""ship.t2.capacity"": 80, ""ship.t3.capacity"": 120, ""ship.t4.capacity"": 160}",8,1.0,,1.0,0.4609,0.0,8.2865,3.5609,,6,7,False
+diminishing,"{""ship.t1.capacity"": 40, ""ship.t2.capacity"": 65, ""ship.t3.capacity"": 85, ""ship.t4.capacity"": 100}",8,1.0482,,1.0,0.4909,0.0,7.521,3.6038,,6,7,False
+top_trimmed,"{""ship.t1.capacity"": 40, ""ship.t2.capacity"": 80, ""ship.t3.capacity"": 160, ""ship.t4.capacity"": 200}",8,1.0,,1.0,0.4554,0.0,8.6267,3.5687,,6,7,False
+geometric_1_5,"{""ship.t1.capacity"": 40, ""ship.t2.capacity"": 60, ""ship.t3.capacity"": 90, ""ship.t4.capacity"": 135}",8,1.0,,1.0,0.4596,0.0,7.933,3.5668,,6,7,False

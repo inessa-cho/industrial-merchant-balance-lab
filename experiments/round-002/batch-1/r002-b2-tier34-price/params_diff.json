@@ -1,0 +1,14 @@
+{
+ "t34_price_x0.5": {
+  "ship.t3.price": 13000,
+  "ship.t4.price": 35000
+ },
+ "t34_price_x2": {
+  "ship.t3.price": 52000,
+  "ship.t4.price": 140000
+ },
+ "t34_price_x4": {
+  "ship.t3.price": 104000,
+  "ship.t4.price": 280000
+ }
+}

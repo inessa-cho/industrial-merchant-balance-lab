@@ -1,0 +1,32 @@
+{
+ "diminishing": {
+  "ship.t1.capacity": 40,
+  "ship.t2.capacity": 65,
+  "ship.t3.capacity": 85,
+  "ship.t4.capacity": 100
+ },
+ "geometric_1_5": {
+  "ship.t1.capacity": 40,
+  "ship.t2.capacity": 60,
+  "ship.t3.capacity": 90,
+  "ship.t4.capacity": 135
+ },
+ "linear": {
+  "ship.t1.capacity": 40,
+  "ship.t2.capacity": 80,
+  "ship.t3.capacity": 120,
+  "ship.t4.capacity": 160
+ },
+ "moderate": {
+  "ship.t1.capacity": 40,
+  "ship.t2.capacity": 70,
+  "ship.t3.capacity": 120,
+  "ship.t4.capacity": 200
+ },
+ "top_trimmed": {
+  "ship.t1.capacity": 40,
+  "ship.t2.capacity": 80,
+  "ship.t3.capacity": 160,
+  "ship.t4.capacity": 200
+ }
+}
