@@ -12,4 +12,4 @@ Balancing round history. One directory per round.
 
 | Round | Date | Hypothesis | Decision |
 |---|---|---|---|
-| _none yet_ | | | |
+| [round-001](round-001/README.md) | 2026-11-18 | Exploratory baseline plus OP-BAL-07, OP-BAL-06, OP-EVAL-04/OP-BAL-05 (10,040 games, Flip-2, identical to the Mac) | None: evidence only; findings, candidate changes and BL-ACC-01 threshold proposals await owner review |

@@ -1,0 +1,14 @@
+{
+ "insurance.accident_p=0.04,insurance.loss_rate=0.5": {
+  "insurance.accident_p": 0.04,
+  "insurance.loss_rate": 0.5
+ },
+ "insurance.accident_p=0.15,insurance.loss_rate=0.25": {
+  "insurance.accident_p": 0.15,
+  "insurance.loss_rate": 0.25
+ },
+ "insurance.accident_p=0.15,insurance.loss_rate=0.5": {
+  "insurance.accident_p": 0.15,
+  "insurance.loss_rate": 0.5
+ }
+}

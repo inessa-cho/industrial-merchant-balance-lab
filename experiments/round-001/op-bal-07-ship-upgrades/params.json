@@ -1,0 +1,345 @@
+[
+ {
+  "config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+  "name": "baseline",
+  "overrides": {},
+  "raw_overrides": {},
+  "values": {}
+ },
+ {
+  "config_fingerprint": "48a3c7e13d6c0f3eb7fa3572ad96dcd1f7cc15e6eae398bdf744b7188ebc5a06",
+  "name": "ship.t2.price=9000,start.cash=2500",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 80,
+      "tier": 2,
+      "upgrade_cost": 9000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 160,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 320,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   },
+   "start": {
+    "cash": 2500
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t2.price": 9000,
+   "start.cash": 2500
+  }
+ },
+ {
+  "config_fingerprint": "35aa7dac7f3addec92f04a7a3046f14c8af7900ba124cb011e41efc311bb4170",
+  "name": "ship.t2.price=9000,start.cash=10000",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 80,
+      "tier": 2,
+      "upgrade_cost": 9000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 160,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 320,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   },
+   "start": {
+    "cash": 10000
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t2.price": 9000,
+   "start.cash": 10000
+  }
+ },
+ {
+  "config_fingerprint": "637a914943591acae1a24b4c526eae79f50b9e6e574d3c2061da2b56622f0931",
+  "name": "ship.t2.price=18000,start.cash=2500",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 80,
+      "tier": 2,
+      "upgrade_cost": 18000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 160,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 320,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   },
+   "start": {
+    "cash": 2500
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t2.price": 18000,
+   "start.cash": 2500
+  }
+ },
+ {
+  "config_fingerprint": "91c148a259b62711fd18f2339d61a3aa31319b184a8d6b075f7b76c387fd363f",
+  "name": "ship.t2.price=18000,start.cash=5000",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 80,
+      "tier": 2,
+      "upgrade_cost": 18000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 160,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 320,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   },
+   "start": {
+    "cash": 5000
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t2.price": 18000,
+   "start.cash": 5000
+  }
+ },
+ {
+  "config_fingerprint": "d5f298cebfece35f05a11706b6eb3f079cdad0ea5ef073d02c78f2f44eb6419b",
+  "name": "ship.t2.price=18000,start.cash=10000",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 80,
+      "tier": 2,
+      "upgrade_cost": 18000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 160,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 320,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   },
+   "start": {
+    "cash": 10000
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t2.price": 18000,
+   "start.cash": 10000
+  }
+ },
+ {
+  "config_fingerprint": "d75c87af7785c013a675276ac14e998331413c47193879486906896c13b631f7",
+  "name": "ship.t2.price=36000,start.cash=2500",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 80,
+      "tier": 2,
+      "upgrade_cost": 36000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 160,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 320,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   },
+   "start": {
+    "cash": 2500
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t2.price": 36000,
+   "start.cash": 2500
+  }
+ },
+ {
+  "config_fingerprint": "c2574a6c065e966d38fef484f0fd57490b3fa4b55d3c507ba9c4ad1c077df17d",
+  "name": "ship.t2.price=36000,start.cash=5000",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 80,
+      "tier": 2,
+      "upgrade_cost": 36000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 160,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 320,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   },
+   "start": {
+    "cash": 5000
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t2.price": 36000,
+   "start.cash": 5000
+  }
+ },
+ {
+  "config_fingerprint": "898594397c22e3cf062e325f917784b6003789da744a32275427d8410f6897ec",
+  "name": "ship.t2.price=36000,start.cash=10000",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 80,
+      "tier": 2,
+      "upgrade_cost": 36000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 160,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 320,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   },
+   "start": {
+    "cash": 10000
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t2.price": 36000,
+   "start.cash": 10000
+  }
+ }
+]

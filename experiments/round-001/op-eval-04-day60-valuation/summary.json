@@ -1,0 +1,209 @@
+{
+ "evaluation": {
+  "pareto_front": [
+   "baseline"
+  ],
+  "pareto_objectives": [
+   {
+    "direction": "max",
+    "metric": "viable_strategies"
+   },
+   {
+    "direction": "min",
+    "metric": "best_to_second_median_ratio"
+   },
+   {
+    "direction": "max",
+    "metric": "commodity_effective_number"
+   },
+   {
+    "direction": "min",
+    "metric": "severe_setback_share"
+   },
+   {
+    "direction": "max",
+    "metric": "first_upgrade_day_median"
+   }
+  ],
+  "sets": {
+   "baseline": {
+    "checks_evaluated": 8,
+    "indicators": {
+     "best_to_second_median_ratio": 1.0007,
+     "commodity_effective_number": 8.8264,
+     "country_effective_number": 3.4876,
+     "experienced_to_inexperienced_ratio": null,
+     "first_upgrade_day_median": 1.0,
+     "severe_setback_share": 0.0,
+     "tier1_profit_share": 0.5249,
+     "upper_bound_saturation": 0.0,
+     "viable_strategies": 2
+    },
+    "provisional_checks": {
+     "best_to_second_median_ratio_max": true,
+     "commodity_effective_number_min": true,
+     "country_effective_number_min": true,
+     "experienced_to_inexperienced_ratio": null,
+     "first_upgrade_day_median_min": false,
+     "severe_setback_share_max": true,
+     "tier1_profit_share_max": true,
+     "upper_bound_saturation_max": true,
+     "viable_strategies_min": false
+    },
+    "provisional_pass_count": 6
+   }
+  },
+  "status": "provisional thresholds (BALANCING_PROTOCOL \u00a76 open); human review required",
+  "thresholds": {
+   "best_to_second_median_ratio_max": 1.5,
+   "commodity_effective_number_min": 6,
+   "country_effective_number_min": 3,
+   "experienced_to_inexperienced_ratio": [
+    3,
+    100
+   ],
+   "first_upgrade_day_median_min": 5,
+   "severe_setback_share_max": 0.05,
+   "tier1_profit_share_max": 0.6,
+   "upper_bound_saturation_max": 0.05,
+   "viable_fraction": 0.5,
+   "viable_strategies_min": 4
+  }
+ },
+ "sets": {
+  "baseline": {
+   "diversity": {
+    "buy_volume_share_by_unlock_tier": {
+     "1": 0.9274,
+     "2": 0.0143,
+     "3": 0.0234,
+     "4": 0.035
+    },
+    "buy_volume_share_by_unlock_tier_in_game_tier": {
+     "1": {
+      "1": 1.0
+     },
+     "2": {
+      "1": 0.9616,
+      "2": 0.0384
+     },
+     "3": {
+      "1": 0.9041,
+      "2": 0.0252,
+      "3": 0.0707
+     },
+     "4": {
+      "1": 0.724,
+      "2": 0.0197,
+      "3": 0.0648,
+      "4": 0.1915
+     }
+    },
+    "commodity_buy_volume_share": {
+     "ai_accelerators": 0.1371,
+     "ai_servers": 0.064,
+     "battery_cells": 0.0126,
+     "chipmaking_equipment": 0.0121,
+     "coal": 0.002,
+     "construction_machinery": 0.0045,
+     "copper": 0.0515,
+     "crude_oil": 0.0697,
+     "display_panels": 0.0081,
+     "electric_vehicles": 0.1327,
+     "humanoid_robots": 0.0013,
+     "industrial_robots": 0.0927,
+     "laptops_pcs": 0.0469,
+     "lithium": 0.0067,
+     "lng": 0.223,
+     "logic_chips": 0.003,
+     "memory_chips": 0.0298,
+     "nickel": 0.0041,
+     "power_transformers": 0.0172,
+     "rare_earth_magnets": 0.0065,
+     "solar_panels": 0.0035,
+     "steel": 0.0528,
+     "tungsten_antimony": 0.0011,
+     "wind_turbines": 0.0173
+    },
+    "commodity_effective_number": 8.8264,
+    "commodity_hhi": 0.113297,
+    "country_effective_number": 3.4876,
+    "country_visits": {
+     "A": 45374,
+     "B": 24696,
+     "C": 42600,
+     "D": 6625,
+     "E": 3689,
+     "F": 2984
+    },
+    "profit_per_slot_by_commodity": {
+     "ai_accelerators": 72.24,
+     "ai_servers": 58.69,
+     "battery_cells": 22.85,
+     "chipmaking_equipment": 178.56,
+     "coal": 23.51,
+     "construction_machinery": 72.69,
+     "copper": 41.27,
+     "crude_oil": 38.4,
+     "display_panels": 11.53,
+     "electric_vehicles": 87.22,
+     "humanoid_robots": 36.22,
+     "industrial_robots": 61.33,
+     "laptops_pcs": 36.19,
+     "lithium": 38.65,
+     "lng": 60.55,
+     "logic_chips": 9.18,
+     "memory_chips": 14.92,
+     "nickel": 49.96,
+     "power_transformers": 181.26,
+     "rare_earth_magnets": 39.46,
+     "solar_panels": 19.92,
+     "steel": 23.85,
+     "tungsten_antimony": 25.96,
+     "wind_turbines": 117.72
+    },
+    "route_effective_number": 7.0767,
+    "top_route_share": 0.2585
+   },
+   "economy": {
+    "abs_direct_effect": 0.066625,
+    "abs_residual_daily_move": 0.009251,
+    "abs_supply_chain_effect": 0.006733,
+    "best_spread_by_tier": {
+     "1": 0.413472,
+     "2": 0.451666,
+     "3": 0.452238,
+     "4": 0.47174
+    },
+    "country_price_dispersion_cv": 0.146009,
+    "inventory_ratio": 0.999721,
+    "lower_bound_saturation": 0.0,
+    "news_reader": {
+     "detection_rate": 0.375,
+     "direction_accuracy_when_detected": 0.7222,
+     "spurious_per_episode": 1.833333
+    },
+    "probes": 100,
+    "upper_bound_saturation": 0.0,
+    "zero_inventory_share": 0.0
+   },
+   "strategy": {
+    "best_agent": "hyb_d60_buy5",
+    "best_beats_second_share": 0.73,
+    "best_median": 1548030.95,
+    "best_to_second_median_ratio": 1.0007,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median": 1.0,
+    "non_baseline_runs": 700,
+    "second_agent": "hybrid",
+    "severe_setback_share": 0.0,
+    "tier1_profit_share": 0.5249,
+    "viable_agents": [
+     "hyb_d60_buy5",
+     "hybrid"
+    ],
+    "viable_strategies": 2
+   }
+  }
+ }
+}

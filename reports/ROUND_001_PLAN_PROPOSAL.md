@@ -1,6 +1,6 @@
-# Proposed First Balancing Round (round-001): PLAN ONLY, NOT EXECUTED
+# First Balancing Round (round-001): Plan Proposal
 
-Status: proposal for owner approval. Nothing below has been scheduled. It uses only the approved templates in `specs/`, unchanged. Every number is computed from the exact plans (`python3 -m im_balance_lab plan`) and from Flip-2 throughput measured on 2026-11-18.
+Status: **approved and executed** for the priority subset (§1, experiments 1-4) on 2026-11-18; see `experiments/round-001/README.md`. §2-§4 below are unchanged from the proposal (nothing else was scheduled). It uses only the approved templates in `specs/`, unchanged. Every number is computed from the exact plans (`python3 -m im_balance_lab plan`) and from Flip-2 throughput measured on 2026-11-18.
 
 **Runtime model:**
 

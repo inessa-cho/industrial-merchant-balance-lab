@@ -1,0 +1,54 @@
+[
+ {
+  "config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+  "name": "baseline",
+  "overrides": {},
+  "raw_overrides": {},
+  "values": {}
+ },
+ {
+  "config_fingerprint": "a9eccb9bffff56db3c18a4278e18d1c3df758843cbce2b55cfe5ee2fce65c988",
+  "name": "insurance.accident_p=0.04,insurance.loss_rate=0.5",
+  "overrides": {
+   "insurance": {
+    "accident_probability_per_move": 0.04,
+    "loss_rate": 0.5
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "insurance.accident_p": 0.04,
+   "insurance.loss_rate": 0.5
+  }
+ },
+ {
+  "config_fingerprint": "67df8f0abbd1a67b17de527fa45eeee79cd364e431010c95dba8f91847fd9a2d",
+  "name": "insurance.accident_p=0.15,insurance.loss_rate=0.25",
+  "overrides": {
+   "insurance": {
+    "accident_probability_per_move": 0.15,
+    "loss_rate": 0.25
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "insurance.accident_p": 0.15,
+   "insurance.loss_rate": 0.25
+  }
+ },
+ {
+  "config_fingerprint": "3dd6a4b279d386475599bbc52d8bee14e3257bbede261a7c4b17a4d67e88f873",
+  "name": "insurance.accident_p=0.15,insurance.loss_rate=0.5",
+  "overrides": {
+   "insurance": {
+    "accident_probability_per_move": 0.15,
+    "loss_rate": 0.5
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "insurance.accident_p": 0.15,
+   "insurance.loss_rate": 0.5
+  }
+ }
+]

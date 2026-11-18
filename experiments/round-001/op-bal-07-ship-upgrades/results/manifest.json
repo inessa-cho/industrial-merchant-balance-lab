@@ -1,0 +1,503 @@
+{
+ "agents": [
+  {
+   "config": {},
+   "label": "growth",
+   "name": "growth"
+  },
+  {
+   "config": {
+    "upgrade_policy": "never"
+   },
+   "label": "growth_noupgrade",
+   "name": "growth"
+  },
+  {
+   "config": {
+    "upgrade_payback": 3.0
+   },
+   "label": "growth_slow_payback",
+   "name": "growth"
+  },
+  {
+   "config": {},
+   "label": "aggressive",
+   "name": "aggressive"
+  },
+  {
+   "config": {},
+   "label": "hybrid",
+   "name": "hybrid"
+  },
+  {
+   "config": {},
+   "label": "arbitrage",
+   "name": "arbitrage"
+  },
+  {
+   "config": {},
+   "label": "route_optimizer",
+   "name": "route_optimizer"
+  }
+ ],
+ "balance_lab_commit": "7cad647bf13bce71c1a95f092fbfa49f38a55bea",
+ "balance_lab_version": "0.1.0",
+ "counts": {
+  "completed": 4320,
+  "error": 0,
+  "failed": 0,
+  "incomplete": 0,
+  "planned": 0,
+  "running": 0,
+  "total": 4320
+ },
+ "deps": {
+  "agent_lab": {
+   "commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38",
+   "record_schema_version": "1.0",
+   "source_fingerprint": "cad0ccbac8a00448417e1513c1480083cc834091a7132aeef915e7228f61c6e0",
+   "version": "0.1.0"
+  },
+  "engine": {
+   "commit": "6cecf127da334d58f899dff865d5860c98337513",
+   "rng": "im-rng-1",
+   "source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+   "version": "0.3.0"
+  },
+  "platform": "Darwin-arm64",
+  "python": "3.15.2"
+ },
+ "experiment_id": "op-bal-07-ship-upgrades",
+ "parameter_sets": [
+  {
+   "config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+   "name": "baseline",
+   "overrides": {},
+   "raw_overrides": {},
+   "values": {}
+  },
+  {
+   "config_fingerprint": "48a3c7e13d6c0f3eb7fa3572ad96dcd1f7cc15e6eae398bdf744b7188ebc5a06",
+   "name": "ship.t2.price=9000,start.cash=2500",
+   "overrides": {
+    "ship": {
+     "tiers": [
+      {
+       "base_value": 3000,
+       "capacity": 40,
+       "tier": 1,
+       "upgrade_cost": 0
+      },
+      {
+       "base_value": 9000,
+       "capacity": 80,
+       "tier": 2,
+       "upgrade_cost": 9000
+      },
+      {
+       "base_value": 26000,
+       "capacity": 160,
+       "tier": 3,
+       "upgrade_cost": 26000
+      },
+      {
+       "base_value": 70000,
+       "capacity": 320,
+       "tier": 4,
+       "upgrade_cost": 70000
+      }
+     ]
+    },
+    "start": {
+     "cash": 2500
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "ship.t2.price": 9000,
+    "start.cash": 2500
+   }
+  },
+  {
+   "config_fingerprint": "35aa7dac7f3addec92f04a7a3046f14c8af7900ba124cb011e41efc311bb4170",
+   "name": "ship.t2.price=9000,start.cash=10000",
+   "overrides": {
+    "ship": {
+     "tiers": [
+      {
+       "base_value": 3000,
+       "capacity": 40,
+       "tier": 1,
+       "upgrade_cost": 0
+      },
+      {
+       "base_value": 9000,
+       "capacity": 80,
+       "tier": 2,
+       "upgrade_cost": 9000
+      },
+      {
+       "base_value": 26000,
+       "capacity": 160,
+       "tier": 3,
+       "upgrade_cost": 26000
+      },
+      {
+       "base_value": 70000,
+       "capacity": 320,
+       "tier": 4,
+       "upgrade_cost": 70000
+      }
+     ]
+    },
+    "start": {
+     "cash": 10000
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "ship.t2.price": 9000,
+    "start.cash": 10000
+   }
+  },
+  {
+   "config_fingerprint": "637a914943591acae1a24b4c526eae79f50b9e6e574d3c2061da2b56622f0931",
+   "name": "ship.t2.price=18000,start.cash=2500",
+   "overrides": {
+    "ship": {
+     "tiers": [
+      {
+       "base_value": 3000,
+       "capacity": 40,
+       "tier": 1,
+       "upgrade_cost": 0
+      },
+      {
+       "base_value": 9000,
+       "capacity": 80,
+       "tier": 2,
+       "upgrade_cost": 18000
+      },
+      {
+       "base_value": 26000,
+       "capacity": 160,
+       "tier": 3,
+       "upgrade_cost": 26000
+      },
+      {
+       "base_value": 70000,
+       "capacity": 320,
+       "tier": 4,
+       "upgrade_cost": 70000
+      }
+     ]
+    },
+    "start": {
+     "cash": 2500
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "ship.t2.price": 18000,
+    "start.cash": 2500
+   }
+  },
+  {
+   "config_fingerprint": "91c148a259b62711fd18f2339d61a3aa31319b184a8d6b075f7b76c387fd363f",
+   "name": "ship.t2.price=18000,start.cash=5000",
+   "overrides": {
+    "ship": {
+     "tiers": [
+      {
+       "base_value": 3000,
+       "capacity": 40,
+       "tier": 1,
+       "upgrade_cost": 0
+      },
+      {
+       "base_value": 9000,
+       "capacity": 80,
+       "tier": 2,
+       "upgrade_cost": 18000
+      },
+      {
+       "base_value": 26000,
+       "capacity": 160,
+       "tier": 3,
+       "upgrade_cost": 26000
+      },
+      {
+       "base_value": 70000,
+       "capacity": 320,
+       "tier": 4,
+       "upgrade_cost": 70000
+      }
+     ]
+    },
+    "start": {
+     "cash": 5000
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "ship.t2.price": 18000,
+    "start.cash": 5000
+   }
+  },
+  {
+   "config_fingerprint": "d5f298cebfece35f05a11706b6eb3f079cdad0ea5ef073d02c78f2f44eb6419b",
+   "name": "ship.t2.price=18000,start.cash=10000",
+   "overrides": {
+    "ship": {
+     "tiers": [
+      {
+       "base_value": 3000,
+       "capacity": 40,
+       "tier": 1,
+       "upgrade_cost": 0
+      },
+      {
+       "base_value": 9000,
+       "capacity": 80,
+       "tier": 2,
+       "upgrade_cost": 18000
+      },
+      {
+       "base_value": 26000,
+       "capacity": 160,
+       "tier": 3,
+       "upgrade_cost": 26000
+      },
+      {
+       "base_value": 70000,
+       "capacity": 320,
+       "tier": 4,
+       "upgrade_cost": 70000
+      }
+     ]
+    },
+    "start": {
+     "cash": 10000
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "ship.t2.price": 18000,
+    "start.cash": 10000
+   }
+  },
+  {
+   "config_fingerprint": "d75c87af7785c013a675276ac14e998331413c47193879486906896c13b631f7",
+   "name": "ship.t2.price=36000,start.cash=2500",
+   "overrides": {
+    "ship": {
+     "tiers": [
+      {
+       "base_value": 3000,
+       "capacity": 40,
+       "tier": 1,
+       "upgrade_cost": 0
+      },
+      {
+       "base_value": 9000,
+       "capacity": 80,
+       "tier": 2,
+       "upgrade_cost": 36000
+      },
+      {
+       "base_value": 26000,
+       "capacity": 160,
+       "tier": 3,
+       "upgrade_cost": 26000
+      },
+      {
+       "base_value": 70000,
+       "capacity": 320,
+       "tier": 4,
+       "upgrade_cost": 70000
+      }
+     ]
+    },
+    "start": {
+     "cash": 2500
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "ship.t2.price": 36000,
+    "start.cash": 2500
+   }
+  },
+  {
+   "config_fingerprint": "c2574a6c065e966d38fef484f0fd57490b3fa4b55d3c507ba9c4ad1c077df17d",
+   "name": "ship.t2.price=36000,start.cash=5000",
+   "overrides": {
+    "ship": {
+     "tiers": [
+      {
+       "base_value": 3000,
+       "capacity": 40,
+       "tier": 1,
+       "upgrade_cost": 0
+      },
+      {
+       "base_value": 9000,
+       "capacity": 80,
+       "tier": 2,
+       "upgrade_cost": 36000
+      },
+      {
+       "base_value": 26000,
+       "capacity": 160,
+       "tier": 3,
+       "upgrade_cost": 26000
+      },
+      {
+       "base_value": 70000,
+       "capacity": 320,
+       "tier": 4,
+       "upgrade_cost": 70000
+      }
+     ]
+    },
+    "start": {
+     "cash": 5000
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "ship.t2.price": 36000,
+    "start.cash": 5000
+   }
+  },
+  {
+   "config_fingerprint": "898594397c22e3cf062e325f917784b6003789da744a32275427d8410f6897ec",
+   "name": "ship.t2.price=36000,start.cash=10000",
+   "overrides": {
+    "ship": {
+     "tiers": [
+      {
+       "base_value": 3000,
+       "capacity": 40,
+       "tier": 1,
+       "upgrade_cost": 0
+      },
+      {
+       "base_value": 9000,
+       "capacity": 80,
+       "tier": 2,
+       "upgrade_cost": 36000
+      },
+      {
+       "base_value": 26000,
+       "capacity": 160,
+       "tier": 3,
+       "upgrade_cost": 26000
+      },
+      {
+       "base_value": 70000,
+       "capacity": 320,
+       "tier": 4,
+       "upgrade_cost": 70000
+      }
+     ]
+    },
+    "start": {
+     "cash": 10000
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "ship.t2.price": 36000,
+    "start.cash": 10000
+   }
+  }
+ ],
+ "plan_id": "p-87acf2025516dd2fb9b12be4",
+ "question": {
+  "refs": [
+   "OP-BAL-07",
+   "OP-EVAL-02",
+   "OP-SHIP-01",
+   "OP-SHIP-02"
+  ],
+  "text": "Early ship upgrades and capital compounding: timing to each tier, payback, volume before/after, sensitivity to starting cash and ship prices."
+ },
+ "question_definitions": {
+  "OP-BAL-07": "Ship upgrade credit and capital compounding. After the OP-SHIP-05 credit rule (engine 0.2.0), the reference seed-0 scripted game rose from 24,201 to 515,866 final net worth; the first divergence was the Day 5 upgrade credit (2,952). This is not necessarily a defect, and one seed is not evidence of imbalance. Investigate early upgrade timing, capital accumulation and reinvestment, growth in trading volume, whether early upgrades create dominant strategies, the net worth distribution across many seeds, and sensitivity to ship prices, capacities and starting capital. The rule and its numbers stay unchanged in this phase.",
+  "OP-EVAL-02": "Starting cash",
+  "OP-SHIP-01": "Tier count and cargo capacity per tier",
+  "OP-SHIP-02": "Upgrade cost (new ship price) per tier"
+ },
+ "rejected_sets": [
+  {
+   "errors": [
+    "identical configuration to baseline (alias, not run twice)"
+   ],
+   "name": "ship.t2.price=9000,start.cash=5000"
+  }
+ ],
+ "seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011,
+  1012,
+  1013,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1019,
+  1020,
+  1021,
+  1022,
+  1023,
+  1024,
+  1025,
+  1026,
+  1027,
+  1028,
+  1029,
+  1030,
+  1031,
+  1032,
+  1033,
+  1034,
+  1035,
+  1036,
+  1037,
+  1038,
+  1039,
+  1040,
+  1041,
+  1042,
+  1043,
+  1044,
+  1045,
+  1046,
+  1047,
+  1048,
+  1049,
+  1050,
+  1051,
+  1052,
+  1053,
+  1054,
+  1055,
+  1056,
+  1057,
+  1058,
+  1059
+ ],
+ "spec_version": 1
+}

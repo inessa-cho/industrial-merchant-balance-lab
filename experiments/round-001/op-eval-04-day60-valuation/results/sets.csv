@@ -1,0 +1,2 @@
+set,values,viable_strategies,best_to_second_median_ratio,experienced_to_inexperienced_ratio,first_upgrade_day_median,tier1_profit_share,severe_setback_share,commodity_effective_number,country_effective_number,upper_bound_saturation,provisional_pass,checks,pareto
+baseline,{},2,1.0007,,1.0,0.5249,0.0,8.8264,3.4876,0.0,6,8,True

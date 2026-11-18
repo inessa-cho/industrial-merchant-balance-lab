@@ -1,0 +1,214 @@
+{
+ "agents": [
+  {
+   "config": {},
+   "label": "arbitrage",
+   "name": "arbitrage"
+  },
+  {
+   "config": {},
+   "label": "inventory_optimizer",
+   "name": "inventory_optimizer"
+  },
+  {
+   "config": {},
+   "label": "div_frac20",
+   "name": "diversified"
+  },
+  {
+   "config": {
+    "max_position_fraction": null,
+    "max_position_units": 3
+   },
+   "label": "div_units3",
+   "name": "diversified"
+  },
+  {
+   "config": {
+    "max_position_fraction": null,
+    "max_position_units": 1
+   },
+   "label": "div_units1",
+   "name": "diversified"
+  },
+  {
+   "config": {},
+   "label": "conservative",
+   "name": "conservative"
+  },
+  {
+   "config": {
+    "insurance_risk_aversion": 0.0
+   },
+   "label": "cons_uninsured",
+   "name": "conservative"
+  }
+ ],
+ "balance_lab_commit": "7cad647bf13bce71c1a95f092fbfa49f38a55bea",
+ "balance_lab_version": "0.1.0",
+ "counts": {
+  "completed": 1920,
+  "error": 0,
+  "failed": 0,
+  "incomplete": 0,
+  "planned": 0,
+  "running": 0,
+  "total": 1920
+ },
+ "deps": {
+  "agent_lab": {
+   "commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38",
+   "record_schema_version": "1.0",
+   "source_fingerprint": "cad0ccbac8a00448417e1513c1480083cc834091a7132aeef915e7228f61c6e0",
+   "version": "0.1.0"
+  },
+  "engine": {
+   "commit": "6cecf127da334d58f899dff865d5860c98337513",
+   "rng": "im-rng-1",
+   "source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+   "version": "0.3.0"
+  },
+  "platform": "Darwin-arm64",
+  "python": "3.15.2"
+ },
+ "experiment_id": "op-bal-06-small-positions",
+ "parameter_sets": [
+  {
+   "config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+   "name": "baseline",
+   "overrides": {},
+   "raw_overrides": {},
+   "values": {}
+  },
+  {
+   "config_fingerprint": "a9eccb9bffff56db3c18a4278e18d1c3df758843cbce2b55cfe5ee2fce65c988",
+   "name": "insurance.accident_p=0.04,insurance.loss_rate=0.5",
+   "overrides": {
+    "insurance": {
+     "accident_probability_per_move": 0.04,
+     "loss_rate": 0.5
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "insurance.accident_p": 0.04,
+    "insurance.loss_rate": 0.5
+   }
+  },
+  {
+   "config_fingerprint": "67df8f0abbd1a67b17de527fa45eeee79cd364e431010c95dba8f91847fd9a2d",
+   "name": "insurance.accident_p=0.15,insurance.loss_rate=0.25",
+   "overrides": {
+    "insurance": {
+     "accident_probability_per_move": 0.15,
+     "loss_rate": 0.25
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "insurance.accident_p": 0.15,
+    "insurance.loss_rate": 0.25
+   }
+  },
+  {
+   "config_fingerprint": "3dd6a4b279d386475599bbc52d8bee14e3257bbede261a7c4b17a4d67e88f873",
+   "name": "insurance.accident_p=0.15,insurance.loss_rate=0.5",
+   "overrides": {
+    "insurance": {
+     "accident_probability_per_move": 0.15,
+     "loss_rate": 0.5
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "insurance.accident_p": 0.15,
+    "insurance.loss_rate": 0.5
+   }
+  }
+ ],
+ "plan_id": "p-070e3c58fb7dd8684fdf2f8d",
+ "question": {
+  "refs": [
+   "OP-BAL-06",
+   "OP-INS-02",
+   "OP-INS-03"
+  ],
+  "text": "Do many sub-threshold positions avoid accident losses? Concentrated vs capped positions under higher accident risk, matched seeds."
+ },
+ "question_definitions": {
+  "OP-BAL-06": "Small-position accident losses. The loss is `floor(quantity \u00d7 loss_rate)` per commodity, so a position below `1 / loss_rate` units (4 at the 25% baseline) loses nothing. Spreading cargo across many small positions may reduce or eliminate accident losses. Measure whether this becomes a dominant or exploitable strategy. The loss algorithm stays unchanged in this phase (OP-INS-03 resolved).",
+  "OP-INS-02": "Accident probability per move",
+  "OP-INS-03": "Loss rate when an accident occurs (the deterministic per-commodity floor model is resolved)"
+ },
+ "rejected_sets": [
+  {
+   "errors": [
+    "identical configuration to baseline (alias, not run twice)"
+   ],
+   "name": "insurance.accident_p=0.04,insurance.loss_rate=0.25"
+  }
+ ],
+ "seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011,
+  1012,
+  1013,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1019,
+  1020,
+  1021,
+  1022,
+  1023,
+  1024,
+  1025,
+  1026,
+  1027,
+  1028,
+  1029,
+  1030,
+  1031,
+  1032,
+  1033,
+  1034,
+  1035,
+  1036,
+  1037,
+  1038,
+  1039,
+  1040,
+  1041,
+  1042,
+  1043,
+  1044,
+  1045,
+  1046,
+  1047,
+  1048,
+  1049,
+  1050,
+  1051,
+  1052,
+  1053,
+  1054,
+  1055,
+  1056,
+  1057,
+  1058,
+  1059
+ ],
+ "spec_version": 1
+}

@@ -107,6 +107,17 @@ ssh flip2 'cat ~/farm/jobs/<job-name>/progress.json'                      # hear
 | Storage | The adapter stops before a game when free space is below `--min-free-gb` (default 2 GB) and exits 3; the farm records a failure for the operator. |
 | Crash or kill -9 | On the next launch the parent resets at most one in-flight game per worker to `planned`; no game is counted twice. |
 
+### 4a. Chained bounded jobs (one experiment, several jobs)
+
+```bash
+scripts/flip/run_chain.sh specs/<spec>.json <tag> <max_jobs> runs/<logdir>
+```
+
+- **What it does.** It submits `r001-<tag>-<n>` with the approved settings (`--workers 2 --max-seconds 3300 --timeout 4200`) and starts the read-only device sampler. It waits for the farm job to end, then collects and merges it into `runs/<experiment_id>-flip2`. It repeats until the plan is complete, stopping at `max_jobs`.
+- **When it stops.** At the first job that is not rc 0, at any merge that is not clean, or at any integrity failure.
+- **What it never does.** It doesn't delete anything or change farm configuration.
+- **Round-001** used it for all four priority experiments (5 jobs).
+
 ## 5. Results: transfer, verify, merge, clean up
 
 | Step | What happens |

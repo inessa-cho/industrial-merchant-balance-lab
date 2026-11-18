@@ -1,0 +1,10 @@
+set,values,viable_strategies,best_to_second_median_ratio,experienced_to_inexperienced_ratio,first_upgrade_day_median,tier1_profit_share,severe_setback_share,commodity_effective_number,country_effective_number,upper_bound_saturation,provisional_pass,checks,pareto
+baseline,{},4,1.2698,,1.0,0.4589,0.0,8.1657,3.5192,0.0,7,8,True
+"ship.t2.price=9000,start.cash=2500","{""ship.t2.price"": 9000, ""start.cash"": 2500}",4,1.3075,,1.0,0.4431,0.0,8.2232,3.5152,0.0,7,8,False
+"ship.t2.price=9000,start.cash=10000","{""ship.t2.price"": 9000, ""start.cash"": 10000}",4,1.2665,,1.0,0.4664,0.0,8.0548,3.5144,0.0,7,8,False
+"ship.t2.price=18000,start.cash=2500","{""ship.t2.price"": 18000, ""start.cash"": 2500}",4,1.275,,2.0,0.4272,0.0,8.2437,3.5074,0.0,7,8,True
+"ship.t2.price=18000,start.cash=5000","{""ship.t2.price"": 18000, ""start.cash"": 5000}",4,1.2715,,2.0,0.4362,0.0,8.2192,3.5189,0.0,7,8,True
+"ship.t2.price=18000,start.cash=10000","{""ship.t2.price"": 18000, ""start.cash"": 10000}",4,1.2564,,1.0,0.4555,0.0,8.1147,3.5148,0.0,7,8,True
+"ship.t2.price=36000,start.cash=2500","{""ship.t2.price"": 36000, ""start.cash"": 2500}",3,1.2485,,5.0,0.4889,0.0,8.0913,3.4873,0.0,7,8,True
+"ship.t2.price=36000,start.cash=5000","{""ship.t2.price"": 36000, ""start.cash"": 5000}",3,1.2597,,5.0,0.4594,0.0,8.008,3.492,0.0,7,8,False
+"ship.t2.price=36000,start.cash=10000","{""ship.t2.price"": 36000, ""start.cash"": 10000}",3,1.242,,5.0,0.4699,0.0,7.8349,3.4776,0.0,7,8,True

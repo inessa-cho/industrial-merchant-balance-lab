@@ -1,0 +1,34 @@
+{
+ "ship.t2.price=18000,start.cash=10000": {
+  "ship.t2.price": 18000,
+  "start.cash": 10000
+ },
+ "ship.t2.price=18000,start.cash=2500": {
+  "ship.t2.price": 18000,
+  "start.cash": 2500
+ },
+ "ship.t2.price=18000,start.cash=5000": {
+  "ship.t2.price": 18000,
+  "start.cash": 5000
+ },
+ "ship.t2.price=36000,start.cash=10000": {
+  "ship.t2.price": 36000,
+  "start.cash": 10000
+ },
+ "ship.t2.price=36000,start.cash=2500": {
+  "ship.t2.price": 36000,
+  "start.cash": 2500
+ },
+ "ship.t2.price=36000,start.cash=5000": {
+  "ship.t2.price": 36000,
+  "start.cash": 5000
+ },
+ "ship.t2.price=9000,start.cash=10000": {
+  "ship.t2.price": 9000,
+  "start.cash": 10000
+ },
+ "ship.t2.price=9000,start.cash=2500": {
+  "ship.t2.price": 9000,
+  "start.cash": 2500
+ }
+}

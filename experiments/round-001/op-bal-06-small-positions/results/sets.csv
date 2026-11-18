@@ -1,0 +1,5 @@
+set,values,viable_strategies,best_to_second_median_ratio,experienced_to_inexperienced_ratio,first_upgrade_day_median,tier1_profit_share,severe_setback_share,commodity_effective_number,country_effective_number,upper_bound_saturation,provisional_pass,checks,pareto
+baseline,{},4,1.7422,,,0.5388,0.0,8.2723,3.6402,0.0,6,7,True
+"insurance.accident_p=0.04,insurance.loss_rate=0.5","{""insurance.accident_p"": 0.04, ""insurance.loss_rate"": 0.5}",4,1.7291,,,0.5376,0.0,8.3018,3.6418,0.0,6,7,True
+"insurance.accident_p=0.15,insurance.loss_rate=0.25","{""insurance.accident_p"": 0.15, ""insurance.loss_rate"": 0.25}",4,1.6928,,,0.5293,0.0,8.2568,3.639,0.0,6,7,True
+"insurance.accident_p=0.15,insurance.loss_rate=0.5","{""insurance.accident_p"": 0.15, ""insurance.loss_rate"": 0.5}",4,1.5162,,,0.5266,0.0,8.355,3.6246,0.0,6,7,True
