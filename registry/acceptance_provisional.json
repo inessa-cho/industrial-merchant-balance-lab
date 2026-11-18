@@ -1,0 +1,26 @@
+{
+ "status": "PROVISIONAL. BALANCING_PROTOCOL §6 says target ranges are open and must be defined before Round 001; no thresholds are approved yet. These values only make reports readable and are configurable per experiment (spec.evaluation.thresholds). They are not a definition of fun or a target net worth. Note: the protocol labels this item OP-BAL-01, which collides with the engine register's OP-BAL-01 (copper/steel bias); see README.",
+ "baseline_agents": ["passive", "random", "local"],
+ "experienced_agent": "hybrid",
+ "inexperienced_agent": "local",
+ "upgrade_agents": ["growth", "hybrid", "aggressive"],
+ "thresholds": {
+  "viable_strategies_min": {"value": 4, "direction": ">=", "meaning": "non-baseline agents whose median net worth is at least viable_fraction of the best median"},
+  "viable_fraction": {"value": 0.5, "direction": "param"},
+  "best_to_second_median_ratio_max": {"value": 1.5, "direction": "<=", "meaning": "dominant-strategy indicator"},
+  "experienced_to_inexperienced_ratio": {"value": [3, 100], "direction": "within", "meaning": "skill gap between hybrid and local medians"},
+  "first_upgrade_day_median_min": {"value": 5, "direction": ">=", "meaning": "upgrade agents should not upgrade on the first days"},
+  "tier1_profit_share_max": {"value": 0.6, "direction": "<=", "meaning": "share of realized profit made in days 1-30 (median over non-baseline agents)"},
+  "severe_setback_share_max": {"value": 0.05, "direction": "<=", "meaning": "share of non-baseline runs ending below starting cash"},
+  "commodity_effective_number_min": {"value": 6, "direction": ">=", "meaning": "1/HHI of buy volume by commodity"},
+  "country_effective_number_min": {"value": 3, "direction": ">=", "meaning": "1/HHI of country visits"},
+  "upper_bound_saturation_max": {"value": 0.05, "direction": "<=", "meaning": "share of commodity-days at the upper price bound"}
+ },
+ "pareto_objectives": [
+  {"metric": "viable_strategies", "direction": "max"},
+  {"metric": "best_to_second_median_ratio", "direction": "min"},
+  {"metric": "commodity_effective_number", "direction": "max"},
+  {"metric": "severe_setback_share", "direction": "min"},
+  {"metric": "first_upgrade_day_median", "direction": "max"}
+ ]
+}

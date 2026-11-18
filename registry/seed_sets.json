@@ -1,0 +1,8 @@
+{
+ "note": "Fixed engine seed sets (BALANCING_PROTOCOL §3: seeds are fixed before running). Sets are disjoint. Exploratory seeds are for search and sensitivity; held-out seeds are only for confirming a shortlist and must not be used while choosing candidates. Smoke seeds validate the lab itself.",
+ "sets": {
+  "smoke": {"range": [1, 10], "purpose": "lab validation only"},
+  "exploratory": {"range": [1000, 9999], "purpose": "baseline characterization, sensitivity, interactions, search"},
+  "heldout": {"range": [100000, 199999], "purpose": "confirmation of shortlisted candidates only"}
+ }
+}

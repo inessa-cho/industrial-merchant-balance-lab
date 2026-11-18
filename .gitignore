@@ -25,3 +25,7 @@ venv/
 scratch/
 tmp/
 *.log
+
+# Pinned dependency checkouts (scripts/fetch_deps.sh) and run state
+vendor/
+runs/

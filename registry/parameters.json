@@ -1,0 +1,1081 @@
+{
+ "registry_version": "1.0",
+ "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+ "note": "Approved tunable numeric parameters (engine config override interface). Baselines are read from the pinned engine and checked against 'baseline' here. Structural rules are not listed and cannot be overridden.",
+ "parameters": [
+  {
+   "id": "start.cash",
+   "path": "start.cash",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    500,
+    100000
+   ],
+   "candidates": [
+    2500,
+    5000,
+    10000,
+    20000
+   ],
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 1000,
+    "high": 40000
+   },
+   "group": "start",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-EVAL-02",
+    "OP-BAL-07"
+   ],
+   "description": "Starting cash",
+   "baseline": 5000
+  },
+  {
+   "id": "ship.t1.capacity",
+   "path": "ship.tiers[1].capacity",
+   "kind": "runtime_override",
+   "type": "integer",
+   "unit": "cargo units",
+   "range": [
+    5,
+    2000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 10,
+    "high": 160
+   },
+   "group": "ship_capacity",
+   "constraints": [
+    "ship capacities strictly increase with tier (engine)"
+   ],
+   "open_parameter_refs": [
+    "OP-SHIP-01",
+    "OP-BAL-02",
+    "OP-BAL-07"
+   ],
+   "description": "Tier 1 cargo capacity",
+   "baseline": 40
+  },
+  {
+   "id": "ship.t1.value",
+   "path": "ship.tiers[1].base_value",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    0,
+    2000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 750.0,
+    "high": 12000
+   },
+   "group": "ship_value",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-SHIP-03"
+   ],
+   "description": "Tier 1 ship asset base value (depreciation basis and upgrade credit)",
+   "baseline": 3000
+  },
+  {
+   "id": "ship.t2.capacity",
+   "path": "ship.tiers[2].capacity",
+   "kind": "runtime_override",
+   "type": "integer",
+   "unit": "cargo units",
+   "range": [
+    5,
+    2000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 20,
+    "high": 320
+   },
+   "group": "ship_capacity",
+   "constraints": [
+    "ship capacities strictly increase with tier (engine)"
+   ],
+   "open_parameter_refs": [
+    "OP-SHIP-01",
+    "OP-BAL-02",
+    "OP-BAL-07"
+   ],
+   "description": "Tier 2 cargo capacity",
+   "baseline": 80
+  },
+  {
+   "id": "ship.t2.price",
+   "path": "ship.tiers[2].upgrade_cost",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    0,
+    2000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 2250.0,
+    "high": 36000
+   },
+   "group": "ship_price",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-SHIP-02",
+    "OP-BAL-07"
+   ],
+   "description": "Tier 2 ship price (upgrade cost before the depreciated-value credit)",
+   "baseline": 9000
+  },
+  {
+   "id": "ship.t2.value",
+   "path": "ship.tiers[2].base_value",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    0,
+    2000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 2250.0,
+    "high": 36000
+   },
+   "group": "ship_value",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-SHIP-03"
+   ],
+   "description": "Tier 2 ship asset base value (depreciation basis and upgrade credit)",
+   "baseline": 9000
+  },
+  {
+   "id": "ship.t3.capacity",
+   "path": "ship.tiers[3].capacity",
+   "kind": "runtime_override",
+   "type": "integer",
+   "unit": "cargo units",
+   "range": [
+    5,
+    2000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 40,
+    "high": 640
+   },
+   "group": "ship_capacity",
+   "constraints": [
+    "ship capacities strictly increase with tier (engine)"
+   ],
+   "open_parameter_refs": [
+    "OP-SHIP-01",
+    "OP-BAL-02",
+    "OP-BAL-07"
+   ],
+   "description": "Tier 3 cargo capacity",
+   "baseline": 160
+  },
+  {
+   "id": "ship.t3.price",
+   "path": "ship.tiers[3].upgrade_cost",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    0,
+    2000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 6500.0,
+    "high": 104000
+   },
+   "group": "ship_price",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-SHIP-02",
+    "OP-BAL-07"
+   ],
+   "description": "Tier 3 ship price (upgrade cost before the depreciated-value credit)",
+   "baseline": 26000
+  },
+  {
+   "id": "ship.t3.value",
+   "path": "ship.tiers[3].base_value",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    0,
+    2000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 6500.0,
+    "high": 104000
+   },
+   "group": "ship_value",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-SHIP-03"
+   ],
+   "description": "Tier 3 ship asset base value (depreciation basis and upgrade credit)",
+   "baseline": 26000
+  },
+  {
+   "id": "ship.t4.capacity",
+   "path": "ship.tiers[4].capacity",
+   "kind": "runtime_override",
+   "type": "integer",
+   "unit": "cargo units",
+   "range": [
+    5,
+    2000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 80,
+    "high": 1280
+   },
+   "group": "ship_capacity",
+   "constraints": [
+    "ship capacities strictly increase with tier (engine)"
+   ],
+   "open_parameter_refs": [
+    "OP-SHIP-01",
+    "OP-BAL-02",
+    "OP-BAL-07"
+   ],
+   "description": "Tier 4 cargo capacity",
+   "baseline": 320
+  },
+  {
+   "id": "ship.t4.price",
+   "path": "ship.tiers[4].upgrade_cost",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    0,
+    2000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 17500.0,
+    "high": 280000
+   },
+   "group": "ship_price",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-SHIP-02",
+    "OP-BAL-07"
+   ],
+   "description": "Tier 4 ship price (upgrade cost before the depreciated-value credit)",
+   "baseline": 70000
+  },
+  {
+   "id": "ship.t4.value",
+   "path": "ship.tiers[4].base_value",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    0,
+    2000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 17500.0,
+    "high": 280000
+   },
+   "group": "ship_value",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-SHIP-03"
+   ],
+   "description": "Tier 4 ship asset base value (depreciation basis and upgrade credit)",
+   "baseline": 70000
+  },
+  {
+   "id": "ship.depreciation.rate",
+   "path": "ship.depreciation.rate_per_day",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction/day",
+   "range": [
+    0,
+    0.05
+   ],
+   "candidates": [
+    0.0,
+    0.004,
+    0.01,
+    0.02
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 0.05
+   },
+   "group": "ship_depreciation",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-SHIP-04",
+    "OP-BAL-07"
+   ],
+   "description": "Linear ship depreciation per day-end",
+   "baseline": 0.004
+  },
+  {
+   "id": "ship.depreciation.floor",
+   "path": "ship.depreciation.floor_fraction",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction",
+   "range": [
+    0,
+    1
+   ],
+   "candidates": [
+    0.25,
+    0.5,
+    0.75
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 1
+   },
+   "group": "ship_depreciation",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-SHIP-04"
+   ],
+   "description": "Minimum ship value as fraction of base value",
+   "baseline": 0.5
+  },
+  {
+   "id": "bank.interest",
+   "path": "bank.interest_rate_per_day",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction/day",
+   "range": [
+    0,
+    0.05
+   ],
+   "candidates": [
+    0.0,
+    0.0025,
+    0.005,
+    0.01,
+    0.02
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 0.05
+   },
+   "group": "bank",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-BANK-01"
+   ],
+   "description": "Daily compound interest rate",
+   "baseline": 0.005
+  },
+  {
+   "id": "bank.loan_limit",
+   "path": "bank.loan_limit",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    0,
+    500000
+   ],
+   "candidates": [
+    0,
+    5000,
+    10000,
+    20000,
+    50000
+   ],
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 1000,
+    "high": 100000
+   },
+   "group": "bank",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-BANK-03"
+   ],
+   "description": "Maximum total debt",
+   "baseline": 10000
+  },
+  {
+   "id": "insurance.premium",
+   "path": "insurance.premium_rate",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction of cargo cost per move",
+   "range": [
+    0,
+    0.2
+   ],
+   "candidates": [
+    0.005,
+    0.01,
+    0.02,
+    0.04
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 0.2
+   },
+   "group": "insurance",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-INS-01"
+   ],
+   "description": "Premium per insured move",
+   "baseline": 0.02
+  },
+  {
+   "id": "insurance.accident_p",
+   "path": "insurance.accident_probability_per_move",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "probability",
+   "range": [
+    0,
+    0.5
+   ],
+   "candidates": [
+    0.0,
+    0.02,
+    0.04,
+    0.08,
+    0.15
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 0.5
+   },
+   "group": "accident",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-INS-02",
+    "OP-BAL-06"
+   ],
+   "description": "Accident probability per move",
+   "baseline": 0.04
+  },
+  {
+   "id": "insurance.loss_rate",
+   "path": "insurance.loss_rate",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction",
+   "range": [
+    0,
+    1
+   ],
+   "candidates": [
+    0.1,
+    0.25,
+    0.4,
+    0.6
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 1
+   },
+   "group": "accident",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-INS-03",
+    "OP-BAL-06"
+   ],
+   "description": "Share of each held commodity lost (floor-rounded per commodity, structural)",
+   "baseline": 0.25
+  },
+  {
+   "id": "insurance.compensation",
+   "path": "insurance.compensation_rate",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction",
+   "range": [
+    0,
+    1
+   ],
+   "candidates": [
+    0.5,
+    0.8,
+    1.0
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 1
+   },
+   "group": "insurance",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-INS-04"
+   ],
+   "description": "Compensation share of lost purchase cost",
+   "baseline": 0.8
+  },
+  {
+   "id": "house.t1.price",
+   "path": "house.tiers[1].price",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    100,
+    5000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 3000.0,
+    "high": 48000
+   },
+   "group": "house",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-HOUSE-01"
+   ],
+   "description": "House tier 1 price",
+   "baseline": 12000
+  },
+  {
+   "id": "house.t2.price",
+   "path": "house.tiers[2].price",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    100,
+    5000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 8750.0,
+    "high": 140000
+   },
+   "group": "house",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-HOUSE-01"
+   ],
+   "description": "House tier 2 price",
+   "baseline": 35000
+  },
+  {
+   "id": "house.t3.price",
+   "path": "house.tiers[3].price",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    100,
+    5000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 22500.0,
+    "high": 360000
+   },
+   "group": "house",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-HOUSE-01"
+   ],
+   "description": "House tier 3 price",
+   "baseline": 90000
+  },
+  {
+   "id": "house.spread",
+   "path": "house.adjustment_bounds",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction (symmetric \u00b1)",
+   "range": [
+    0,
+    0.2
+   ],
+   "candidates": [
+    0.0,
+    0.1,
+    0.2
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 0.2
+   },
+   "group": "house",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-HOUSE-03",
+    "OP-HOUSE-06"
+   ],
+   "description": "Resale/final adjustment half-width; applied as [-s, +s] (the \u00b120% limit is structural)",
+   "baseline": 0.2
+  },
+  {
+   "id": "car.t1.price",
+   "path": "car.tiers[1].price",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    100,
+    2000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 750.0,
+    "high": 12000
+   },
+   "group": "car",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-CAR-01"
+   ],
+   "description": "Car tier 1 price",
+   "baseline": 3000
+  },
+  {
+   "id": "car.t2.price",
+   "path": "car.tiers[2].price",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    100,
+    2000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 2500.0,
+    "high": 40000
+   },
+   "group": "car",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-CAR-01"
+   ],
+   "description": "Car tier 2 price",
+   "baseline": 10000
+  },
+  {
+   "id": "car.t3.price",
+   "path": "car.tiers[3].price",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "credits",
+   "range": [
+    100,
+    2000000
+   ],
+   "candidates": null,
+   "sampling": {
+    "distribution": "log_uniform",
+    "low": 7500.0,
+    "high": 120000
+   },
+   "group": "car",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-CAR-01"
+   ],
+   "description": "Car tier 3 price",
+   "baseline": 30000
+  },
+  {
+   "id": "car.depreciation.rate",
+   "path": "car.depreciation.rate_per_day",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction/day",
+   "range": [
+    0,
+    0.1
+   ],
+   "candidates": [
+    0.005,
+    0.015,
+    0.03
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 0.1
+   },
+   "group": "car",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-CAR-02"
+   ],
+   "description": "Declining-balance car depreciation per day-end",
+   "baseline": 0.015
+  },
+  {
+   "id": "car.depreciation.floor",
+   "path": "car.depreciation.floor_fraction",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction",
+   "range": [
+    0,
+    1
+   ],
+   "candidates": [
+    0.1,
+    0.2,
+    0.4
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 1
+   },
+   "group": "car",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-CAR-02"
+   ],
+   "description": "Minimum car value fraction",
+   "baseline": 0.2
+  },
+  {
+   "id": "price.bound_L",
+   "path": "economy.price_bounds.L",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "\u00d7 P0",
+   "range": [
+    0.05,
+    1.0
+   ],
+   "candidates": [
+    0.25,
+    0.4,
+    0.6
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0.05,
+    "high": 1.0
+   },
+   "group": "price_bounds",
+   "constraints": [
+    "L < U (engine)"
+   ],
+   "open_parameter_refs": [
+    "OP-ECON-04"
+   ],
+   "description": "Common lower price-bound multiplier",
+   "baseline": 0.4
+  },
+  {
+   "id": "price.bound_U",
+   "path": "economy.price_bounds.U",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "\u00d7 P0",
+   "range": [
+    1.0,
+    10
+   ],
+   "candidates": [
+    1.8,
+    2.6,
+    4.0
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 1.0,
+    "high": 10
+   },
+   "group": "price_bounds",
+   "constraints": [
+    "L < U (engine)"
+   ],
+   "open_parameter_refs": [
+    "OP-ECON-04"
+   ],
+   "description": "Common upper price-bound multiplier",
+   "baseline": 2.6
+  },
+  {
+   "id": "price.drift_sd",
+   "path": "economy.random_drift.sd",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction/day",
+   "range": [
+    0,
+    0.2
+   ],
+   "candidates": [
+    0.0,
+    0.006,
+    0.012,
+    0.024,
+    0.048
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 0.2
+   },
+   "group": "price_noise",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-ECON-01",
+    "OP-BAL-01"
+   ],
+   "description": "Sd of the daily truncated-normal drift r",
+   "baseline": 0.012
+  },
+  {
+   "id": "price.drift_bound",
+   "path": "economy.random_drift.bounds",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction (symmetric \u00b1)",
+   "range": [
+    0,
+    0.3
+   ],
+   "candidates": [
+    0.0,
+    0.015,
+    0.03,
+    0.06,
+    0.12
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 0.3
+   },
+   "group": "price_noise",
+   "constraints": [
+    "combined worst-case daily move must stay under the sanity threshold (engine content validation)"
+   ],
+   "open_parameter_refs": [
+    "OP-ECON-01"
+   ],
+   "description": "Truncation half-width of r; applied as [-b, +b]",
+   "baseline": 0.03
+  },
+  {
+   "id": "k.step_sd",
+   "path": "economy.k_variation.step_sd",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "K units/day",
+   "range": [
+    0,
+    0.2
+   ],
+   "candidates": [
+    0.0,
+    0.0075,
+    0.015,
+    0.03
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 0.2
+   },
+   "group": "k_walk",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-ECON-07"
+   ],
+   "description": "Sd of the daily K random-walk step",
+   "baseline": 0.015
+  },
+  {
+   "id": "k.max_dev",
+   "path": "economy.k_variation.max_deviation_from_base",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction of K0",
+   "range": [
+    0,
+    0.5
+   ],
+   "candidates": [
+    0.0,
+    0.03,
+    0.06,
+    0.12
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 0.5
+   },
+   "group": "k_walk",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-ECON-07"
+   ],
+   "description": "Random-walk bound relative to K0",
+   "baseline": 0.06
+  },
+  {
+   "id": "inventory.u_bound",
+   "path": "economy.inventory_u.bounds",
+   "kind": "runtime_override",
+   "type": "number",
+   "unit": "fraction (symmetric \u00b1)",
+   "range": [
+    0,
+    1
+   ],
+   "candidates": [
+    0.0,
+    0.15,
+    0.3,
+    0.6
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 1
+   },
+   "group": "inventory",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-ECON-09"
+   ],
+   "description": "Daily inventory variation half-width; applied as [-u, +u]",
+   "baseline": 0.3
+  },
+  {
+   "id": "supply_chain.weight_scale",
+   "path": "derived:edge_weight_scale",
+   "kind": "derived_content_override",
+   "type": "number",
+   "unit": "\u00d7 baseline weight",
+   "range": [
+    0,
+    3
+   ],
+   "candidates": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 3
+   },
+   "group": "supply_chain",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-BAL-04",
+    "OP-ECON-02"
+   ],
+   "description": "Multiplies all 45 approved edge weights (content_overrides.edge_weight; topology and signs unchanged) and widens economy.supply_chain.weight_range by the same factor when > 1 (OP-ECON-02 is a Balance item). The engine still enforces the sanity threshold.",
+   "baseline": 1.0
+  },
+  {
+   "id": "news.effect_scale",
+   "path": "derived:effect_rate_scale",
+   "kind": "derived_content_override",
+   "type": "number",
+   "unit": "\u00d7 baseline rate",
+   "range": [
+    0,
+    3
+   ],
+   "candidates": [
+    0.5,
+    0.75,
+    1.0,
+    1.25
+   ],
+   "sampling": {
+    "distribution": "uniform",
+    "low": 0,
+    "high": 3
+   },
+   "group": "news",
+   "constraints": [],
+   "open_parameter_refs": [
+    "OP-BAL-01",
+    "OP-CONTENT-01"
+   ],
+   "description": "Multiplies every approved direct-effect rate (content_overrides.effect_rate; targets and directions unchanged) and the per-tier rate ranges by the same factor (OP-CONTENT-01 baseline). The engine still enforces the sanity threshold (OP-ECON-12).",
+   "baseline": 1.0
+  }
+ ],
+ "not_runtime_parameters": [
+  {
+   "path": "economy.news.direct_rate_range_by_tier",
+   "why": "content-generation constraint (OP-CONTENT-01); validates episode rates at load and does not change play by itself. Scaled together with the rates by news.effect_scale."
+  },
+  {
+   "path": "economy.news.min_effects_per_direction_by_tier",
+   "why": "content-generation constraint (OP-CONTENT-03)"
+  },
+  {
+   "path": "economy.supply_chain.weight_range / max_outgoing_edges",
+   "why": "content-validation limits (OP-ECON-02/03); edges are approved data. weight_range is widened together with supply_chain.weight_scale."
+  },
+  {
+   "path": "economy.sanity_threshold",
+   "why": "engine invariant / content-validation limit (OP-ECON-12); not a play parameter"
+  },
+  {
+   "path": "initial_parameters.json news.max_share_of_direct_effects_per_commodity, validation_limits",
+   "why": "dataset-build validator limits only; not read by the engine at runtime"
+  },
+  {
+   "path": "content: base prices, base_k, base_stock per market, individual effect rates and edge weights",
+   "why": "supported by engine content_overrides (OP-DATA-06, OP-ECON-06, OP-DATA-08) but not enumerated individually here; use parameter-set 'raw_overrides' for targeted studies"
+  }
+ ]
+}

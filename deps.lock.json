@@ -1,0 +1,18 @@
+{
+ "engine": {
+  "repository": "https://github.com/inessa-cho/industrial-merchant.git",
+  "commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "version": "0.3.0",
+  "content_version": "1.0.3",
+  "rng_version": "im-rng-1",
+  "checkout": "vendor/industrial-merchant"
+ },
+ "agent_lab": {
+  "repository": "https://github.com/inessa-cho/industrial-merchant-agent-lab.git",
+  "commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38",
+  "version": "0.1.0",
+  "record_schema_version": "1.0",
+  "checkout": "vendor/industrial-merchant-agent-lab"
+ },
+ "note": "Exact dependency pins (main repo OP-REPO-01, BALANCING_PROTOCOL §3). Neither dependency is copied into this repository: scripts/fetch_deps.sh checks both commits out into the git-ignored vendor/ directory and im_balance_lab.deps verifies commits, versions, clean tracked files and that Agent Lab's own engine pin equals this engine pin."
+}
