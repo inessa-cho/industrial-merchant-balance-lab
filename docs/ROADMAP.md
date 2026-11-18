@@ -34,4 +34,4 @@ Complete 2026-11-18 (Balance Lab 0.1.0).
 ## Hardware
 
 - Development on Mac.
-- Bulk simulation on Flip-2 (CPU): prepared, not deployed (docs/FLIP2_DEPLOYMENT_HANDOFF.md).
+- Bulk simulation on Flip-2 (CPU): deployed and verified 2026-11-18 as a Flip Farm job (docs/FLIP2_OPERATIONS.md, reports/FLIP2_DEPLOYMENT_001.md). Round-001 planned, not started (reports/ROUND_001_PLAN_PROPOSAL.md).

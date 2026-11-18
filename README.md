@@ -67,7 +67,10 @@ python3 -m unittest discover -s tests -t tests         # 34 tests (IM_RUN_DEP_SU
 |---|---|
 | [docs/GUIDE.md](docs/GUIDE.md) | Architecture, parameter registry, experiment specs, methods, metrics, statistics, evaluation, information boundaries, CLI, known gaps |
 | [docs/STORAGE_AND_RETENTION.md](docs/STORAGE_AND_RETENTION.md) | SQLite schema, run states, retention options, storage estimates for 10k, 100k and 1M games |
-| [docs/FLIP2_DEPLOYMENT_HANDOFF.md](docs/FLIP2_DEPLOYMENT_HANDOFF.md) | Exact commands for a future Termux deployment (not deployed) |
+| [docs/FLIP2_OPERATIONS.md](docs/FLIP2_OPERATIONS.md) | Flip-2 deployment, Flip Farm job integration, operations (deployed 2026-11-18) |
+| [reports/FLIP2_DEPLOYMENT_001.md](reports/FLIP2_DEPLOYMENT_001.md) | Deployment verification, performance, recommended configuration |
+| [reports/ROUND_001_PLAN_PROPOSAL.md](reports/ROUND_001_PLAN_PROPOSAL.md) | Proposed first balancing round (not started) |
+| [docs/FLIP2_DEPLOYMENT_HANDOFF.md](docs/FLIP2_DEPLOYMENT_HANDOFF.md) | Original pre-deployment handoff (superseded by FLIP2_OPERATIONS) |
 | [BALANCING_PROTOCOL.md](docs/BALANCING_PROTOCOL.md) | Validation areas and round procedure (approved) |
 | [EXPERIMENT_RECORD_FORMAT.md](docs/EXPERIMENT_RECORD_FORMAT.md) | Required round contents (approved). `python3 -m im_balance_lab round` writes them. |
 | [ROADMAP.md](docs/ROADMAP.md) | Phases |

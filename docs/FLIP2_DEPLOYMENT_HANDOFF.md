@@ -1,4 +1,6 @@
-# Flip-2 Deployment Handoff (prepared, NOT deployed)
+# Flip-2 Deployment Handoff (historical)
+
+> **Superseded.** Flip-2 was deployed on 2026-11-18 as a Flip Farm job. Use [FLIP2_OPERATIONS.md](FLIP2_OPERATIONS.md) instead. The standalone commands below were the pre-deployment plan.
 
 This is for the separate deployment phase on the Galaxy Z Flip4 ("Flip-2", Termux). Nothing in this document has been run on the device. The existing Flip Farm scheduler and other workloads must not be changed. Concurrency, thermal limits and scheduler integration are decided in that phase.
 
