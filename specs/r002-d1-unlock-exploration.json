@@ -1,0 +1,198 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "r002-d1-unlock-exploration",
+ "version": 1,
+ "kind": "ablation",
+ "question": {
+  "refs": [
+   "OP-BAL-03",
+   "OP-GAME-01"
+  ],
+  "text": "Do agents under-use newly unlocked goods because they under-explore the late countries D-F? Same logic with stronger exploration."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "baseline"
+ },
+ "agents": [
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1__default",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1__explore_bonus",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "explore_bonus_fraction": 0.05
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1__explore_fresh",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "explore_bonus_fraction": 0.05,
+    "explore_age_days": 2
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__pb1__default",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__pb1__explore_bonus",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "explore_bonus_fraction": 0.05
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__pb1__explore_fresh",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "explore_bonus_fraction": 0.05,
+    "explore_age_days": 2
+   }
+  },
+  {
+   "name": "route_optimizer",
+   "label": "route_optimizer__pb1__default",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "route_optimizer",
+   "label": "route_optimizer__pb1__explore_bonus",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "explore_bonus_fraction": 0.05
+   }
+  },
+  {
+   "name": "route_optimizer",
+   "label": "route_optimizer__pb1__explore_fresh",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "explore_bonus_fraction": 0.05,
+    "explore_age_days": 2
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__default",
+   "config": {}
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__explore_bonus",
+   "config": {
+    "explore_bonus_fraction": 0.05
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__explore_fresh",
+   "config": {
+    "explore_bonus_fraction": 0.05,
+    "explore_age_days": 2
+   }
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 100,
+  "offset": 1000
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "arbitrage__pb1__explore_bonus",
+   "b": "arbitrage__pb1__default"
+  },
+  {
+   "a": "arbitrage__pb1__explore_fresh",
+   "b": "arbitrage__pb1__default"
+  },
+  {
+   "a": "inventory_optimizer__pb1__explore_bonus",
+   "b": "inventory_optimizer__pb1__default"
+  },
+  {
+   "a": "inventory_optimizer__pb1__explore_fresh",
+   "b": "inventory_optimizer__pb1__default"
+  },
+  {
+   "a": "route_optimizer__pb1__explore_bonus",
+   "b": "route_optimizer__pb1__default"
+  },
+  {
+   "a": "route_optimizer__pb1__explore_fresh",
+   "b": "route_optimizer__pb1__default"
+  },
+  {
+   "a": "hybrid__explore_bonus",
+   "b": "hybrid__default"
+  },
+  {
+   "a": "hybrid__explore_fresh",
+   "b": "hybrid__default"
+  }
+ ],
+ "notes": "Exploration keys only (explore_bonus_fraction, explore_age_days); upgrade policy payback 1.0 for the non-hybrid logics so ships grow as in play.",
+ "limits": {
+  "max_games": 1300,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

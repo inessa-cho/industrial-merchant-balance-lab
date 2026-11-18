@@ -1,0 +1,347 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "r002-a1-upgrade-policy",
+ "version": 1,
+ "kind": "ablation",
+ "question": {
+  "refs": [
+   "OP-BAL-07",
+   "OP-EVAL-02",
+   "OP-SHIP-01"
+  ],
+  "text": "Separate trading logic from ship-upgrade policy: five trading logics x {never, eager, payback 1.0, payback 3.0, payback 1.0 with working-capital reserve = starting cash}."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "baseline"
+ },
+ "agents": [
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__never",
+   "config": {
+    "upgrade_policy": "never"
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__eager",
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb3",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 3.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
+  },
+  {
+   "name": "news",
+   "label": "news__never",
+   "config": {
+    "upgrade_policy": "never"
+   }
+  },
+  {
+   "name": "news",
+   "label": "news__eager",
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "news",
+   "label": "news__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "news",
+   "label": "news__pb3",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 3.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "news",
+   "label": "news__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__never",
+   "config": {
+    "upgrade_policy": "never"
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__eager",
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__pb3",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 3.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
+  },
+  {
+   "name": "route_optimizer",
+   "label": "route_optimizer__never",
+   "config": {
+    "upgrade_policy": "never"
+   }
+  },
+  {
+   "name": "route_optimizer",
+   "label": "route_optimizer__eager",
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "route_optimizer",
+   "label": "route_optimizer__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "route_optimizer",
+   "label": "route_optimizer__pb3",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 3.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "route_optimizer",
+   "label": "route_optimizer__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__never",
+   "config": {
+    "upgrade_policy": "never"
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__eager",
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__pb3",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 3.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 100,
+  "offset": 1000
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "arbitrage__eager",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "arbitrage__pb1",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "arbitrage__pb3",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "arbitrage__wc",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "news__eager",
+   "b": "news__never"
+  },
+  {
+   "a": "news__pb1",
+   "b": "news__never"
+  },
+  {
+   "a": "news__pb3",
+   "b": "news__never"
+  },
+  {
+   "a": "news__wc",
+   "b": "news__never"
+  },
+  {
+   "a": "inventory_optimizer__eager",
+   "b": "inventory_optimizer__never"
+  },
+  {
+   "a": "inventory_optimizer__pb1",
+   "b": "inventory_optimizer__never"
+  },
+  {
+   "a": "inventory_optimizer__pb3",
+   "b": "inventory_optimizer__never"
+  },
+  {
+   "a": "inventory_optimizer__wc",
+   "b": "inventory_optimizer__never"
+  },
+  {
+   "a": "route_optimizer__eager",
+   "b": "route_optimizer__never"
+  },
+  {
+   "a": "route_optimizer__pb1",
+   "b": "route_optimizer__never"
+  },
+  {
+   "a": "route_optimizer__pb3",
+   "b": "route_optimizer__never"
+  },
+  {
+   "a": "route_optimizer__wc",
+   "b": "route_optimizer__never"
+  },
+  {
+   "a": "hybrid__eager",
+   "b": "hybrid__never"
+  },
+  {
+   "a": "hybrid__pb1",
+   "b": "hybrid__never"
+  },
+  {
+   "a": "hybrid__pb3",
+   "b": "hybrid__never"
+  },
+  {
+   "a": "hybrid__wc",
+   "b": "hybrid__never"
+  }
+ ],
+ "notes": "Upgrade keys only (upgrade_policy, upgrade_payback, upgrade_reserve_fraction); all other keys are each logic's defaults. arbitrage__never/news__never/inventory_optimizer__never/route_optimizer__never equal the round-001 agents; hybrid__pb1 differs from hybrid only in upgrade_payback (1.0 vs 1.2).",
+ "limits": {
+  "max_games": 2600,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

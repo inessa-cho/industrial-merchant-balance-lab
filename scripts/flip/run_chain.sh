@@ -3,6 +3,7 @@
 #
 #   scripts/flip/run_chain.sh SPEC TAG MAX_JOBS LOGDIR
 #
+# Job names are ${JOB_PREFIX:-r001}-TAG-N (set JOB_PREFIX=r002 for round-002).
 # Each job: submit.sh --workers 2 --max-seconds 3300 (the approved configuration), start the read-only device
 # sampler, wait for the farm job to reach a terminal state, stop the sampler, `farm queue collect` (sha256
 # verified), merge_collected.py into runs/<experiment_id>-flip2 (duplicate-safe). The next job resumes the
@@ -19,7 +20,7 @@ mkdir -p "$LOGDIR"
 log() { echo "[$(date '+%F %T')] $*" | tee -a "$LOGDIR/chain.log"; }
 
 for n in $(seq 1 "$MAXJOBS"); do
-  JOB=r001-$TAG-$n
+  JOB=${JOB_PREFIX:-r001}-$TAG-$n
   log "$JOB: submit $SPEC"
   ssh -n -o BatchMode=yes flip2 "rm -f ~/im/logs/STOP-$JOB ~/im/logs/samples-$JOB.jsonl; cd ~/im/current && setsid -f ~/farm/venvs/base/bin/python scripts/flip/sample_device.py --out ~/im/logs/samples-$JOB.jsonl --interval 15 --state \$HOME/im/state/$EXP --until-file ~/im/logs/STOP-$JOB --max-seconds 4500 </dev/null >/dev/null 2>&1"
   scripts/flip/submit.sh "$SPEC" "$JOB" --workers 2 --max-seconds 3300 --timeout 4200 >>"$LOGDIR/chain.log" 2>&1
