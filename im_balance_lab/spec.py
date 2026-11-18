@@ -65,7 +65,7 @@ def _agent_specs(spec):
     _, al, _ = _l()
     a = spec["agents"]
     if a == "all":
-        a = al.registry.names()
+        a = builtin_agents()
     out = []
     for x in a:
         x = {"name": x} if isinstance(x, str) else x
@@ -74,6 +74,14 @@ def _agent_specs(spec):
     if len(labels) != len(set(labels)) or PROBE_LABEL in labels:
         raise SpecError("agent labels must be unique")
     return out
+
+
+def builtin_agents():
+    """The approved Agent Lab portfolio only (classes defined in im_agent_lab.agents), so "all" never depends on
+    agents registered at runtime (tests, notebooks)."""
+    from .deps import load as _l
+    _, al, _ = _l()
+    return [n for n in al.registry.names() if al.registry.get(n).__module__.startswith("im_agent_lab.agents.")]
 
 
 def _seeds(spec):

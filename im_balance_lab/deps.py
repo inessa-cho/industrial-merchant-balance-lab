@@ -76,6 +76,7 @@ def load():
     import industrial_merchant as im
     import im_agent_lab
     from im_agent_lab import registry, metrics as al_metrics, runner as al_runner, engine as al_engine
+    registry.names()   # load the built-in agents now: Agent Lab 0.1.0 skips them if anything registers first (known defect)
     if im.ENGINE_VERSION != LOCK["engine"]["version"]:
         raise DependencyError(f"engine version {im.ENGINE_VERSION} != {LOCK['engine']['version']}")
     if im_agent_lab.AGENT_LAB_VERSION != LOCK["agent_lab"]["version"]:

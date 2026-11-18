@@ -70,6 +70,10 @@ def main(argv=None):
         if a.run_suites:
             e = ROOT / LOCK["engine"]["checkout"]
             l = ROOT / LOCK["agent_lab"]["checkout"]
+            # Agent Lab 0.1.0's own tests read <agent-lab>/vendor/industrial-merchant directly (they ignore IM_ENGINE_PATH):
+            # give it its own git-ignored checkout of the same pinned commit, from our engine checkout (offline).
+            if not (l / "vendor/industrial-merchant/.git").exists():
+                subprocess.run([str(l / "scripts/fetch_engine.sh"), str(e)], cwd=l, check=True, capture_output=True)
             res = {"engine_tests": subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "tests"], cwd=e, capture_output=True, text=True),
                    "content_validation": subprocess.run([sys.executable, "-I", "scripts/validate/validate_data.py"], cwd=e, capture_output=True, text=True),
                    "agent_lab_tests": subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "tests"], cwd=l, capture_output=True, text=True,
