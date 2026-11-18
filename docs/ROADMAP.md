@@ -34,4 +34,4 @@ Complete 2026-11-18 (Balance Lab 0.1.0).
 ## Hardware
 
 - Development on Mac.
-- Bulk simulation on Flip-2 (CPU): deployed and verified 2026-11-18 as a Flip Farm job (docs/FLIP2_OPERATIONS.md, reports/FLIP2_DEPLOYMENT_001.md). Round-001 (priority subset, 10,040 games) completed 2026-11-18: experiments/round-001/README.md. Round-002 waits for owner review.
+- Bulk simulation on Flip-2 (CPU): deployed and verified 2026-11-18 as a Flip Farm job (docs/FLIP2_OPERATIONS.md, reports/FLIP2_DEPLOYMENT_001.md). Round-001 (priority subset, 10,040 games) completed 2026-11-18: experiments/round-001/README.md. Round-002 plan proposed (reports/round-002-planning/ROUND_002_PLAN_PROPOSAL.md) and waits for owner approval; not started.

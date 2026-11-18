@@ -1,0 +1,44 @@
+{
+ "r002-a1-upgrade-policy": {
+  "games": 2600,
+  "flip2_hours_2workers": 0.84,
+  "jobs_55min": 1,
+  "storage_mb": 20.0
+ },
+ "r002-a2-upgrade-timing": {
+  "games": 1400,
+  "flip2_hours_2workers": 0.54,
+  "jobs_55min": 1,
+  "storage_mb": 10.8
+ },
+ "r002-b1-capacity-curves": {
+  "games": 5400,
+  "flip2_hours_2workers": 1.38,
+  "jobs_55min": 2,
+  "storage_mb": 41.6
+ },
+ "r002-b2-tier34-price": {
+  "games": 3600,
+  "flip2_hours_2workers": 0.99,
+  "jobs_55min": 2,
+  "storage_mb": 27.7
+ },
+ "r002-c1-capacity-x-price": {
+  "games": 5400,
+  "flip2_hours_2workers": 1.44,
+  "jobs_55min": 2,
+  "storage_mb": 41.6
+ },
+ "r002-d1-unlock-exploration": {
+  "games": 1300,
+  "flip2_hours_2workers": 0.48,
+  "jobs_55min": 1,
+  "storage_mb": 10.0
+ },
+ "r002-d2-unlock-economy": {
+  "games": 1800,
+  "flip2_hours_2workers": 0.59,
+  "jobs_55min": 1,
+  "storage_mb": 13.9
+ }
+}

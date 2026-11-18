@@ -1,0 +1,210 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "r002-c1-capacity-x-price",
+ "version": 1,
+ "kind": "interaction",
+ "question": {
+  "refs": [
+   "OP-SHIP-01",
+   "OP-SHIP-02",
+   "OP-BAL-07"
+  ],
+  "text": "Capacity curve x ship-price level (x1, x2 on tiers 2-4) for the two curves shortlisted after B1/B2 review."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "candidates",
+  "sets": [
+   {
+    "name": "moderate__price_x1",
+    "values": {
+     "ship.t1.capacity": 40,
+     "ship.t2.capacity": 70,
+     "ship.t3.capacity": 120,
+     "ship.t4.capacity": 200
+    }
+   },
+   {
+    "name": "moderate__price_x2",
+    "values": {
+     "ship.t1.capacity": 40,
+     "ship.t2.capacity": 70,
+     "ship.t3.capacity": 120,
+     "ship.t4.capacity": 200,
+     "ship.t2.price": 18000,
+     "ship.t3.price": 52000,
+     "ship.t4.price": 140000
+    }
+   },
+   {
+    "name": "linear__price_x1",
+    "values": {
+     "ship.t1.capacity": 40,
+     "ship.t2.capacity": 80,
+     "ship.t3.capacity": 120,
+     "ship.t4.capacity": 160
+    }
+   },
+   {
+    "name": "linear__price_x2",
+    "values": {
+     "ship.t1.capacity": 40,
+     "ship.t2.capacity": 80,
+     "ship.t3.capacity": 120,
+     "ship.t4.capacity": 160,
+     "ship.t2.price": 18000,
+     "ship.t3.price": 52000,
+     "ship.t4.price": 140000
+    }
+   },
+   {
+    "name": "baseline_capacity__price_x2",
+    "values": {
+     "ship.t2.price": 18000,
+     "ship.t3.price": 52000,
+     "ship.t4.price": 140000
+    }
+   }
+  ]
+ },
+ "agents": [
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__never",
+   "config": {
+    "upgrade_policy": "never"
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__eager",
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__eager",
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "route_optimizer",
+   "label": "route_optimizer__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "news",
+   "label": "news__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid",
+   "config": {}
+  },
+  {
+   "name": "aggressive",
+   "label": "aggressive",
+   "config": {}
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 100,
+  "offset": 1000
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": false
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "arbitrage__eager",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "arbitrage__pb1",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "inventory_optimizer__eager",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "inventory_optimizer__pb1",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "route_optimizer__pb1",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "news__pb1",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "hybrid",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "aggressive",
+   "b": "arbitrage__never"
+  }
+ ],
+ "notes": "CONDITIONAL: the curves shown (moderate, linear) are stand-ins for sizing only; replace them with the reviewed shortlist before approval.",
+ "limits": {
+  "max_games": 5400,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

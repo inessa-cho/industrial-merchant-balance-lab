@@ -20,7 +20,9 @@ The pinned dependencies are unchanged: engine `6cecf127` (0.3.0) and Agent Lab `
 
 ## Methodology open items
 
-- **Final acceptance thresholds are undefined** (BALANCING_PROTOCOL §6). Evaluation uses `registry/acceptance_provisional.json`, labelled provisional in every report. The owner must define real target ranges before Round 001 counts as evidence for a change.
+- **Final acceptance thresholds are undefined** (BALANCING_PROTOCOL §6). Evaluation uses `registry/acceptance_provisional.json`, labelled provisional in every report.
+  - The owner approved `BL-ACC-01` as the lab-local ID and as a provisional diagnostic framework (2026-11-18).
+  - The 13 proposed thresholds are in `reports/round-002-planning/BL-ACC-01_PROPOSAL.md`, awaiting review. None is final.
 - **OP-BAL-01 identifier collision.** BALANCING_PROTOCOL §6 uses `OP-BAL-01` for "acceptance criteria / target ranges", while the canonical engine register (`industrial-merchant/docs/OPEN_PARAMETERS.md`) uses `OP-BAL-01` for the copper/steel directional bias.
   - **Proposal:** rename the Balance Lab-local item to **`BL-ACC-01`** (Balance Lab acceptance criteria). The `BL-` prefix marks a lab-local ID, as `OP-AGENT-` and `OP-IFACE-` do in Agent Lab, and cannot collide with the engine's `OP-*` namespace.
   - The engine register is unchanged.
@@ -30,3 +32,17 @@ The pinned dependencies are unchanged: engine `6cecf127` (0.3.0) and Agent Lab `
 
 - `news.effect_scale` and `supply_chain.weight_scale` generate in-memory `content_overrides` (plus the matching validation ranges) that are passed to `Config.load` and `Content.load`.
 - The approved dataset files and both pinned checkouts are never written. This is checked by `tests/test_params_plan.py::test_dataset_and_config_files_unchanged`, by clean `git status` in both vendor checkouts after test runs, and on the Mac by the unchanged `content_manifest.json` hashes.
+
+## Limits of the round-001 evidence (retained findings)
+
+Owner decision 2026-11-18: the accident-loss rounding rule, the final cargo valuation rule, the insurance structure and the news mechanics are all retained unchanged. The evidence behind each retained finding is limited:
+
+| Finding | Limit |
+|---|---|
+| Accident `floor()` immunity is non-dominant (0.42–0.52× arbitrage) | No agent combines a large core position with sub-threshold satellites |
+| Day-60 valuation gains below 0.6% of net worth | Public-information agents only; **no oracle agent**, so the upper bound is unknown |
+| Insurance mildly negative-EV at baseline (−3.1%) | One insured trading logic (conservative) ablated; hybrid not ablated |
+| News value small in agent outcomes (news +0.4% vs arbitrage) | **Weak generic reader** (37.5% detection). The direct effect is about 7× daily noise, so the outcome reflects the reader, not the mechanics |
+| Upgrade dominance (×4.8) | Measured for one trading logic. Only 3 of 14 agents upgrade, so the population confounds logic with policy (round-002 A1 proposed) |
+| Low use of tier-2/3 goods | Agents under-visit the late countries D–F, where those goods' spreads lie (`reports/round-002-planning/UNLOCK_INVESTIGATION.md`) |
+
