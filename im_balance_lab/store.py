@@ -161,6 +161,23 @@ class Store:
             problems.append(f"{n} non-completed runs carry a net worth")
         return problems
 
+    def snapshot(self, dest):
+        """Consistent copy of this store (SQLite online backup), safe while other workers keep writing.
+        Returns {path, sha256, bytes, plan_id, counts}."""
+        import hashlib, os
+        dest = Path(dest)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dest.with_name(dest.name + ".tmp")
+        if tmp.exists():
+            tmp.unlink()
+        out = sqlite3.connect(str(tmp))
+        self.db.backup(out)
+        out.execute("PRAGMA journal_mode=DELETE")
+        out.close()
+        os.replace(tmp, dest)
+        h = hashlib.sha256(dest.read_bytes()).hexdigest()
+        return {"path": str(dest), "sha256": h, "bytes": dest.stat().st_size, "plan_id": self.get_meta("plan_id"), "counts": self.counts()}
+
     # ------------------------------------------------------------------ merge (partition shards)
     def merge_from(self, other_path):
         """Copy terminal runs from a shard store with the same plan. Identical runs are skipped; conflicting results refused."""

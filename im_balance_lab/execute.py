@@ -7,6 +7,8 @@
 - Graceful interruption: SIGINT/SIGTERM set a flag; the current game finishes and is committed, then execution
   stops with ``interrupted=True``. A hard kill leaves at most one row 'running', which recover() resets.
 - Partitions: run i belongs to partition (i mod n); separate processes can use separate shard stores and merge.
+- Several workers may share one store (claims are atomic), but only with recover=False: crash recovery resets
+  'running' rows and must run once, before any worker starts (scripts/flip/im_farm_job.py does this).
 - Failure classes: Agent Lab 'failed' (agent exception) and 'incomplete' (action budget) are terminal results;
   harness exceptions become 'error' and are retried up to the limit.
 No game save files are written (Agent Lab attaches no RunSave).
@@ -32,7 +34,7 @@ def compact_metrics(record, instr_out, kind):
     return {"run": instr_out}
 
 
-def execute(store, max_runs=None, max_seconds=None, partition=None, progress=None, fail_hook=None):
+def execute(store, max_runs=None, max_seconds=None, partition=None, progress=None, fail_hook=None, before_game=None, recover=True):
     im, al, meta = load()
     spec = store.get_meta("spec")
     limits = {k: v for k, v in spec["limits"].items() if k.startswith("max_") and k not in ("max_games", "max_seconds")}
@@ -41,14 +43,19 @@ def execute(store, max_runs=None, max_seconds=None, partition=None, progress=Non
     sets = {ps["name"]: ps for ps in store.parameter_sets()}
     trace_idx = set(spec["instrumentation"].get("trace_run_indices", []))
     ctxs = {}
-    recovered = store.recover()
+    recovered = store.recover() if recover else 0     # recover=False for workers sharing a store (the parent recovers once)
     _STOP["flag"] = False
     old = {s: signal.signal(s, _handler) for s in (signal.SIGINT, signal.SIGTERM)}
     done, errors, t0 = 0, 0, time.perf_counter()
+    stop_reason = None
     try:
         for run_id in store.next_runs(max_attempts, partition):
             if _STOP["flag"] or (max_runs is not None and done >= max_runs) or (max_seconds and time.perf_counter() - t0 >= max_seconds):
                 break
+            if before_game:                     # host policy hook (e.g. Flip Farm drain / throttle / storage); may sleep
+                stop_reason = before_game()
+                if stop_reason or _STOP["flag"]:
+                    break
             if not store.claim(run_id):
                 continue
             row = store.run_row(run_id)
@@ -91,5 +98,5 @@ def execute(store, max_runs=None, max_seconds=None, partition=None, progress=Non
     finally:
         for s, h in old.items():
             signal.signal(s, h)
-    return {"executed": done, "harness_errors": errors, "recovered_running": recovered, "interrupted": _STOP["flag"],
+    return {"executed": done, "harness_errors": errors, "recovered_running": recovered, "interrupted": _STOP["flag"], "stop_reason": stop_reason,
             "seconds": round(time.perf_counter() - t0, 3), "counts": store.counts()}
