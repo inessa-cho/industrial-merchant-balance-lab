@@ -56,6 +56,7 @@ def aggregate(store, comparisons=None):
             "commodity_buy_volume_share": {c: round(v / total_vol, 4) for c, v in sorted(com_vol.items(), key=lambda x: -x[1])},
             "profit_per_slot_by_commodity": {c: round(com_profit[c] / com_units[c], 2) for c in sorted(com_units) if com_units[c]},
             "buy_volume_share_by_unlock_tier": {str(t): round(sum(v for c, v in com_vol.items() if unlock[c] == t) / total_vol, 4) for t in (1, 2, 3, 4)},
+            "buy_volume_share_by_unlock_tier_in_game_tier": _tier_split(by.get(name, {})),
             "country_effective_number": effective_number(countries), "country_visits": dict(sorted(countries.items())),
             "route_effective_number": effective_number(routes), "top_route_share": round(top_route, 4) if top_route else None}
         econ = _economy(probes.get(name, []))
@@ -74,6 +75,19 @@ def aggregate(store, comparisons=None):
     return out
 
 
+def _tier_split(rows_by_label):
+    """For each game tier, the share of buy volume going to commodities of each unlock tier (OP-BAL-03)."""
+    acc = {}
+    for rs in rows_by_label.values():
+        for r in rs:
+            m = (r["metrics"] or {}).get("run") or {}
+            for k, v in m.get("buy_volume_by_game_tier_and_unlock_tier", {}).items():
+                gt, ut = k.split("/")
+                acc.setdefault(gt, {}).setdefault(ut, 0.0)
+                acc[gt][ut] += v
+    return {gt: {ut: round(v / sum(d.values()), 4) for ut, v in sorted(d.items())} for gt, d in sorted(acc.items()) if sum(d.values())}
+
+
 def _nw_by_seed(rs):
     return {(r["engine_seed"], r["record"]["balance_lab"]["rep"]): r["net_worth"] for r in rs if r["status"] == "completed"}
 
@@ -90,6 +104,20 @@ def _agent_summary(rs, start_cash, key):
         vals = [row[1] for dl in daily for row in dl if row[0] == d]
         if vals:
             traj[str(d)] = round(median(vals), 1)
+    payback, vol_ratio = [], []
+    for r, m in zip(done, met):
+        dl = {row[0]: row for row in m.get("daily", [])}
+        for up in r["record"]["ship"]["upgrades"]:
+            d = up["day"]
+            before = [dl[x][1] - dl[x - 1][1] for x in range(max(2, d - 3), d) if x in dl and x - 1 in dl]
+            after = [dl[x][1] - dl[x - 1][1] for x in range(d + 1, d + 4) if x in dl and x - 1 in dl]
+            if after and before:
+                gain = sum(after) / len(after) - sum(before) / len(before)
+                payback.append(round(up["cost"] / gain, 2) if gain > 0 else None)
+            vb = [dl[x][5] for x in range(max(1, d - 3), d) if x in dl and len(dl[x]) > 5]
+            va = [dl[x][5] for x in range(d + 1, d + 4) if x in dl and len(dl[x]) > 5]
+            if vb and va and sum(vb) > 0:
+                vol_ratio.append(round((sum(va) / len(va)) / (sum(vb) / len(vb)), 3))
     pt = [m["realized_profit_by_tier"] for m in met]
     tier1_share = [p["1"] / sum(p.values()) for p in pt if sum(p.values()) > 0]
     return {
@@ -106,6 +134,9 @@ def _agent_summary(rs, start_cash, key):
         "final_tier": _count(x["ship"]["final_tier"] for x in rec),
         "median_net_worth_by_day": traj,
         "tier1_profit_share_median": round(median(tier1_share), 4) if tier1_share else None,
+        "upgrade_payback_days": describe([x for x in payback if x is not None]),
+        "upgrades_without_measurable_gain": sum(x is None for x in payback),
+        "buy_volume_after_over_before_upgrade": describe(vol_ratio),
         "activity_mean": {k: round(mean(x["activity"][k] for x in rec), 2) for k in ("actions", "buys", "sells", "moves", "units_bought", "buy_volume", "realized_trading_profit")} if rec else None,
         "cargo_utilization_mean": round(mean(x["activity"]["mean_end_of_day_cargo_utilization"] for x in rec), 4) if rec else None,
         "risk": {"max_debt_mean": round(mean(x["finance"]["max_debt"] for x in rec), 1) if rec else None,

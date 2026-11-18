@@ -52,12 +52,17 @@ class RunInstrument:
         tx = game.s["transactions"]
         com, countries, routes, by_tier, upgrades, losses = {}, {}, {}, {1: 0.0, 2: 0.0, 3: 0.0, 4: 0.0}, [], {"value": 0.0, "by_commodity": {}}
         avg = {}
+        unlock = {c: game.content.commodities[c]["unlock_tier"] for c in game.content.commodity_order}
+        vol_day, vol_tiers = {}, {}
         for t in tx:
             k = t["type"]
             if k in ("buy", "sell"):
                 c = com.setdefault(t["commodity"], {"bought": 0, "sold": 0, "buy_vol": 0, "sell_vol": 0, "profit": 0.0})
                 q, tot = t["quantity"], t["total"]
                 if k == "buy":
+                    vol_day[t["day"]] = vol_day.get(t["day"], 0) + tot
+                    key = f"{TIER_OF(t['day'])}/{unlock[t['commodity']]}"       # game tier / commodity unlock tier
+                    vol_tiers[key] = vol_tiers.get(key, 0) + tot
                     held = avg.get(t["commodity"], [0, Fraction(0)])
                     avg[t["commodity"]] = [held[0] + q, (held[0] * held[1] + tot) / (held[0] + q)]
                     c["bought"] += q
@@ -95,9 +100,12 @@ class RunInstrument:
                "country_visits": dict(sorted(countries.items())), "routes": dict(sorted(routes.items())),
                "realized_profit_by_tier": {str(k): round(v / 10, 1) for k, v in by_tier.items()},
                "upgrade_days": upgrades, "loss_value_at_cost": round(losses["value"] / 10, 1), "units_lost_by_commodity": losses["by_commodity"],
-               "constrained_days": self.constrained_days}
+               "constrained_days": self.constrained_days,
+               "buy_volume_by_game_tier_and_unlock_tier": {k: round(v / 10, 1) for k, v in sorted(vol_tiers.items())}}
         if self.store_daily:
-            out["daily"] = self.daily                     # [day, net worth estimate, cash, debt, ship tier]
+            for row in self.daily:                        # [day, net worth estimate, cash, debt, ship tier, buy volume that day]
+                row.append(round(vol_day.get(row[0], 0) / 10, 1))
+            out["daily"] = self.daily
         return out
 
 
