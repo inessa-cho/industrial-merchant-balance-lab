@@ -1,0 +1,206 @@
+{
+ "agents": [
+  {
+   "config": {},
+   "label": "aggressive",
+   "name": "aggressive"
+  },
+  {
+   "config": {},
+   "label": "arbitrage",
+   "name": "arbitrage"
+  },
+  {
+   "config": {},
+   "label": "conservative",
+   "name": "conservative"
+  },
+  {
+   "config": {},
+   "label": "diversified",
+   "name": "diversified"
+  },
+  {
+   "config": {},
+   "label": "growth",
+   "name": "growth"
+  },
+  {
+   "config": {},
+   "label": "hybrid",
+   "name": "hybrid"
+  },
+  {
+   "config": {},
+   "label": "inventory_optimizer",
+   "name": "inventory_optimizer"
+  },
+  {
+   "config": {},
+   "label": "lifestyle",
+   "name": "lifestyle"
+  },
+  {
+   "config": {},
+   "label": "local",
+   "name": "local"
+  },
+  {
+   "config": {},
+   "label": "news",
+   "name": "news"
+  },
+  {
+   "config": {},
+   "label": "passive",
+   "name": "passive"
+  },
+  {
+   "config": {},
+   "label": "random",
+   "name": "random"
+  },
+  {
+   "config": {},
+   "label": "route_optimizer",
+   "name": "route_optimizer"
+  },
+  {
+   "config": {},
+   "label": "trend",
+   "name": "trend"
+  }
+ ],
+ "balance_lab_commit": "6ad47d43a9ac6fe9c567a03bf448bebaeacaf60d",
+ "balance_lab_version": "0.1.0",
+ "counts": {
+  "completed": 360,
+  "error": 0,
+  "failed": 0,
+  "incomplete": 0,
+  "planned": 0,
+  "running": 0,
+  "total": 360
+ },
+ "deps": {
+  "agent_lab": {
+   "commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38",
+   "record_schema_version": "1.0",
+   "source_fingerprint": "cad0ccbac8a00448417e1513c1480083cc834091a7132aeef915e7228f61c6e0",
+   "version": "0.1.0"
+  },
+  "engine": {
+   "commit": "6cecf127da334d58f899dff865d5860c98337513",
+   "rng": "im-rng-1",
+   "source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+   "version": "0.3.0"
+  },
+  "platform": "Darwin-arm64",
+  "python": "3.15.2"
+ },
+ "experiment_id": "smoke-001",
+ "parameter_sets": [
+  {
+   "config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+   "name": "baseline",
+   "overrides": {},
+   "raw_overrides": {},
+   "values": {}
+  },
+  {
+   "config_fingerprint": "95f2b9154c314ab11fb13f3a98726be98d78bc153d487327959dce997a91c398",
+   "name": "ship_prices_x2",
+   "overrides": {
+    "ship": {
+     "tiers": [
+      {
+       "base_value": 3000,
+       "capacity": 40,
+       "tier": 1,
+       "upgrade_cost": 0
+      },
+      {
+       "base_value": 18000,
+       "capacity": 80,
+       "tier": 2,
+       "upgrade_cost": 18000
+      },
+      {
+       "base_value": 52000,
+       "capacity": 160,
+       "tier": 3,
+       "upgrade_cost": 52000
+      },
+      {
+       "base_value": 140000,
+       "capacity": 320,
+       "tier": 4,
+       "upgrade_cost": 140000
+      }
+     ]
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "ship.t2.price": 18000,
+    "ship.t2.value": 18000,
+    "ship.t3.price": 52000,
+    "ship.t3.value": 52000,
+    "ship.t4.price": 140000,
+    "ship.t4.value": 140000
+   }
+  },
+  {
+   "config_fingerprint": "48a3c7e13d6c0f3eb7fa3572ad96dcd1f7cc15e6eae398bdf744b7188ebc5a06",
+   "name": "start_cash_2500",
+   "overrides": {
+    "start": {
+     "cash": 2500
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "start.cash": 2500
+   }
+  },
+  {
+   "config_fingerprint": "e1f94e299601c90ea5f0c737f7cacea17fe6287ae81a86aee2cbb06de8ef79be",
+   "name": "risky_transport",
+   "overrides": {
+    "insurance": {
+     "accident_probability_per_move": 0.12,
+     "loss_rate": 0.4
+    }
+   },
+   "raw_overrides": {},
+   "values": {
+    "insurance.accident_p": 0.12,
+    "insurance.loss_rate": 0.4
+   }
+  }
+ ],
+ "plan_id": "p-b746ceca5cdfa354936d6bb7",
+ "question": {
+  "refs": [
+   "OP-BAL-07",
+   "OP-BAL-06",
+   "OP-EVAL-02"
+  ],
+  "text": "Lab validation: do parameter sets apply, stay isolated, pair correctly, resume, aggregate, reproduce and instrument? Not a balance study."
+ },
+ "question_definitions": {
+  "OP-BAL-06": "Small-position accident losses. The loss is `floor(quantity \u00d7 loss_rate)` per commodity, so a position below `1 / loss_rate` units (4 at the 25% baseline) loses nothing. Spreading cargo across many small positions may reduce or eliminate accident losses. Measure whether this becomes a dominant or exploitable strategy. The loss algorithm stays unchanged in this phase (OP-INS-03 resolved).",
+  "OP-BAL-07": "Ship upgrade credit and capital compounding. After the OP-SHIP-05 credit rule (engine 0.2.0), the reference seed-0 scripted game rose from 24,201 to 515,866 final net worth; the first divergence was the Day 5 upgrade credit (2,952). This is not necessarily a defect, and one seed is not evidence of imbalance. Investigate early upgrade timing, capital accumulation and reinvestment, growth in trading volume, whether early upgrades create dominant strategies, the net worth distribution across many seeds, and sensitivity to ship prices, capacities and starting capital. The rule and its numbers stay unchanged in this phase.",
+  "OP-EVAL-02": "Starting cash"
+ },
+ "rejected_sets": [],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "spec_version": 1
+}

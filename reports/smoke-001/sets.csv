@@ -1,0 +1,5 @@
+set,values,viable_strategies,best_to_second_median_ratio,experienced_to_inexperienced_ratio,first_upgrade_day_median,tier1_profit_share,severe_setback_share,commodity_effective_number,country_effective_number,upper_bound_saturation,provisional_pass,checks,pareto
+baseline,{},3,1.3146,169.2771,1.0,0.514,0.0,8.4345,3.6513,0.0,6,9,False
+ship_prices_x2,"{""ship.t2.price"": 18000, ""ship.t2.value"": 18000, ""ship.t3.price"": 52000, ""ship.t3.value"": 52000, ""ship.t4.price"": 140000, ""ship.t4.value"": 140000}",3,1.2918,154.0694,2.0,0.514,0.0,8.4467,3.6276,0.0,6,9,True
+start_cash_2500,"{""start.cash"": 2500}",3,1.2593,222.9884,1.0,0.5045,0.0,8.5384,3.6539,0.0,6,9,True
+risky_transport,"{""insurance.accident_p"": 0.12, ""insurance.loss_rate"": 0.4}",3,1.3846,195.4389,1.0,0.5102,0.0,8.6591,3.6316,0.0,6,9,True

@@ -1,25 +1,26 @@
 # Roadmap
 
-## Phase 0 — Initialization (current)
+## Phase 0 — Initialization (complete)
 
 - [x] Repository and specifications
-- [ ] No simulator code in this phase
 
 ## Phase 1 — Harness
 
-Blocked until the headless engine (`industrial-merchant`) and baseline agents (`industrial-merchant-agent-lab`) exist.
+Complete 2026-11-18 (Balance Lab 0.1.0).
 
-- Pin exact engine and agent commit hashes
-- Monte Carlo runner across seed lists
-- Record writer following `EXPERIMENT_RECORD_FORMAT.md`
+- [x] Pin exact engine and agent commit hashes (`deps.lock.json`: engine `6cecf127`, Agent Lab `55dc337`)
+- [x] Monte Carlo runner across seed lists: deterministic plans, SQLite store, bounded resumable executor, partitions
+- [x] Record writer following `EXPERIMENT_RECORD_FORMAT.md` (`round` command, immutable round directories)
+- [x] Parameter registry, investigation templates for OP-BAL-01..07 and OP-EVAL-04, metrics, paired statistics, provisional evaluation
+- [x] Smoke experiment smoke-001 (lab validation, not a round) and benchmark
 
 ## Phase 2 — Acceptance criteria
 
-- Define target ranges (`OP-BAL-01`)
+- [ ] Define target ranges. The protocol calls this `OP-BAL-01`, which collides with the engine register's OP-BAL-01; see README. Provisional thresholds exist in `registry/acceptance_provisional.json`.
 
 ## Phase 3 — Round 001
 
-- First baseline round with initial parameter guesses
+- [ ] First baseline round with initial parameter guesses (`specs/baseline-characterization.json`), after the acceptance criteria are defined
 
 ## Phase 4 — Iterative rounds
 
@@ -33,4 +34,4 @@ Blocked until the headless engine (`industrial-merchant`) and baseline agents (`
 ## Hardware
 
 - Development on Mac.
-- Bulk simulation on Flip-2 (CPU) after engine and harness exist. Nothing is deployed to Flip-2 in Phase 0.
+- Bulk simulation on Flip-2 (CPU): prepared, not deployed (docs/FLIP2_DEPLOYMENT_HANDOFF.md).
