@@ -144,6 +144,8 @@ def main():
     ap.add_argument("--child", type=int, default=None, help=argparse.SUPPRESS)
     ap.add_argument("--budget-target", type=int, default=None, help=argparse.SUPPRESS)
     args = ap.parse_args()
+    args.state = os.path.expanduser(args.state)          # farm-agent passes arguments without a shell
+    args.spec = os.path.expanduser(args.spec)
     args.partition = tuple(int(x) for x in args.partition.split("/")) if args.partition else None
     Path(args.state).mkdir(parents=True, exist_ok=True)
     if args.child is not None:
