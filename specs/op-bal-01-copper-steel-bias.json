@@ -1,0 +1,72 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "op-bal-01-copper-steel-bias",
+ "version": 1,
+ "kind": "sensitivity",
+ "question": {
+  "refs": [
+   "OP-BAL-01"
+  ],
+  "text": "Are copper and steel predictable one-way bets? Profit per commodity for trend/news/arbitrage, and how drift noise changes it."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "one_factor",
+  "parameter": "price.drift_sd",
+  "values": [
+   0.006,
+   0.024
+  ]
+ },
+ "agents": [
+  "arbitrage",
+  "trend",
+  "news",
+  "hybrid",
+  "inventory_optimizer"
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 100
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "trend",
+   "b": "arbitrage"
+  },
+  {
+   "a": "news",
+   "b": "arbitrage"
+  }
+ ],
+ "notes": "Read diversity.profit_per_slot_by_commodity and commodity_buy_volume_share for copper and steel; final_ref_price_ratio in the economy probe.",
+ "limits": {
+  "max_games": 1800,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

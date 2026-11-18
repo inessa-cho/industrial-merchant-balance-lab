@@ -1,0 +1,91 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "b-loan-x-interest",
+ "version": 1,
+ "kind": "interaction",
+ "question": {
+  "refs": [
+   "OP-BANK-01",
+   "OP-BANK-03"
+  ],
+  "text": "Loan limit x interest rate: are loans meaningful but not free money?"
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "grid",
+  "factors": {
+   "bank.loan_limit": [
+    5000,
+    10000,
+    30000
+   ],
+   "bank.interest": [
+    0.0025,
+    0.005,
+    0.01
+   ]
+  }
+ },
+ "agents": [
+  {
+   "name": "aggressive",
+   "label": "aggressive",
+   "config": {}
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid",
+   "config": {}
+  },
+  {
+   "name": "growth",
+   "label": "growth",
+   "config": {}
+  },
+  {
+   "name": "conservative",
+   "label": "conservative",
+   "config": {}
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 60
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "aggressive",
+   "b": "growth"
+  }
+ ],
+ "notes": "",
+ "limits": {
+  "max_games": 3000,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

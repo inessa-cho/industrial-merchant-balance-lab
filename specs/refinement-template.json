@@ -1,0 +1,64 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "refinement-template",
+ "version": 1,
+ "kind": "refinement",
+ "question": {
+  "refs": [
+   "OP-EVAL-02",
+   "OP-SHIP-02"
+  ],
+  "text": "Re-evaluate shortlisted candidates on more exploratory seeds (fill in sets from a search or sensitivity result)."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "candidates",
+  "sets": [
+   {
+    "name": "example_ship_prices_x1_5",
+    "values": {
+     "ship.t2.price": 13500,
+     "ship.t3.price": 39000,
+     "ship.t4.price": 105000
+    }
+   }
+  ]
+ },
+ "agents": "all",
+ "seeds": {
+  "set": "exploratory",
+  "count": 200,
+  "offset": 2000
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [],
+ "notes": "",
+ "limits": {
+  "max_games": 6000,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

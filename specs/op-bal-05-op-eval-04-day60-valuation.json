@@ -1,0 +1,116 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "op-eval-04-day60-valuation",
+ "version": 1,
+ "kind": "ablation",
+ "question": {
+  "refs": [
+   "OP-BAL-05",
+   "OP-EVAL-04"
+  ],
+  "text": "Does buying below the cross-country Day 60 mean and holding give excessive guaranteed gains? Same strategy with Day-60 policies varied."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "baseline"
+ },
+ "agents": [
+  {
+   "name": "arbitrage",
+   "label": "arbitrage",
+   "config": {}
+  },
+  {
+   "name": "arbitrage",
+   "label": "arb_d60_hold",
+   "config": {
+    "day60_policy": "hold"
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arb_d60_sellall",
+   "config": {
+    "day60_policy": "sell_all"
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arb_d60_buy5",
+   "config": {
+    "day60_buy_below_mean": 0.05
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arb_d60_buy15",
+   "config": {
+    "day60_buy_below_mean": 0.15
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid",
+   "config": {}
+  },
+  {
+   "name": "hybrid",
+   "label": "hyb_d60_buy5",
+   "config": {
+    "day60_buy_below_mean": 0.05
+   }
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 100
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "arb_d60_buy5",
+   "b": "arbitrage"
+  },
+  {
+   "a": "arb_d60_buy15",
+   "b": "arbitrage"
+  },
+  {
+   "a": "arb_d60_hold",
+   "b": "arb_d60_sellall"
+  },
+  {
+   "a": "hyb_d60_buy5",
+   "b": "hybrid"
+  }
+ ],
+ "notes": "The agents use only public observations (own known mean). The true Day-60 valuation is in the final report and in instrumentation held_value_gain per commodity.",
+ "limits": {
+  "max_games": 800,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

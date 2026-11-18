@@ -125,13 +125,17 @@ def parameter_sets(spec):
 def build_plan(spec, validate=True):
     """Return {"plan_id", "parameter_sets": [...], "runs": [...], "rejected": [...]} without simulating anything."""
     im, al, meta = load()
-    sets, rejected = [], []
+    sets, rejected, aliases, seen = [], [], [], {}
     for ps in parameter_sets(spec):
         ov, errs = params.validate_set(ps) if validate else (params.to_overrides(ps), [])
         if errs:
             rejected.append({"name": ps["name"], "errors": errs})
             continue
         cfg = im.Config.load(overrides=ov)
+        if cfg.fingerprint in seen:            # e.g. a grid point equal to the baseline: same games, run once
+            aliases.append({"name": ps["name"], "same_as": seen[cfg.fingerprint]})
+            continue
+        seen[cfg.fingerprint] = ps["name"]
         sets.append({**ps, "overrides": ov, "config_fingerprint": cfg.fingerprint})
     if rejected and spec["design"]["method"] != "random":
         raise SpecError("invalid parameter sets: " + canonical(rejected)[:1500])
@@ -165,7 +169,8 @@ def build_plan(spec, validate=True):
         raise SpecError(f"plan has {len(runs)} games, above limits.max_games={spec['limits']['max_games']}")
     plan_id = "p-" + sha({"spec": spec, "runs": ids})[:24]
     return {"plan_id": plan_id, "spec_schema_version": SPEC_SCHEMA_VERSION, "parameter_sets": sets, "runs": runs,
-            "rejected": rejected, "seeds": seeds, "agents": agents, "deps": meta}
+            "rejected": rejected + [{"name": x["name"], "errors": [f"identical configuration to {x['same_as']} (alias, not run twice)"]} for x in aliases],
+            "aliases": aliases, "seeds": seeds, "agents": agents, "deps": meta}
 
 
 def agent_seed(label, engine_seed, rep):

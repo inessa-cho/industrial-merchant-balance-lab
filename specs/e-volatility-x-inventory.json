@@ -1,0 +1,91 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "e-volatility-x-inventory",
+ "version": 1,
+ "kind": "interaction",
+ "question": {
+  "refs": [
+   "OP-ECON-01",
+   "OP-ECON-09"
+  ],
+  "text": "Price volatility x inventory availability."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "grid",
+  "factors": {
+   "price.drift_sd": [
+    0.006,
+    0.012,
+    0.024
+   ],
+   "inventory.u_bound": [
+    0.15,
+    0.3,
+    0.6
+   ]
+  }
+ },
+ "agents": [
+  {
+   "name": "arbitrage",
+   "label": "arbitrage",
+   "config": {}
+  },
+  {
+   "name": "trend",
+   "label": "trend",
+   "config": {}
+  },
+  {
+   "name": "news",
+   "label": "news",
+   "config": {}
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer",
+   "config": {}
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid",
+   "config": {}
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 60
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [],
+ "notes": "",
+ "limits": {
+  "max_games": 3600,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

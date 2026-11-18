@@ -1,0 +1,99 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "c-accident-x-premium",
+ "version": 1,
+ "kind": "interaction",
+ "question": {
+  "refs": [
+   "OP-INS-01",
+   "OP-INS-02"
+  ],
+  "text": "Accident probability x insurance premium: are premiums fair and meaningful?"
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "grid",
+  "factors": {
+   "insurance.accident_p": [
+    0.02,
+    0.04,
+    0.1
+   ],
+   "insurance.premium": [
+    0.01,
+    0.02,
+    0.04
+   ]
+  }
+ },
+ "agents": [
+  {
+   "name": "conservative",
+   "label": "conservative",
+   "config": {}
+  },
+  {
+   "name": "conservative",
+   "label": "cons_uninsured",
+   "config": {
+    "insurance_risk_aversion": 0.0
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid",
+   "config": {}
+  },
+  {
+   "name": "hybrid",
+   "label": "hyb_uninsured",
+   "config": {
+    "insurance_risk_aversion": 0.0
+   }
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 60
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "conservative",
+   "b": "cons_uninsured"
+  },
+  {
+   "a": "hybrid",
+   "b": "hyb_uninsured"
+  }
+ ],
+ "notes": "",
+ "limits": {
+  "max_games": 3000,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

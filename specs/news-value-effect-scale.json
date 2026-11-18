@@ -1,0 +1,98 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "news-value-effect-scale",
+ "version": 1,
+ "kind": "sensitivity",
+ "question": {
+  "refs": [
+   "OP-BAL-01",
+   "OP-BAL-04",
+   "OP-CONTENT-01"
+  ],
+  "text": "News information value (D): does stronger direct news make text reading pay? Ablate news reading at several effect scales."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "one_factor",
+  "parameter": "news.effect_scale",
+  "values": [
+   0.5,
+   1.5
+  ]
+ },
+ "agents": [
+  {
+   "name": "news",
+   "label": "news",
+   "config": {}
+  },
+  {
+   "name": "news",
+   "label": "news_off",
+   "config": {
+    "use_news": 0.0
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid",
+   "config": {}
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid_news_off",
+   "config": {
+    "use_news": 0.0
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage",
+   "config": {}
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 100
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "news",
+   "b": "news_off"
+  },
+  {
+   "a": "hybrid",
+   "b": "hybrid_news_off"
+  }
+ ],
+ "notes": "Reader quality (detection, direction accuracy) is in the economy probe: it measures the heuristic, not the news system. A news-oracle upper bound needs an oracle agent (gap).",
+ "limits": {
+  "max_games": 1800,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

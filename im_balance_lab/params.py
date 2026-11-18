@@ -193,7 +193,10 @@ def sample_values(spec_params, n, seed):
                 v = math.exp(math.log(s["low"]) + u * (math.log(s["high"]) - math.log(s["low"])))
             else:
                 v = s["low"] + u * (s["high"] - s["low"])
-            v = int(round(v)) if reg[pid]["type"] == "integer" else float(f"{v:.6g}")
+            if reg[pid]["type"] == "integer" or reg[pid]["unit"] == "credits":
+                v = int(round(v))                     # money in whole credits (the engine requires multiples of 0.1)
+            else:
+                v = float(f"{v:.6g}")
             vals[pid] = v
         out.append(vals)
     return out

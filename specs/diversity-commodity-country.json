@@ -1,0 +1,65 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "diversity-commodity-country",
+ "version": 1,
+ "kind": "characterization",
+ "question": {
+  "refs": [
+   "OP-BAL-02",
+   "OP-BAL-03"
+  ],
+  "text": "Commodity and country diversity (E): volume and profit per slot by commodity, country visits, route concentration, use of newly unlocked goods."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "baseline"
+ },
+ "agents": [
+  "arbitrage",
+  "trend",
+  "news",
+  "inventory_optimizer",
+  "route_optimizer",
+  "growth",
+  "conservative",
+  "aggressive",
+  "diversified",
+  "lifestyle",
+  "hybrid"
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 100
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [],
+ "notes": "",
+ "limits": {
+  "max_games": 1200,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

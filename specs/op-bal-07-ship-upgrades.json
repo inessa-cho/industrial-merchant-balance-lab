@@ -1,0 +1,120 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "op-bal-07-ship-upgrades",
+ "version": 1,
+ "kind": "interaction",
+ "question": {
+  "refs": [
+   "OP-BAL-07",
+   "OP-EVAL-02",
+   "OP-SHIP-01",
+   "OP-SHIP-02"
+  ],
+  "text": "Early ship upgrades and capital compounding: timing to each tier, payback, volume before/after, sensitivity to starting cash and ship prices."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "grid",
+  "factors": {
+   "start.cash": [
+    2500,
+    5000,
+    10000
+   ],
+   "ship.t2.price": [
+    9000,
+    18000,
+    36000
+   ]
+  }
+ },
+ "agents": [
+  {
+   "name": "growth",
+   "label": "growth",
+   "config": {}
+  },
+  {
+   "name": "growth",
+   "label": "growth_noupgrade",
+   "config": {
+    "upgrade_policy": "never"
+   }
+  },
+  {
+   "name": "growth",
+   "label": "growth_slow_payback",
+   "config": {
+    "upgrade_payback": 3.0
+   }
+  },
+  {
+   "name": "aggressive",
+   "label": "aggressive",
+   "config": {}
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid",
+   "config": {}
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage",
+   "config": {}
+  },
+  {
+   "name": "route_optimizer",
+   "label": "route_optimizer",
+   "config": {}
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 60
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "growth",
+   "b": "growth_noupgrade"
+  },
+  {
+   "a": "growth_slow_payback",
+   "b": "growth"
+  },
+  {
+   "a": "hybrid",
+   "b": "route_optimizer"
+  }
+ ],
+ "notes": "Engine vs heuristic: growth_noupgrade isolates the upgrade decision under identical trading logic. Per-day net worth and upgrade_days are in instrumentation; payback = upgrade cost / change in daily realized profit (post-processing).",
+ "limits": {
+  "max_games": 4800,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "op-bal-06-small-positions",
+ "version": 1,
+ "kind": "interaction",
+ "question": {
+  "refs": [
+   "OP-BAL-06",
+   "OP-INS-02",
+   "OP-INS-03"
+  ],
+  "text": "Do many sub-threshold positions avoid accident losses? Concentrated vs capped positions under higher accident risk, matched seeds."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "grid",
+  "factors": {
+   "insurance.accident_p": [
+    0.04,
+    0.15
+   ],
+   "insurance.loss_rate": [
+    0.25,
+    0.5
+   ]
+  }
+ },
+ "agents": [
+  {
+   "name": "arbitrage",
+   "label": "arbitrage",
+   "config": {}
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer",
+   "config": {}
+  },
+  {
+   "name": "diversified",
+   "label": "div_frac20",
+   "config": {}
+  },
+  {
+   "name": "diversified",
+   "label": "div_units3",
+   "config": {
+    "max_position_units": 3,
+    "max_position_fraction": null
+   }
+  },
+  {
+   "name": "diversified",
+   "label": "div_units1",
+   "config": {
+    "max_position_units": 1,
+    "max_position_fraction": null
+   }
+  },
+  {
+   "name": "conservative",
+   "label": "conservative",
+   "config": {}
+  },
+  {
+   "name": "conservative",
+   "label": "cons_uninsured",
+   "config": {
+    "insurance_risk_aversion": 0.0
+   }
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 60
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "div_units3",
+   "b": "arbitrage"
+  },
+  {
+   "a": "div_units1",
+   "b": "arbitrage"
+  },
+  {
+   "a": "conservative",
+   "b": "cons_uninsured"
+  }
+ ],
+ "notes": "Compare risk.loss_value_mean, units_lost_mean, premiums/compensation and net worth (opportunity cost). Loss algorithm is structural and unchanged.",
+ "limits": {
+  "max_games": 2400,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}
