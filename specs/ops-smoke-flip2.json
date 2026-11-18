@@ -1,0 +1,53 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "ops-smoke-flip2",
+ "version": 1,
+ "kind": "smoke",
+ "question": {
+  "refs": [],
+  "text": "Flip-2 operational verification (infrastructure only, not a balancing round): scheduler job, progress, interruption, resume, transfer, merge, determinism against the Mac."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline"
+ },
+ "design": {
+  "method": "candidates",
+  "sets": [
+   {
+    "name": "ship_prices_x2",
+    "values": {
+     "ship.t2.price": 18000,
+     "ship.t3.price": 52000,
+     "ship.t4.price": 140000,
+     "ship.t2.value": 18000,
+     "ship.t3.value": 52000,
+     "ship.t4.value": 140000
+    }
+   }
+  ]
+ },
+ "agents": "all",
+ "seeds": {
+  "set": "smoke",
+  "count": 9
+ },
+ "instrumentation": {
+  "run": true,
+  "economy_probe": true
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "limits": {
+  "max_games": 270,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ },
+ "notes": "Hard bound 270 games = 2 parameter sets x 9 smoke seeds x (14 agents + 1 economy probe)."
+}
