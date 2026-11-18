@@ -9,8 +9,8 @@
  },
  "agent_lab": {
   "repository": "https://github.com/inessa-cho/industrial-merchant-agent-lab.git",
-  "commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38",
-  "version": "0.1.0",
+  "commit": "ec7e67508e38d7819025a62587b7cec3c38d5a34",
+  "version": "0.2.0",
   "record_schema_version": "1.0",
   "checkout": "vendor/industrial-merchant-agent-lab"
  },

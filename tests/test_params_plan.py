@@ -9,7 +9,7 @@ class TestDependencies(unittest.TestCase):
         lock = json.loads((ROOT / "deps.lock.json").read_text())
         self.assertEqual(META["engine"]["commit"], lock["engine"]["commit"])
         self.assertEqual(META["agent_lab"]["commit"], lock["agent_lab"]["commit"])
-        self.assertEqual((META["engine"]["version"], META["agent_lab"]["version"]), ("0.3.0", "0.1.0"))
+        self.assertEqual((META["engine"]["version"], META["agent_lab"]["version"]), (lock["engine"]["version"], lock["agent_lab"]["version"]))
         self.assertEqual(len(META["engine"]["source_fingerprint"]), 64)
 
     def _refused(self, env):
@@ -161,7 +161,12 @@ class TestPlans(unittest.TestCase):
 
     def test_dry_run_cli_creates_nothing(self):
         before = set((ROOT / "runs").glob("**/*")) if (ROOT / "runs").exists() else set()
-        out = subprocess.run([sys.executable, "-m", "im_balance_lab", "plan", "specs/smoke-001.json", "--show", "0"], cwd=ROOT, capture_output=True, text=True)
+        sp = json.loads((ROOT / "specs/smoke-001.json").read_text())
+        sp["dependencies"] = {"engine_commit": META["engine"]["commit"], "agent_lab_commit": META["agent_lab"]["commit"]}   # current lock
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "smoke-001.json"
+            f.write_text(json.dumps(sp))
+            out = subprocess.run([sys.executable, "-m", "im_balance_lab", "plan", str(f), "--show", "0"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr)
         d = json.loads(out.stdout)
         self.assertEqual((d["dry_run"], d["games"]), (True, 360))

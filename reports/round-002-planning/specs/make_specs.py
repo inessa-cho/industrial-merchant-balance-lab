@@ -66,15 +66,16 @@ for l in ("arbitrage", "hybrid"):
         a2.append({"name": l, "label": f"{l}__pb1_from{d}", "config": {**POLICIES["pb1"], "upgrade_not_before_day": d}})
     for t in (2, 3):
         a2.append({"name": l, "label": f"{l}__pb1_max{t}", "config": {**POLICIES["pb1"], "upgrade_max_tier": t}})
+DEPS_AL020 = {**DEPS, "agent_lab_commit": "ec7e67508e38d7819025a62587b7cec3c38d5a34"}   # Agent Lab 0.2.0 (branch agent-lab-0.2.0 only)
 specs["r002-a2-upgrade-timing"] = with_limit(spec(
     "r002-a2-upgrade-timing", "ablation", ["OP-BAL-07", "OP-SHIP-01"],
     "Cost-of-delay curve and per-tier contribution: payback-1.0 upgrades allowed from day 1/5/10/20/30, or capped at tier 2/3.",
     {"method": "baseline"}, a2,
     [{"a": f"{l}__pb1", "b": f"{l}__pb1_from{d}"} for l in ("arbitrage", "hybrid") for d in (5, 10, 20, 30)]
     + [{"a": f"{l}__pb1", "b": f"{l}__pb1_max{t}"} for l in ("arbitrage", "hybrid") for t in (2, 3)],
-    "BLOCKED until the proposed Agent Lab change (upgrade_not_before_day, upgrade_max_tier; defaults 1 and 4 reproduce current behaviour) "
-    "is approved, implemented, regression-verified and pinned. dependencies.agent_lab_commit must then be updated.",
-    probes=False), 1, len(a2))
+    "Requires Agent Lab 0.2.0 (upgrade_not_before_day, upgrade_max_tier; defaults 1 and 4 reproduce 0.1.0 game for game, regression-verified "
+    "on all round-001 stores). Not approved for execution; Flip-2 still runs Agent Lab 0.1.0.",
+    probes=False, deps=DEPS_AL020), 1, len(a2))
 
 CURVES = {"moderate": [40, 70, 120, 200], "linear": [40, 80, 120, 160], "diminishing": [40, 65, 85, 100],
           "top_trimmed": [40, 80, 160, 200], "geometric_1_5": [40, 60, 90, 135]}

@@ -133,11 +133,21 @@ class TestInformationBoundaries(unittest.TestCase):
         self.assertNotIn("metrics", ex.split("al.registry.create(")[1].split(")")[0])
 
     def test_no_oracle_agents_in_plans(self):
-        for f in (ROOT / "specs").glob("*.json"):
+        lock = json.loads((ROOT / "deps.lock.json").read_text())
+        files = list((ROOT / "specs").glob("*.json")) + list((ROOT / "reports/round-002-planning/specs").glob("*.json"))
+        planned = 0
+        for f in files:
+            dep = json.loads(f.read_text()).get("dependencies") or {}
+            if dep.get("agent_lab_commit") not in (None, lock["agent_lab"]["commit"]) or dep.get("engine_commit") not in (None, lock["engine"]["commit"]):
+                with self.assertRaises(S.SpecError, msg=f.name):    # specs pinned to other dependency versions are refused
+                    S.load_spec(f)
+                continue
+            planned += 1
             p = S.build_plan(S.load_spec(f))
             for r in p["runs"][:400]:
                 agent = al.registry.create(r["agent_name"], r["agent_config"])
                 self.assertEqual(agent.category, "standard", f.name)
+        self.assertGreater(planned, 0)
 
     def test_stored_agent_configs_equal_spec(self):
         with tempfile.TemporaryDirectory() as d:

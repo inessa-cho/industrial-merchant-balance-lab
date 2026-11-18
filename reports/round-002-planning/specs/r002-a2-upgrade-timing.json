@@ -12,7 +12,7 @@
  },
  "dependencies": {
   "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
-  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+  "agent_lab_commit": "ec7e67508e38d7819025a62587b7cec3c38d5a34"
  },
  "baseline": {
   "name": "baseline",
@@ -233,7 +233,7 @@
    "b": "hybrid__pb1_max3"
   }
  ],
- "notes": "BLOCKED until the proposed Agent Lab change (upgrade_not_before_day, upgrade_max_tier; defaults 1 and 4 reproduce current behaviour) is approved, implemented, regression-verified and pinned. dependencies.agent_lab_commit must then be updated.",
+ "notes": "Requires Agent Lab 0.2.0 (upgrade_not_before_day, upgrade_max_tier; defaults 1 and 4 reproduce 0.1.0 game for game, regression-verified on all round-001 stores). Not approved for execution; Flip-2 still runs Agent Lab 0.1.0.",
  "limits": {
   "max_games": 1400,
   "max_actions_per_day": 150,

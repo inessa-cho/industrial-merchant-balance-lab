@@ -1,0 +1,47 @@
+{
+ "allowed_differences": {
+  "agent_lab_version": 3000,
+  "new_config_key_at_default:upgrade_max_tier": 2200,
+  "new_config_key_at_default:upgrade_not_before_day": 2200
+ },
+ "archived_deps": {
+  "agent_lab": {
+   "commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38",
+   "record_schema_version": "1.0",
+   "source_fingerprint": "cad0ccbac8a00448417e1513c1480083cc834091a7132aeef915e7228f61c6e0",
+   "version": "0.1.0"
+  },
+  "engine": {
+   "commit": "6cecf127da334d58f899dff865d5860c98337513",
+   "rng": "im-rng-1",
+   "source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+   "version": "0.3.0"
+  },
+  "platform": "Darwin-arm64",
+  "python": "3.15.2"
+ },
+ "by_kind": {
+  "agent": 2800,
+  "economy_probe": 200
+ },
+ "first_regressions": [],
+ "identical_except_allowed": 3000,
+ "plan_id": "p-be88377462ff013f5f32b577",
+ "regressions": 0,
+ "replayed_with": {
+  "agent_lab": {
+   "commit": "ec7e67508e38d7819025a62587b7cec3c38d5a34",
+   "record_schema_version": "1.0",
+   "source_fingerprint": "87b0742b59f5b365c4f4a93ca2609729c09e23f91134d6e25ca40edeed7c539d",
+   "version": "0.2.0"
+  },
+  "engine": {
+   "commit": "6cecf127da334d58f899dff865d5860c98337513",
+   "rng": "im-rng-1",
+   "source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+   "version": "0.3.0"
+  }
+ },
+ "runs": 3000,
+ "store": "~/Archives/industrial-merchant/balance-lab/round-001/stores/baseline-characterization.sqlite"
+}
