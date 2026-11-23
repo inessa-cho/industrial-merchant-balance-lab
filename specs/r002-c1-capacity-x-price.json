@@ -1,0 +1,225 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "r002-c1-capacity-x-price",
+ "version": 1,
+ "kind": "interaction",
+ "question": {
+  "refs": [
+   "OP-SHIP-01",
+   "OP-SHIP-02",
+   "OP-BAL-07"
+  ],
+  "text": "Capacity x tier-3/4 price for the shortlisted curves (linear, moderate) at tier-3/4 price x2: does a higher price make upgrade timing and working capital matter while upgrades stay clearly attractive?"
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "candidates",
+  "sets": [
+   {
+    "name": "linear__t34_price_x2",
+    "values": {
+     "ship.t1.capacity": 40,
+     "ship.t2.capacity": 80,
+     "ship.t3.capacity": 120,
+     "ship.t4.capacity": 160,
+     "ship.t3.price": 52000,
+     "ship.t4.price": 140000
+    }
+   },
+   {
+    "name": "moderate__t34_price_x2",
+    "values": {
+     "ship.t1.capacity": 40,
+     "ship.t2.capacity": 70,
+     "ship.t3.capacity": 120,
+     "ship.t4.capacity": 200,
+     "ship.t3.price": 52000,
+     "ship.t4.price": 140000
+    }
+   }
+  ]
+ },
+ "agents": [
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__never",
+   "config": {
+    "upgrade_policy": "never"
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__eager",
+   "config": {
+    "upgrade_policy": "eager",
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
+  },
+  {
+   "name": "route_optimizer",
+   "label": "route_optimizer__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "news",
+   "label": "news__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid",
+   "config": {}
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
+  },
+  {
+   "name": "aggressive",
+   "label": "aggressive",
+   "config": {}
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 100,
+  "offset": 1000
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": false
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "arbitrage__eager",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "arbitrage__pb1",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "arbitrage__wc",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "inventory_optimizer__pb1",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "inventory_optimizer__wc",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "route_optimizer__pb1",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "news__pb1",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "hybrid",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "hybrid__wc",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "aggressive",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "arbitrage__pb1",
+   "b": "arbitrage__eager"
+  },
+  {
+   "a": "arbitrage__wc",
+   "b": "arbitrage__pb1"
+  },
+  {
+   "a": "inventory_optimizer__wc",
+   "b": "inventory_optimizer__pb1"
+  },
+  {
+   "a": "hybrid__wc",
+   "b": "hybrid"
+  }
+ ],
+ "notes": "Shortlist from batch-1: linear (per-logic upgrade advantage 2.25-2.90x) and moderate (2.57-3.49x); top_trimmed omitted (within 1-4% of moderate). The x1 price cells of these curves are already measured in B1 for 8 of these agents on the same seeds (identical games); C1b adds the three working-capital arms there. Baseline capacity at tier-3/4 x2 is in B2. Tier-2 price unchanged (round-001: weak lever).",
+ "limits": {
+  "max_games": 3300,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}
