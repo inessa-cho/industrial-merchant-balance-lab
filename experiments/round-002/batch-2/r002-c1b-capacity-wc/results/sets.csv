@@ -1,0 +1,4 @@
+set,values,viable_strategies,best_to_second_median_ratio,experienced_to_inexperienced_ratio,first_upgrade_day_median,tier1_profit_share,severe_setback_share,commodity_effective_number,country_effective_number,upper_bound_saturation,provisional_pass,checks,pareto
+baseline,{},3,1.0395,,,0.4583,0.0,9.5335,3.6096,,5,6,True
+linear,"{""ship.t1.capacity"": 40, ""ship.t2.capacity"": 80, ""ship.t3.capacity"": 120, ""ship.t4.capacity"": 160}",3,1.0029,,,0.4714,0.0,8.1936,3.6046,,5,6,True
+moderate,"{""ship.t1.capacity"": 40, ""ship.t2.capacity"": 70, ""ship.t3.capacity"": 120, ""ship.t4.capacity"": 200}",3,1.0266,,,0.4648,0.0,8.5875,3.6072,,5,6,True

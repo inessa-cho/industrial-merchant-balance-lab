@@ -1,0 +1,18 @@
+{
+ "linear__t34_price_x2": {
+  "ship.t1.capacity": 40,
+  "ship.t2.capacity": 80,
+  "ship.t3.capacity": 120,
+  "ship.t3.price": 52000,
+  "ship.t4.capacity": 160,
+  "ship.t4.price": 140000
+ },
+ "moderate__t34_price_x2": {
+  "ship.t1.capacity": 40,
+  "ship.t2.capacity": 70,
+  "ship.t3.capacity": 120,
+  "ship.t3.price": 52000,
+  "ship.t4.capacity": 200,
+  "ship.t4.price": 140000
+ }
+}

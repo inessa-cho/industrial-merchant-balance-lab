@@ -1,6 +1,6 @@
 # Known Issues, Workarounds and Deferred Items (2026-11-18)
 
-The pinned dependencies are unchanged: engine `6cecf127` (0.3.0) and Agent Lab `55dc337` (0.1.0). Nothing below is fixed in a dependency during deployment.
+Pinned dependencies on `main`: engine `6cecf127` (0.3.0) and Agent Lab `ec7e675` (0.2.0, since 2026-11-23; earlier rounds used `55dc337`, 0.1.0). Nothing below is fixed in a dependency during deployment.
 
 ## Agent Lab 0.1.0 defects (workarounds in Balance Lab)
 
@@ -46,12 +46,11 @@ Owner decision 2026-11-18: the accident-loss rounding rule, the final cargo valu
 | Upgrade dominance (×4.8) | Measured for one trading logic. Only 3 of 14 agents upgrade, so the population confounds logic with policy (round-002 A1 proposed) |
 | Low use of tier-2/3 goods | Agents under-visit the late countries D–F, where those goods' spreads lie (`reports/round-002-planning/UNLOCK_INVESTIGATION.md`) |
 
-## Agent Lab 0.2.0 (prepared, not adopted)
+## Agent Lab 0.2.0 (adopted and deployed 2026-11-23)
 
-- `upgrade_not_before_day` and `upgrade_max_tier` are implemented in Agent Lab commit `ec7e675` (tag `v0.2.0`, branch `upgrade-timing-keys`).
-- The Balance Lab dependency update is on branch `agent-lab-0.2.0` (`867621b`).
-- **Regression:** all 10,040 archived round-001 games replay identically.
-- Main still pins Agent Lab 0.1.0, and Flip-2 runs 0.1.0.
-- **Under the 0.2.0 lock, specs pinned to 0.1.0 (every approved spec so far) are refused by design.** Experiments for 0.2.0 must declare it in `dependencies`.
-- **The payback rule rarely binds.** At baseline, the planner's `benefit` upgrade rule passes on Day 1 even at payback 3.0, so `eager`, `pb1` and `pb3` play identical games (round-002 A1). It binds only when the last tier step is small (diminishing capacity curve) or expensive (tier-3/4 price ×4).
+- `upgrade_not_before_day` and `upgrade_max_tier` are implemented in Agent Lab commit `ec7e675` (tag `v0.2.0`).
+- The Balance Lab dependency update was merged to `main` by fast-forward (`525a583`). Flip-2 runs release `bl-525a583`; the previous release `bl-c0ea0f4` (0.1.0) stays installed for rollback.
+- **Regression:** all 10,040 archived round-001 games replay identically. The A2 `arbitrage__pb1` and `hybrid__pb1` arms are identical to A1 (0.1.0), and 1,800 D2 games replay identically under 0.2.0.
+- **Under the 0.2.0 lock, specs pinned to 0.1.0 (round-001, round-002 batch 1, C1, C1b, D2) are refused by design.** Reproduce them from Balance Lab commit `c0ea0f4` (0.1.0 lock). New experiments must declare 0.2.0 in `dependencies`.
+- **The payback rule rarely binds.** At baseline, the planner's `benefit` upgrade rule passes on Day 1 even at payback 3.0, so `eager`, `pb1` and `pb3` play identical games (round-002 A1). It binds only when the last tier step is small (diminishing capacity curve) or expensive (tier-3/4 price ×4, or ×2 on the linear and moderate curves, round-002 C1). When it binds it declines tier 4 and loses 7–20% against `eager`, so `pb1` is a conservative heuristic, not an optimal upgrade policy.
 

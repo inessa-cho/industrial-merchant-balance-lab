@@ -1,0 +1,4 @@
+set,values,viable_strategies,best_to_second_median_ratio,experienced_to_inexperienced_ratio,first_upgrade_day_median,tier1_profit_share,severe_setback_share,commodity_effective_number,country_effective_number,upper_bound_saturation,provisional_pass,checks,pareto
+baseline,{},5,1.0458,,1.0,0.4458,0.0,9.5283,3.624,0.0,7,8,False
+newgoods_stock_x2,{},5,1.0335,,1.0,0.4468,0.0,9.769,3.6486,0.0,7,8,True
+newgoods_core_hub_k080,{},5,1.0336,,1.0,0.4455,0.0,9.5847,3.617,0.0,7,8,False

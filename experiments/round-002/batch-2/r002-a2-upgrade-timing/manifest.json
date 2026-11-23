@@ -1,0 +1,297 @@
+{
+ "agents": [
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "arbitrage__pb1",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "hybrid__pb1",
+   "name": "hybrid"
+  },
+  {
+   "config": {
+    "upgrade_not_before_day": 5,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "arbitrage__pb1_from5",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_not_before_day": 10,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "arbitrage__pb1_from10",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_not_before_day": 20,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "arbitrage__pb1_from20",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_not_before_day": 30,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "arbitrage__pb1_from30",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_max_tier": 2,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "arbitrage__pb1_max2",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_max_tier": 3,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "arbitrage__pb1_max3",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_not_before_day": 5,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "hybrid__pb1_from5",
+   "name": "hybrid"
+  },
+  {
+   "config": {
+    "upgrade_not_before_day": 10,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "hybrid__pb1_from10",
+   "name": "hybrid"
+  },
+  {
+   "config": {
+    "upgrade_not_before_day": 20,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "hybrid__pb1_from20",
+   "name": "hybrid"
+  },
+  {
+   "config": {
+    "upgrade_not_before_day": 30,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "hybrid__pb1_from30",
+   "name": "hybrid"
+  },
+  {
+   "config": {
+    "upgrade_max_tier": 2,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "hybrid__pb1_max2",
+   "name": "hybrid"
+  },
+  {
+   "config": {
+    "upgrade_max_tier": 3,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "hybrid__pb1_max3",
+   "name": "hybrid"
+  }
+ ],
+ "balance_lab_commit": "525a5835f68674c603d0f92ef59187eb3b4bd02f",
+ "balance_lab_version": "0.1.0",
+ "counts": {
+  "completed": 1400,
+  "error": 0,
+  "failed": 0,
+  "incomplete": 0,
+  "planned": 0,
+  "running": 0,
+  "total": 1400
+ },
+ "deps": {
+  "agent_lab": {
+   "commit": "ec7e67508e38d7819025a62587b7cec3c38d5a34",
+   "record_schema_version": "1.0",
+   "source_fingerprint": "87b0742b59f5b365c4f4a93ca2609729c09e23f91134d6e25ca40edeed7c539d",
+   "version": "0.2.0"
+  },
+  "engine": {
+   "commit": "6cecf127da334d58f899dff865d5860c98337513",
+   "rng": "im-rng-1",
+   "source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+   "version": "0.3.0"
+  },
+  "platform": "Darwin-arm64",
+  "python": "3.15.2"
+ },
+ "experiment_id": "r002-a2-upgrade-timing",
+ "parameter_sets": [
+  {
+   "config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+   "name": "baseline",
+   "overrides": {},
+   "raw_overrides": {},
+   "values": {}
+  }
+ ],
+ "plan_id": "p-8ef3e561c65870b006d486a6",
+ "previous_round": "round-001",
+ "question": {
+  "refs": [
+   "OP-BAL-07",
+   "OP-SHIP-01"
+  ],
+  "text": "Cost-of-delay curve and per-tier contribution: payback-1.0 upgrades allowed from day 1/5/10/20/30, or capped at tier 2/3."
+ },
+ "question_definitions": {
+  "OP-BAL-07": "Ship upgrade credit and capital compounding. After the OP-SHIP-05 credit rule (engine 0.2.0), the reference seed-0 scripted game rose from 24,201 to 515,866 final net worth; the first divergence was the Day 5 upgrade credit (2,952). This is not necessarily a defect, and one seed is not evidence of imbalance. Investigate early upgrade timing, capital accumulation and reinvestment, growth in trading volume, whether early upgrades create dominant strategies, the net worth distribution across many seeds, and sensitivity to ship prices, capacities and starting capital. The rule and its numbers stay unchanged in this phase.",
+  "OP-SHIP-01": "Tier count and cargo capacity per tier"
+ },
+ "rejected_sets": [],
+ "round_id": "r002-a2-upgrade-timing",
+ "seeds": [
+  2000,
+  2001,
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026,
+  2027,
+  2028,
+  2029,
+  2030,
+  2031,
+  2032,
+  2033,
+  2034,
+  2035,
+  2036,
+  2037,
+  2038,
+  2039,
+  2040,
+  2041,
+  2042,
+  2043,
+  2044,
+  2045,
+  2046,
+  2047,
+  2048,
+  2049,
+  2050,
+  2051,
+  2052,
+  2053,
+  2054,
+  2055,
+  2056,
+  2057,
+  2058,
+  2059,
+  2060,
+  2061,
+  2062,
+  2063,
+  2064,
+  2065,
+  2066,
+  2067,
+  2068,
+  2069,
+  2070,
+  2071,
+  2072,
+  2073,
+  2074,
+  2075,
+  2076,
+  2077,
+  2078,
+  2079,
+  2080,
+  2081,
+  2082,
+  2083,
+  2084,
+  2085,
+  2086,
+  2087,
+  2088,
+  2089,
+  2090,
+  2091,
+  2092,
+  2093,
+  2094,
+  2095,
+  2096,
+  2097,
+  2098,
+  2099
+ ],
+ "spec_version": 1
+}

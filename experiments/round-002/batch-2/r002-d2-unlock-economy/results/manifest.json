@@ -1,0 +1,442 @@
+{
+ "agents": [
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "arbitrage__pb1",
+   "name": "arbitrage"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "inventory_optimizer__pb1",
+   "name": "inventory_optimizer"
+  },
+  {
+   "config": {
+    "explore_bonus_fraction": 0.05,
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "inventory_optimizer__pb1__explore_bonus",
+   "name": "inventory_optimizer"
+  },
+  {
+   "config": {
+    "upgrade_payback": 1.0,
+    "upgrade_policy": "benefit",
+    "upgrade_reserve_fraction": 0.2
+   },
+   "label": "route_optimizer__pb1",
+   "name": "route_optimizer"
+  },
+  {
+   "config": {},
+   "label": "hybrid",
+   "name": "hybrid"
+  },
+  {
+   "config": {},
+   "label": "diversified",
+   "name": "diversified"
+  }
+ ],
+ "balance_lab_commit": "c0ea0f492d63e3820abc57c5647088351356b280",
+ "balance_lab_version": "0.1.0",
+ "counts": {
+  "completed": 2100,
+  "error": 0,
+  "failed": 0,
+  "incomplete": 0,
+  "planned": 0,
+  "running": 0,
+  "total": 2100
+ },
+ "deps": {
+  "agent_lab": {
+   "commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38",
+   "record_schema_version": "1.0",
+   "source_fingerprint": "cad0ccbac8a00448417e1513c1480083cc834091a7132aeef915e7228f61c6e0",
+   "version": "0.1.0"
+  },
+  "engine": {
+   "commit": "6cecf127da334d58f899dff865d5860c98337513",
+   "rng": "im-rng-1",
+   "source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+   "version": "0.3.0"
+  },
+  "platform": "Darwin-arm64",
+  "python": "3.15.2"
+ },
+ "experiment_id": "r002-d2-unlock-economy",
+ "parameter_sets": [
+  {
+   "config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+   "name": "baseline",
+   "overrides": {},
+   "raw_overrides": {},
+   "values": {}
+  },
+  {
+   "config_fingerprint": "9a48371ad290f17fc6b5ae55574dda33a2162d9d21f3a715318cad020c73aaab",
+   "name": "newgoods_stock_x2",
+   "overrides": {
+    "content_overrides": {
+     "market": {
+      "A/coal": {
+       "base_stock": 160
+      },
+      "A/lithium": {
+       "base_stock": 60
+      },
+      "A/nickel": {
+       "base_stock": 60
+      },
+      "A/rare_earth_magnets": {
+       "base_stock": 50
+      },
+      "A/tungsten_antimony": {
+       "base_stock": 44
+      },
+      "A/wind_turbines": {
+       "base_stock": 12
+      },
+      "B/coal": {
+       "base_stock": 160
+      },
+      "B/lithium": {
+       "base_stock": 144
+      },
+      "B/nickel": {
+       "base_stock": 144
+      },
+      "B/rare_earth_magnets": {
+       "base_stock": 120
+      },
+      "B/tungsten_antimony": {
+       "base_stock": 108
+      },
+      "B/wind_turbines": {
+       "base_stock": 28
+      },
+      "C/coal": {
+       "base_stock": 512
+      },
+      "C/lithium": {
+       "base_stock": 108
+      },
+      "C/rare_earth_magnets": {
+       "base_stock": 24
+      },
+      "C/tungsten_antimony": {
+       "base_stock": 22
+      },
+      "C/wind_turbines": {
+       "base_stock": 12
+      },
+      "D/coal": {
+       "base_stock": 512
+      },
+      "D/lithium": {
+       "base_stock": 192
+      },
+      "D/rare_earth_magnets": {
+       "base_stock": 160
+      },
+      "D/tungsten_antimony": {
+       "base_stock": 144
+      },
+      "E/coal": {
+       "base_stock": 512
+      },
+      "E/nickel": {
+       "base_stock": 192
+      },
+      "E/wind_turbines": {
+       "base_stock": 38
+      },
+      "F/coal": {
+       "base_stock": 160
+      },
+      "F/nickel": {
+       "base_stock": 60
+      },
+      "F/rare_earth_magnets": {
+       "base_stock": 50
+      },
+      "F/tungsten_antimony": {
+       "base_stock": 44
+      },
+      "F/wind_turbines": {
+       "base_stock": 28
+      }
+     }
+    }
+   },
+   "raw_overrides": {
+    "content_overrides": {
+     "market": {
+      "A/coal": {
+       "base_stock": 160
+      },
+      "A/lithium": {
+       "base_stock": 60
+      },
+      "A/nickel": {
+       "base_stock": 60
+      },
+      "A/rare_earth_magnets": {
+       "base_stock": 50
+      },
+      "A/tungsten_antimony": {
+       "base_stock": 44
+      },
+      "A/wind_turbines": {
+       "base_stock": 12
+      },
+      "B/coal": {
+       "base_stock": 160
+      },
+      "B/lithium": {
+       "base_stock": 144
+      },
+      "B/nickel": {
+       "base_stock": 144
+      },
+      "B/rare_earth_magnets": {
+       "base_stock": 120
+      },
+      "B/tungsten_antimony": {
+       "base_stock": 108
+      },
+      "B/wind_turbines": {
+       "base_stock": 28
+      },
+      "C/coal": {
+       "base_stock": 512
+      },
+      "C/lithium": {
+       "base_stock": 108
+      },
+      "C/rare_earth_magnets": {
+       "base_stock": 24
+      },
+      "C/tungsten_antimony": {
+       "base_stock": 22
+      },
+      "C/wind_turbines": {
+       "base_stock": 12
+      },
+      "D/coal": {
+       "base_stock": 512
+      },
+      "D/lithium": {
+       "base_stock": 192
+      },
+      "D/rare_earth_magnets": {
+       "base_stock": 160
+      },
+      "D/tungsten_antimony": {
+       "base_stock": 144
+      },
+      "E/coal": {
+       "base_stock": 512
+      },
+      "E/nickel": {
+       "base_stock": 192
+      },
+      "E/wind_turbines": {
+       "base_stock": 38
+      },
+      "F/coal": {
+       "base_stock": 160
+      },
+      "F/nickel": {
+       "base_stock": 60
+      },
+      "F/rare_earth_magnets": {
+       "base_stock": 50
+      },
+      "F/tungsten_antimony": {
+       "base_stock": 44
+      },
+      "F/wind_turbines": {
+       "base_stock": 28
+      }
+     }
+    }
+   },
+   "values": {}
+  },
+  {
+   "config_fingerprint": "8ee593bb54486e07a945a3ed0c6fdd644188e25bd62b8452a18319ae067daeb8",
+   "name": "newgoods_core_hub_k080",
+   "overrides": {
+    "content_overrides": {
+     "market": {
+      "B/lithium": {
+       "base_k": 0.8
+      },
+      "B/nickel": {
+       "base_k": 0.8
+      },
+      "B/rare_earth_magnets": {
+       "base_k": 0.8
+      },
+      "B/tungsten_antimony": {
+       "base_k": 0.8
+      },
+      "B/wind_turbines": {
+       "base_k": 0.8
+      }
+     }
+    }
+   },
+   "raw_overrides": {
+    "content_overrides": {
+     "market": {
+      "B/lithium": {
+       "base_k": 0.8
+      },
+      "B/nickel": {
+       "base_k": 0.8
+      },
+      "B/rare_earth_magnets": {
+       "base_k": 0.8
+      },
+      "B/tungsten_antimony": {
+       "base_k": 0.8
+      },
+      "B/wind_turbines": {
+       "base_k": 0.8
+      }
+     }
+    }
+   },
+   "values": {}
+  }
+ ],
+ "plan_id": "p-26ffc374efbfe367d79a9c7c",
+ "question": {
+  "refs": [
+   "OP-BAL-03",
+   "OP-DATA-06"
+  ],
+  "text": "Is low use of tier-2/3 goods an economy effect? (a) double their market stock; (b) move the core exporter hub B to producer price level (K 0.80) for tier-2/3 goods, giving core-country spreads comparable to tier-1 bulk goods."
+ },
+ "question_definitions": {
+  "OP-BAL-03": "Late-game dominance: whether tier-4 goods (chipmaking equipment, power transformers, humanoid and construction machinery) crowd out every earlier good once Feronica opens.",
+  "OP-DATA-06": "Baseline"
+ },
+ "rejected_sets": [],
+ "seeds": [
+  2000,
+  2001,
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026,
+  2027,
+  2028,
+  2029,
+  2030,
+  2031,
+  2032,
+  2033,
+  2034,
+  2035,
+  2036,
+  2037,
+  2038,
+  2039,
+  2040,
+  2041,
+  2042,
+  2043,
+  2044,
+  2045,
+  2046,
+  2047,
+  2048,
+  2049,
+  2050,
+  2051,
+  2052,
+  2053,
+  2054,
+  2055,
+  2056,
+  2057,
+  2058,
+  2059,
+  2060,
+  2061,
+  2062,
+  2063,
+  2064,
+  2065,
+  2066,
+  2067,
+  2068,
+  2069,
+  2070,
+  2071,
+  2072,
+  2073,
+  2074,
+  2075,
+  2076,
+  2077,
+  2078,
+  2079,
+  2080,
+  2081,
+  2082,
+  2083,
+  2084,
+  2085,
+  2086,
+  2087,
+  2088,
+  2089,
+  2090,
+  2091,
+  2092,
+  2093,
+  2094,
+  2095,
+  2096,
+  2097,
+  2098,
+  2099
+ ],
+ "spec_version": 1
+}

@@ -1,0 +1,49 @@
+{
+ "deps": {
+  "agent_lab": {
+   "commit": "ec7e67508e38d7819025a62587b7cec3c38d5a34",
+   "source_fingerprint": "87b0742b59f5b365c4f4a93ca2609729c09e23f91134d6e25ca40edeed7c539d",
+   "version": "0.2.0"
+  },
+  "engine": {
+   "commit": "6cecf127da334d58f899dff865d5860c98337513",
+   "source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+   "version": "0.3.0"
+  }
+ },
+ "specs": {
+  "r002-a2-upgrade-timing": {
+   "agents": [
+    "arbitrage__pb1",
+    "arbitrage__pb1_from10",
+    "arbitrage__pb1_from20",
+    "arbitrage__pb1_from30",
+    "arbitrage__pb1_from5",
+    "arbitrage__pb1_max2",
+    "arbitrage__pb1_max3",
+    "hybrid__pb1",
+    "hybrid__pb1_from10",
+    "hybrid__pb1_from20",
+    "hybrid__pb1_from30",
+    "hybrid__pb1_from5",
+    "hybrid__pb1_max2",
+    "hybrid__pb1_max3"
+   ],
+   "by_kind": {
+    "agent": 1400
+   },
+   "engine_seeds": [
+    2000,
+    2099,
+    100
+   ],
+   "max_games": 1400,
+   "parameter_sets": {
+    "baseline": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3"
+   },
+   "plan_id": "p-8ef3e561c65870b006d486a6",
+   "runs": 1400,
+   "spec_sha256": "d5eba1cb01aef05c258fddd1049101d3a6303fe6cafc13acd8ae5e48b129f728"
+  }
+ }
+}

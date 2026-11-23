@@ -1,0 +1,247 @@
+[
+ {
+  "config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+  "name": "baseline",
+  "overrides": {},
+  "raw_overrides": {},
+  "values": {}
+ },
+ {
+  "config_fingerprint": "9a48371ad290f17fc6b5ae55574dda33a2162d9d21f3a715318cad020c73aaab",
+  "name": "newgoods_stock_x2",
+  "overrides": {
+   "content_overrides": {
+    "market": {
+     "A/coal": {
+      "base_stock": 160
+     },
+     "A/lithium": {
+      "base_stock": 60
+     },
+     "A/nickel": {
+      "base_stock": 60
+     },
+     "A/rare_earth_magnets": {
+      "base_stock": 50
+     },
+     "A/tungsten_antimony": {
+      "base_stock": 44
+     },
+     "A/wind_turbines": {
+      "base_stock": 12
+     },
+     "B/coal": {
+      "base_stock": 160
+     },
+     "B/lithium": {
+      "base_stock": 144
+     },
+     "B/nickel": {
+      "base_stock": 144
+     },
+     "B/rare_earth_magnets": {
+      "base_stock": 120
+     },
+     "B/tungsten_antimony": {
+      "base_stock": 108
+     },
+     "B/wind_turbines": {
+      "base_stock": 28
+     },
+     "C/coal": {
+      "base_stock": 512
+     },
+     "C/lithium": {
+      "base_stock": 108
+     },
+     "C/rare_earth_magnets": {
+      "base_stock": 24
+     },
+     "C/tungsten_antimony": {
+      "base_stock": 22
+     },
+     "C/wind_turbines": {
+      "base_stock": 12
+     },
+     "D/coal": {
+      "base_stock": 512
+     },
+     "D/lithium": {
+      "base_stock": 192
+     },
+     "D/rare_earth_magnets": {
+      "base_stock": 160
+     },
+     "D/tungsten_antimony": {
+      "base_stock": 144
+     },
+     "E/coal": {
+      "base_stock": 512
+     },
+     "E/nickel": {
+      "base_stock": 192
+     },
+     "E/wind_turbines": {
+      "base_stock": 38
+     },
+     "F/coal": {
+      "base_stock": 160
+     },
+     "F/nickel": {
+      "base_stock": 60
+     },
+     "F/rare_earth_magnets": {
+      "base_stock": 50
+     },
+     "F/tungsten_antimony": {
+      "base_stock": 44
+     },
+     "F/wind_turbines": {
+      "base_stock": 28
+     }
+    }
+   }
+  },
+  "raw_overrides": {
+   "content_overrides": {
+    "market": {
+     "A/coal": {
+      "base_stock": 160
+     },
+     "A/lithium": {
+      "base_stock": 60
+     },
+     "A/nickel": {
+      "base_stock": 60
+     },
+     "A/rare_earth_magnets": {
+      "base_stock": 50
+     },
+     "A/tungsten_antimony": {
+      "base_stock": 44
+     },
+     "A/wind_turbines": {
+      "base_stock": 12
+     },
+     "B/coal": {
+      "base_stock": 160
+     },
+     "B/lithium": {
+      "base_stock": 144
+     },
+     "B/nickel": {
+      "base_stock": 144
+     },
+     "B/rare_earth_magnets": {
+      "base_stock": 120
+     },
+     "B/tungsten_antimony": {
+      "base_stock": 108
+     },
+     "B/wind_turbines": {
+      "base_stock": 28
+     },
+     "C/coal": {
+      "base_stock": 512
+     },
+     "C/lithium": {
+      "base_stock": 108
+     },
+     "C/rare_earth_magnets": {
+      "base_stock": 24
+     },
+     "C/tungsten_antimony": {
+      "base_stock": 22
+     },
+     "C/wind_turbines": {
+      "base_stock": 12
+     },
+     "D/coal": {
+      "base_stock": 512
+     },
+     "D/lithium": {
+      "base_stock": 192
+     },
+     "D/rare_earth_magnets": {
+      "base_stock": 160
+     },
+     "D/tungsten_antimony": {
+      "base_stock": 144
+     },
+     "E/coal": {
+      "base_stock": 512
+     },
+     "E/nickel": {
+      "base_stock": 192
+     },
+     "E/wind_turbines": {
+      "base_stock": 38
+     },
+     "F/coal": {
+      "base_stock": 160
+     },
+     "F/nickel": {
+      "base_stock": 60
+     },
+     "F/rare_earth_magnets": {
+      "base_stock": 50
+     },
+     "F/tungsten_antimony": {
+      "base_stock": 44
+     },
+     "F/wind_turbines": {
+      "base_stock": 28
+     }
+    }
+   }
+  },
+  "values": {}
+ },
+ {
+  "config_fingerprint": "8ee593bb54486e07a945a3ed0c6fdd644188e25bd62b8452a18319ae067daeb8",
+  "name": "newgoods_core_hub_k080",
+  "overrides": {
+   "content_overrides": {
+    "market": {
+     "B/lithium": {
+      "base_k": 0.8
+     },
+     "B/nickel": {
+      "base_k": 0.8
+     },
+     "B/rare_earth_magnets": {
+      "base_k": 0.8
+     },
+     "B/tungsten_antimony": {
+      "base_k": 0.8
+     },
+     "B/wind_turbines": {
+      "base_k": 0.8
+     }
+    }
+   }
+  },
+  "raw_overrides": {
+   "content_overrides": {
+    "market": {
+     "B/lithium": {
+      "base_k": 0.8
+     },
+     "B/nickel": {
+      "base_k": 0.8
+     },
+     "B/rare_earth_magnets": {
+      "base_k": 0.8
+     },
+     "B/tungsten_antimony": {
+      "base_k": 0.8
+     },
+     "B/wind_turbines": {
+      "base_k": 0.8
+     }
+    }
+   }
+  },
+  "values": {}
+ }
+]

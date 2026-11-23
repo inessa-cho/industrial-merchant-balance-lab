@@ -1,0 +1,100 @@
+{
+ "deps": {
+  "agent_lab": {
+   "commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38",
+   "source_fingerprint": "cad0ccbac8a00448417e1513c1480083cc834091a7132aeef915e7228f61c6e0",
+   "version": "0.1.0"
+  },
+  "engine": {
+   "commit": "6cecf127da334d58f899dff865d5860c98337513",
+   "source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+   "version": "0.3.0"
+  }
+ },
+ "specs": {
+  "r002-c1-capacity-x-price": {
+   "agents": [
+    "aggressive",
+    "arbitrage__eager",
+    "arbitrage__never",
+    "arbitrage__pb1",
+    "arbitrage__wc",
+    "hybrid",
+    "hybrid__wc",
+    "inventory_optimizer__pb1",
+    "inventory_optimizer__wc",
+    "news__pb1",
+    "route_optimizer__pb1"
+   ],
+   "by_kind": {
+    "agent": 3300
+   },
+   "engine_seeds": [
+    2000,
+    2099,
+    100
+   ],
+   "max_games": 3300,
+   "parameter_sets": {
+    "baseline": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+    "linear__t34_price_x2": "3f58b39a451b574fed030dec45c58efdbfe0adc056868c1a46efd43445b7b07f",
+    "moderate__t34_price_x2": "eeccf7342b4cbcf65a9dfd0d52cd15df52c153cd16bf585bd7adf671c51aef4a"
+   },
+   "plan_id": "p-cfb9c49cef02ce3605f27758",
+   "runs": 3300,
+   "spec_sha256": "730bd910938680797b441dee43d10f89b6b1ef30f6262902c663d760243729cc"
+  },
+  "r002-c1b-capacity-wc": {
+   "agents": [
+    "arbitrage__wc",
+    "hybrid__wc",
+    "inventory_optimizer__wc"
+   ],
+   "by_kind": {
+    "agent": 900
+   },
+   "engine_seeds": [
+    2000,
+    2099,
+    100
+   ],
+   "max_games": 900,
+   "parameter_sets": {
+    "baseline": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+    "linear": "dda49b42856b88b4f2b0256e3416f4225d8943fc87788939fdf3ad60cdd74fc9",
+    "moderate": "63184efbac3789123538556cb706328d721f4fd8e23870b8351d8d43f9325ef6"
+   },
+   "plan_id": "p-2cc5258fc88b6a6755629d60",
+   "runs": 900,
+   "spec_sha256": "76d7c177c012f39624663c880beb1492f700f1f3eaf686e969ce5ea222b4a20b"
+  },
+  "r002-d2-unlock-economy": {
+   "agents": [
+    "arbitrage__pb1",
+    "diversified",
+    "hybrid",
+    "inventory_optimizer__pb1",
+    "inventory_optimizer__pb1__explore_bonus",
+    "route_optimizer__pb1"
+   ],
+   "by_kind": {
+    "agent": 1800,
+    "economy_probe": 300
+   },
+   "engine_seeds": [
+    2000,
+    2099,
+    100
+   ],
+   "max_games": 2100,
+   "parameter_sets": {
+    "baseline": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+    "newgoods_core_hub_k080": "8ee593bb54486e07a945a3ed0c6fdd644188e25bd62b8452a18319ae067daeb8",
+    "newgoods_stock_x2": "9a48371ad290f17fc6b5ae55574dda33a2162d9d21f3a715318cad020c73aaab"
+   },
+   "plan_id": "p-26ffc374efbfe367d79a9c7c",
+   "runs": 2100,
+   "spec_sha256": "ce09a7b20bb888989bce46b93072778ea8a26a64dddc81c864fe3829337fe1a8"
+  }
+ }
+}

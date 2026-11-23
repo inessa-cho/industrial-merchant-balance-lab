@@ -1,0 +1,14 @@
+{
+ "linear": {
+  "ship.t1.capacity": 40,
+  "ship.t2.capacity": 80,
+  "ship.t3.capacity": 120,
+  "ship.t4.capacity": 160
+ },
+ "moderate": {
+  "ship.t1.capacity": 40,
+  "ship.t2.capacity": 70,
+  "ship.t3.capacity": 120,
+  "ship.t4.capacity": 200
+ }
+}

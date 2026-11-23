@@ -1,0 +1,2902 @@
+{
+ "counts": {
+  "completed": 2100,
+  "error": 0,
+  "failed": 0,
+  "incomplete": 0,
+  "planned": 0,
+  "running": 0,
+  "total": 2100
+ },
+ "experiment_id": "r002-d2-unlock-economy",
+ "plan_id": "p-26ffc374efbfe367d79a9c7c",
+ "sets": {
+  "baseline": {
+   "agents": {
+    "arbitrage__pb1": {
+     "activity_mean": {
+      "actions": 860.1,
+      "buy_volume": 2827228.83,
+      "buys": 312.75,
+      "moves": 180,
+      "realized_trading_profit": 1262574.76,
+      "sells": 304.35,
+      "units_bought": 39259.54
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 2.79,
+      "mean": 1.662,
+      "median": 1.6545,
+      "min": 0.524,
+      "n": 206,
+      "p05": 0.9093,
+      "p10": 1.069,
+      "p25": 1.255,
+      "p75": 2.0315,
+      "p90": 2.3145,
+      "p95": 2.4745,
+      "sd": 0.4866
+     },
+     "cargo_utilization_mean": 0.9063,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 4222.6,
+      "cash": 1164391.6,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55451.2
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 4222.6,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.06,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2375
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 9.0
+     },
+     "median_net_worth_by_day": {
+      "10": 82612.4,
+      "20": 298858.8,
+      "30": 548090.8,
+      "40": 779565.9,
+      "5": 34655.1,
+      "50": 999568.5,
+      "60": 1206249.1
+     },
+     "net_worth": {
+      "max": 1485466.7,
+      "mean": 1224065.403,
+      "median": 1206249.15,
+      "min": 1044195.8,
+      "n": 100,
+      "p05": 1107252.7,
+      "p10": 1123276.63,
+      "p25": 1160862.6,
+      "p75": 1285700.25,
+      "p90": 1341263.82,
+      "p95": 1386417.805,
+      "sd": 90074.3972
+     },
+     "net_worth_mean_ci95": [
+      1207724.722,
+      1242013.884
+     ],
+     "net_worth_median_ci95": [
+      1182720.3,
+      1228758.6
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 32097.4,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 456.14
+     },
+     "runtime_mean_s": 1.283,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4418,
+     "upgrade_payback_days": {
+      "max": 179.15,
+      "mean": 11.6911,
+      "median": 6.01,
+      "min": 1.94,
+      "n": 169,
+      "p05": 2.548,
+      "p10": 2.94,
+      "p25": 3.93,
+      "p75": 11.18,
+      "p90": 21.86,
+      "p95": 37.028,
+      "sd": 18.548
+     },
+     "upgrades_without_measurable_gain": 31
+    },
+    "diversified": {
+     "activity_mean": {
+      "actions": 1403.76,
+      "buy_volume": 540027.44,
+      "buys": 585.65,
+      "moves": 180,
+      "realized_trading_profit": 183204.01,
+      "sells": 578.11,
+      "units_bought": 4592.83
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "n": 0
+     },
+     "cargo_utilization_mean": 0.9283,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 1013.9,
+      "cash": 179974.4,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 2280.0
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 1013.9,
+     "final_tier": {
+      "1": 100
+     },
+     "first_upgrade_day": {
+      "n": 0
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": null,
+      "3": null,
+      "4": null
+     },
+     "median_net_worth_by_day": {
+      "10": 38390.8,
+      "20": 69191.1,
+      "30": 102101.6,
+      "40": 127735.9,
+      "5": 23328.0,
+      "50": 152747.9,
+      "60": 181229.5
+     },
+     "net_worth": {
+      "max": 240279.1,
+      "mean": 183268.323,
+      "median": 181229.55,
+      "min": 141490.8,
+      "n": 100,
+      "p05": 157757.025,
+      "p10": 161303.54,
+      "p25": 171168.35,
+      "p75": 193841.6,
+      "p90": 206426.76,
+      "p95": 214608.33,
+      "sd": 17753.9831
+     },
+     "net_worth_mean_ci95": [
+      179818.245,
+      186694.068
+     ],
+     "net_worth_median_ci95": [
+      177445.9,
+      186132.2
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 7369.8,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 63.47
+     },
+     "runtime_mean_s": 1.8695,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 0.0,
+     "tier1_profit_share_median": 0.5422,
+     "upgrade_payback_days": {
+      "n": 0
+     },
+     "upgrades_without_measurable_gain": 0
+    },
+    "hybrid": {
+     "activity_mean": {
+      "actions": 1317.68,
+      "buy_volume": 5211629.6,
+      "buys": 579.24,
+      "moves": 179.93,
+      "realized_trading_profit": 1726789.81,
+      "sells": 490.99,
+      "units_bought": 35441.42
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 4.459,
+      "mean": 1.2634,
+      "median": 1.215,
+      "min": 0.002,
+      "n": 200,
+      "p05": 0.5057,
+      "p10": 0.6704,
+      "p25": 0.9397,
+      "p75": 1.5762,
+      "p90": 1.8782,
+      "p95": 2.0866,
+      "sd": 0.5171
+     },
+     "cargo_utilization_mean": 0.903,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 10042.7,
+      "cash": 1489291.3,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55204.8
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 10042.7,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 1,
+      "mean": 1,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "sd": 0.0
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 3.0,
+      "4": 8.0
+     },
+     "median_net_worth_by_day": {
+      "10": 93236.2,
+      "20": 397056.2,
+      "30": 726426.8,
+      "40": 1005601.9,
+      "5": 39317.2,
+      "50": 1262306.9,
+      "60": 1550707.8
+     },
+     "net_worth": {
+      "max": 1875156.7,
+      "mean": 1554538.775,
+      "median": 1550707.8,
+      "min": 1262299.0,
+      "n": 100,
+      "p05": 1379264.555,
+      "p10": 1404386.73,
+      "p25": 1477434.15,
+      "p75": 1629456.825,
+      "p90": 1707022.07,
+      "p95": 1750259.165,
+      "sd": 119460.7935
+     },
+     "net_worth_mean_ci95": [
+      1530842.564,
+      1575400.933
+     ],
+     "net_worth_median_ci95": [
+      1528673.55,
+      1566753.45
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 53242.0,
+      "interest_mean": 1578.0,
+      "loss_value_mean": 66788.7,
+      "max_debt_mean": 6578.0,
+      "premiums_mean": 150282.4,
+      "units_lost_mean": 447.73
+     },
+     "runtime_mean_s": 4.5148,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4498,
+     "upgrade_payback_days": {
+      "max": 582.31,
+      "mean": 21.8438,
+      "median": 5.995,
+      "min": 1.0,
+      "n": 136,
+      "p05": 1.9175,
+      "p10": 2.415,
+      "p25": 3.54,
+      "p75": 11.205,
+      "p90": 29.185,
+      "p95": 79.125,
+      "sd": 71.1114
+     },
+     "upgrades_without_measurable_gain": 55
+    },
+    "inventory_optimizer__pb1": {
+     "activity_mean": {
+      "actions": 1240.36,
+      "buy_volume": 4817785.33,
+      "buys": 545.07,
+      "moves": 180,
+      "realized_trading_profit": 1670767.31,
+      "sells": 452.29,
+      "units_bought": 32031.26
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 2.753,
+      "mean": 1.4166,
+      "median": 1.3475,
+      "min": 0.328,
+      "n": 208,
+      "p05": 0.6339,
+      "p10": 0.7545,
+      "p25": 0.9775,
+      "p75": 1.7945,
+      "p90": 2.182,
+      "p95": 2.422,
+      "sd": 0.5546
+     },
+     "cargo_utilization_mean": 0.8918,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 15208.0,
+      "cash": 1526438.3,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55403.6
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 15208.0,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.08,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2713
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 9.0
+     },
+     "median_net_worth_by_day": {
+      "10": 82882.1,
+      "20": 351763.5,
+      "30": 694128.9,
+      "40": 1008988.6,
+      "5": 34122.9,
+      "50": 1295434.2,
+      "60": 1599342.0
+     },
+     "net_worth": {
+      "max": 1952176.4,
+      "mean": 1597049.862,
+      "median": 1599342.0,
+      "min": 1167385.3,
+      "n": 100,
+      "p05": 1363801.34,
+      "p10": 1434235.0,
+      "p25": 1522602.175,
+      "p75": 1674614.475,
+      "p90": 1793256.09,
+      "p95": 1821544.7,
+      "sd": 139417.536
+     },
+     "net_worth_mean_ci95": [
+      1568783.922,
+      1624000.235
+     ],
+     "net_worth_median_ci95": [
+      1564141.85,
+      1620664.1
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 67981.9,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 443.09
+     },
+     "runtime_mean_s": 1.701,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4313,
+     "upgrade_payback_days": {
+      "max": 993.12,
+      "mean": 30.8528,
+      "median": 7.195,
+      "min": 1.88,
+      "n": 134,
+      "p05": 2.4395,
+      "p10": 2.759,
+      "p25": 3.575,
+      "p75": 17.93,
+      "p90": 44.182,
+      "p95": 135.6035,
+      "sd": 100.7759
+     },
+     "upgrades_without_measurable_gain": 66
+    },
+    "inventory_optimizer__pb1__explore_bonus": {
+     "activity_mean": {
+      "actions": 1231.53,
+      "buy_volume": 4901374.29,
+      "buys": 548.7,
+      "moves": 180,
+      "realized_trading_profit": 1743368.07,
+      "sells": 439.83,
+      "units_bought": 31005.4
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 3.156,
+      "mean": 1.8953,
+      "median": 1.9225,
+      "min": 0.475,
+      "n": 208,
+      "p05": 1.0446,
+      "p10": 1.1269,
+      "p25": 1.5495,
+      "p75": 2.2905,
+      "p90": 2.5143,
+      "p95": 2.6599,
+      "sd": 0.5225
+     },
+     "cargo_utilization_mean": 0.9142,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 12474.9,
+      "cash": 1596153.8,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55213.2
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 12474.9,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.08,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2713
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 8.0
+     },
+     "median_net_worth_by_day": {
+      "10": 120712.4,
+      "20": 452913.7,
+      "30": 791648.7,
+      "40": 1095792.0,
+      "5": 38447.4,
+      "50": 1373180.2,
+      "60": 1672512.9
+     },
+     "net_worth": {
+      "max": 2098781.1,
+      "mean": 1663841.849,
+      "median": 1672512.95,
+      "min": 1340589.3,
+      "n": 100,
+      "p05": 1440467.555,
+      "p10": 1497595.47,
+      "p25": 1579007.05,
+      "p75": 1739192.175,
+      "p90": 1813729.5,
+      "p95": 1885987.41,
+      "sd": 135199.5838
+     },
+     "net_worth_mean_ci95": [
+      1636652.166,
+      1689598.459
+     ],
+     "net_worth_median_ci95": [
+      1639104.1,
+      1692599.0
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 73393.7,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 455.1
+     },
+     "runtime_mean_s": 1.7256,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4689,
+     "upgrade_payback_days": {
+      "max": 261.84,
+      "mean": 6.1171,
+      "median": 2.765,
+      "min": 0.79,
+      "n": 184,
+      "p05": 1.5735,
+      "p10": 1.916,
+      "p25": 2.2,
+      "p75": 4.2825,
+      "p90": 9.261,
+      "p95": 16.933,
+      "sd": 19.7788
+     },
+     "upgrades_without_measurable_gain": 16
+    },
+    "route_optimizer__pb1": {
+     "activity_mean": {
+      "actions": 881.46,
+      "buy_volume": 2929097.49,
+      "buys": 324.26,
+      "moves": 180,
+      "realized_trading_profit": 1288609.21,
+      "sells": 314.2,
+      "units_bought": 38851.82
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 2.769,
+      "mean": 1.5799,
+      "median": 1.577,
+      "min": 0.142,
+      "n": 206,
+      "p05": 0.7335,
+      "p10": 0.893,
+      "p25": 1.1763,
+      "p75": 1.9863,
+      "p90": 2.314,
+      "p95": 2.479,
+      "sd": 0.5523
+     },
+     "cargo_utilization_mean": 0.9174,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 2640.0,
+      "cash": 1190974.7,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55456.8
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 2640.0,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.06,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2375
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 9.0
+     },
+     "median_net_worth_by_day": {
+      "10": 81809.1,
+      "20": 283160.2,
+      "30": 514381.1,
+      "40": 758797.2,
+      "5": 34655.1,
+      "50": 1006366.0,
+      "60": 1241804.8
+     },
+     "net_worth": {
+      "max": 1500341.6,
+      "mean": 1249071.556,
+      "median": 1241804.85,
+      "min": 889746.9,
+      "n": 100,
+      "p05": 1108072.99,
+      "p10": 1126925.11,
+      "p25": 1173903.05,
+      "p75": 1310653.775,
+      "p90": 1404780.96,
+      "p95": 1419965.97,
+      "sd": 108239.0498
+     },
+     "net_worth_mean_ci95": [
+      1229321.539,
+      1269868.409
+     ],
+     "net_worth_median_ci95": [
+      1213238.2,
+      1269775.8
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 32888.1,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 445.9
+     },
+     "runtime_mean_s": 3.5006,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4092,
+     "upgrade_payback_days": {
+      "max": 117.93,
+      "mean": 11.2807,
+      "median": 5.855,
+      "min": 1.94,
+      "n": 168,
+      "p05": 2.587,
+      "p10": 2.931,
+      "p25": 3.83,
+      "p75": 11.3775,
+      "p90": 22.061,
+      "p95": 33.646,
+      "sd": 16.4689
+     },
+     "upgrades_without_measurable_gain": 32
+    }
+   },
+   "comparisons": [],
+   "config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+   "diversity": {
+    "buy_volume_share_by_unlock_tier": {
+     "1": 0.9352,
+     "2": 0.0119,
+     "3": 0.0239,
+     "4": 0.029
+    },
+    "buy_volume_share_by_unlock_tier_in_game_tier": {
+     "1": {
+      "1": 1.0
+     },
+     "2": {
+      "1": 0.9696,
+      "2": 0.0304
+     },
+     "3": {
+      "1": 0.9202,
+      "2": 0.0171,
+      "3": 0.0627
+     },
+     "4": {
+      "1": 0.7453,
+      "2": 0.019,
+      "3": 0.0735,
+      "4": 0.1622
+     }
+    },
+    "commodity_buy_volume_share": {
+     "ai_accelerators": 0.1181,
+     "ai_servers": 0.0594,
+     "battery_cells": 0.0173,
+     "chipmaking_equipment": 0.0103,
+     "coal": 0.0044,
+     "construction_machinery": 0.0044,
+     "copper": 0.0514,
+     "crude_oil": 0.1019,
+     "display_panels": 0.015,
+     "electric_vehicles": 0.1314,
+     "humanoid_robots": 0.001,
+     "industrial_robots": 0.093,
+     "laptops_pcs": 0.05,
+     "lithium": 0.0052,
+     "lng": 0.2027,
+     "logic_chips": 0.0074,
+     "memory_chips": 0.0314,
+     "nickel": 0.0027,
+     "power_transformers": 0.0134,
+     "rare_earth_magnets": 0.0055,
+     "solar_panels": 0.0042,
+     "steel": 0.052,
+     "tungsten_antimony": 0.0012,
+     "wind_turbines": 0.0169
+    },
+    "commodity_effective_number": 9.5283,
+    "commodity_hhi": 0.10495,
+    "country_effective_number": 3.624,
+    "country_visits": {
+     "A": 34375,
+     "B": 30143,
+     "C": 32964,
+     "D": 5114,
+     "E": 3208,
+     "F": 2189
+    },
+    "profit_per_slot_by_commodity": {
+     "ai_accelerators": 74.15,
+     "ai_servers": 60.08,
+     "battery_cells": 23.39,
+     "chipmaking_equipment": 175.12,
+     "coal": 28.95,
+     "construction_machinery": 69.53,
+     "copper": 41.56,
+     "crude_oil": 38.1,
+     "display_panels": 11.35,
+     "electric_vehicles": 95.38,
+     "humanoid_robots": 41.91,
+     "industrial_robots": 63.59,
+     "laptops_pcs": 36.84,
+     "lithium": 41.04,
+     "lng": 58.77,
+     "logic_chips": 7.94,
+     "memory_chips": 13.93,
+     "nickel": 55.29,
+     "power_transformers": 192.04,
+     "rare_earth_magnets": 41.27,
+     "solar_panels": 20.21,
+     "steel": 25.33,
+     "tungsten_antimony": 26.03,
+     "wind_turbines": 124.44
+    },
+    "route_effective_number": 8.6999,
+    "top_route_share": 0.156
+   },
+   "economy": {
+    "abs_direct_effect": 0.066625,
+    "abs_residual_daily_move": 0.00924,
+    "abs_supply_chain_effect": 0.006733,
+    "best_spread_by_tier": {
+     "1": 0.418335,
+     "2": 0.451529,
+     "3": 0.452864,
+     "4": 0.471017
+    },
+    "country_price_dispersion_cv": 0.146577,
+    "inventory_ratio": 0.999774,
+    "lower_bound_saturation": 0.0,
+    "news_reader": {
+     "detection_rate": 0.375,
+     "direction_accuracy_when_detected": 0.7222,
+     "spurious_per_episode": 1.833333
+    },
+    "probes": 100,
+    "upper_bound_saturation": 0.0,
+    "zero_inventory_share": 0.0
+   },
+   "strategy": {
+    "best_agent": "inventory_optimizer__pb1__explore_bonus",
+    "best_beats_second_share": 0.72,
+    "best_median": 1672512.95,
+    "best_to_second_median_ratio": 1.0458,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median": 1.0,
+    "non_baseline_runs": 600,
+    "second_agent": "inventory_optimizer__pb1",
+    "severe_setback_share": 0.0,
+    "tier1_profit_share": 0.4458,
+    "viable_agents": [
+     "arbitrage__pb1",
+     "hybrid",
+     "inventory_optimizer__pb1",
+     "inventory_optimizer__pb1__explore_bonus",
+     "route_optimizer__pb1"
+    ],
+    "viable_strategies": 5
+   },
+   "values": {}
+  },
+  "newgoods_core_hub_k080": {
+   "agents": {
+    "arbitrage__pb1": {
+     "activity_mean": {
+      "actions": 864.72,
+      "buy_volume": 2833106.34,
+      "buys": 315.18,
+      "moves": 180,
+      "realized_trading_profit": 1265245.28,
+      "sells": 306.54,
+      "units_bought": 39242.98
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 2.79,
+      "mean": 1.662,
+      "median": 1.6545,
+      "min": 0.524,
+      "n": 206,
+      "p05": 0.9093,
+      "p10": 1.069,
+      "p25": 1.255,
+      "p75": 2.0315,
+      "p90": 2.3145,
+      "p95": 2.4745,
+      "sd": 0.4866
+     },
+     "cargo_utilization_mean": 0.9053,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 3136.1,
+      "cash": 1167597.1,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55451.2
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 3136.1,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.06,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2375
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 9.0
+     },
+     "median_net_worth_by_day": {
+      "10": 82612.4,
+      "20": 298858.8,
+      "30": 548090.8,
+      "40": 785817.6,
+      "5": 34655.1,
+      "50": 1003119.5,
+      "60": 1208782.6
+     },
+     "net_worth": {
+      "max": 1496784.4,
+      "mean": 1226184.416,
+      "median": 1208782.6,
+      "min": 968698.0,
+      "n": 100,
+      "p05": 1105861.045,
+      "p10": 1119266.16,
+      "p25": 1165124.025,
+      "p75": 1292031.475,
+      "p90": 1356583.51,
+      "p95": 1405796.59,
+      "sd": 96354.7876
+     },
+     "net_worth_mean_ci95": [
+      1207992.53,
+      1246291.292
+     ],
+     "net_worth_median_ci95": [
+      1188320.8,
+      1235511.55
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 32462.3,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 455.68
+     },
+     "runtime_mean_s": 1.2926,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4422,
+     "upgrade_payback_days": {
+      "max": 179.15,
+      "mean": 11.6911,
+      "median": 6.01,
+      "min": 1.94,
+      "n": 169,
+      "p05": 2.548,
+      "p10": 2.94,
+      "p25": 3.93,
+      "p75": 11.18,
+      "p90": 21.86,
+      "p95": 37.028,
+      "sd": 18.548
+     },
+     "upgrades_without_measurable_gain": 31
+    },
+    "diversified": {
+     "activity_mean": {
+      "actions": 1401.63,
+      "buy_volume": 536299.33,
+      "buys": 584.84,
+      "moves": 180,
+      "realized_trading_profit": 182628.3,
+      "sells": 576.79,
+      "units_bought": 4584.4
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "n": 0
+     },
+     "cargo_utilization_mean": 0.9295,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 1599.3,
+      "cash": 178885.8,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 2280.0
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 1599.3,
+     "final_tier": {
+      "1": 100
+     },
+     "first_upgrade_day": {
+      "n": 0
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": null,
+      "3": null,
+      "4": null
+     },
+     "median_net_worth_by_day": {
+      "10": 38390.8,
+      "20": 69191.1,
+      "30": 102101.6,
+      "40": 127556.1,
+      "5": 23328.0,
+      "50": 152540.5,
+      "60": 182147.5
+     },
+     "net_worth": {
+      "max": 230328.0,
+      "mean": 182765.078,
+      "median": 182147.45,
+      "min": 140784.5,
+      "n": 100,
+      "p05": 158474.105,
+      "p10": 161983.57,
+      "p25": 170350.425,
+      "p75": 195034.125,
+      "p90": 203634.0,
+      "p95": 209435.42,
+      "sd": 16996.3205
+     },
+     "net_worth_mean_ci95": [
+      179594.057,
+      185950.913
+     ],
+     "net_worth_median_ci95": [
+      178634.35,
+      185528.35
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 7387.4,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 63.42
+     },
+     "runtime_mean_s": 1.8729,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 0.0,
+     "tier1_profit_share_median": 0.5429,
+     "upgrade_payback_days": {
+      "n": 0
+     },
+     "upgrades_without_measurable_gain": 0
+    },
+    "hybrid": {
+     "activity_mean": {
+      "actions": 1320.21,
+      "buy_volume": 5206540.32,
+      "buys": 581.48,
+      "moves": 179.96,
+      "realized_trading_profit": 1728574.2,
+      "sells": 491.25,
+      "units_bought": 35412.91
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 4.459,
+      "mean": 1.2634,
+      "median": 1.215,
+      "min": 0.002,
+      "n": 200,
+      "p05": 0.5057,
+      "p10": 0.6704,
+      "p25": 0.9397,
+      "p75": 1.5762,
+      "p90": 1.8782,
+      "p95": 2.0866,
+      "sd": 0.5171
+     },
+     "cargo_utilization_mean": 0.903,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 10675.8,
+      "cash": 1490045.8,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55204.8
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 10675.8,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 1,
+      "mean": 1,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "sd": 0.0
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 3.0,
+      "4": 8.0
+     },
+     "median_net_worth_by_day": {
+      "10": 93236.2,
+      "20": 397056.2,
+      "30": 726426.8,
+      "40": 1012002.5,
+      "5": 39317.2,
+      "50": 1270910.0,
+      "60": 1564928.2
+     },
+     "net_worth": {
+      "max": 1841661.6,
+      "mean": 1555926.396,
+      "median": 1564928.25,
+      "min": 1270079.1,
+      "n": 100,
+      "p05": 1366486.715,
+      "p10": 1431807.72,
+      "p25": 1477503.95,
+      "p75": 1615323.325,
+      "p90": 1697440.38,
+      "p95": 1741933.875,
+      "sd": 109192.3924
+     },
+     "net_worth_mean_ci95": [
+      1534628.849,
+      1577214.334
+     ],
+     "net_worth_median_ci95": [
+      1527573.45,
+      1582230.95
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 52703.9,
+      "interest_mean": 1578.0,
+      "loss_value_mean": 66116.2,
+      "max_debt_mean": 6578.0,
+      "premiums_mean": 150529.0,
+      "units_lost_mean": 447.42
+     },
+     "runtime_mean_s": 4.5434,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4487,
+     "upgrade_payback_days": {
+      "max": 582.31,
+      "mean": 21.8438,
+      "median": 5.995,
+      "min": 1.0,
+      "n": 136,
+      "p05": 1.9175,
+      "p10": 2.415,
+      "p25": 3.54,
+      "p75": 11.205,
+      "p90": 29.185,
+      "p95": 79.125,
+      "sd": 71.1114
+     },
+     "upgrades_without_measurable_gain": 55
+    },
+    "inventory_optimizer__pb1": {
+     "activity_mean": {
+      "actions": 1249.64,
+      "buy_volume": 4826096.91,
+      "buys": 550.84,
+      "moves": 180,
+      "realized_trading_profit": 1681518.35,
+      "sells": 455.8,
+      "units_bought": 32020.18
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 2.753,
+      "mean": 1.4166,
+      "median": 1.3475,
+      "min": 0.328,
+      "n": 208,
+      "p05": 0.6339,
+      "p10": 0.7545,
+      "p25": 0.9775,
+      "p75": 1.7945,
+      "p90": 2.182,
+      "p95": 2.422,
+      "sd": 0.5546
+     },
+     "cargo_utilization_mean": 0.8932,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 19771.4,
+      "cash": 1532752.3,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55403.6
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 19771.4,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.08,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2713
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 9.0
+     },
+     "median_net_worth_by_day": {
+      "10": 82882.1,
+      "20": 351763.5,
+      "30": 694128.9,
+      "40": 1013090.2,
+      "5": 34122.9,
+      "50": 1300788.1,
+      "60": 1613892.8
+     },
+     "net_worth": {
+      "max": 1930820.2,
+      "mean": 1607927.239,
+      "median": 1613892.8,
+      "min": 1260946.7,
+      "n": 100,
+      "p05": 1376022.035,
+      "p10": 1433877.11,
+      "p25": 1522364.525,
+      "p75": 1674855.225,
+      "p90": 1787667.67,
+      "p95": 1868695.33,
+      "sd": 136197.2682
+     },
+     "net_worth_mean_ci95": [
+      1581318.852,
+      1635749.162
+     ],
+     "net_worth_median_ci95": [
+      1588254.4,
+      1631135.0
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 68515.4,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 442.88
+     },
+     "runtime_mean_s": 1.7199,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.426,
+     "upgrade_payback_days": {
+      "max": 993.12,
+      "mean": 30.8528,
+      "median": 7.195,
+      "min": 1.88,
+      "n": 134,
+      "p05": 2.4395,
+      "p10": 2.759,
+      "p25": 3.575,
+      "p75": 17.93,
+      "p90": 44.182,
+      "p95": 135.6035,
+      "sd": 100.7759
+     },
+     "upgrades_without_measurable_gain": 66
+    },
+    "inventory_optimizer__pb1__explore_bonus": {
+     "activity_mean": {
+      "actions": 1237.45,
+      "buy_volume": 4895678.27,
+      "buys": 552.26,
+      "moves": 180,
+      "realized_trading_profit": 1747992.81,
+      "sells": 442.19,
+      "units_bought": 30915.23
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 3.156,
+      "mean": 1.8953,
+      "median": 1.9225,
+      "min": 0.475,
+      "n": 208,
+      "p05": 1.0446,
+      "p10": 1.1269,
+      "p25": 1.5495,
+      "p75": 2.2905,
+      "p90": 2.5143,
+      "p95": 2.6599,
+      "sd": 0.5225
+     },
+     "cargo_utilization_mean": 0.9154,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 17561.9,
+      "cash": 1595883.4,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55213.2
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 17561.9,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.08,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2713
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 8.0
+     },
+     "median_net_worth_by_day": {
+      "10": 120712.4,
+      "20": 452913.7,
+      "30": 791648.7,
+      "40": 1093561.4,
+      "5": 38447.4,
+      "50": 1372659.1,
+      "60": 1668059.8
+     },
+     "net_worth": {
+      "max": 2069501.8,
+      "mean": 1668658.457,
+      "median": 1668059.8,
+      "min": 1337227.7,
+      "n": 100,
+      "p05": 1440364.29,
+      "p10": 1487534.07,
+      "p25": 1590688.325,
+      "p75": 1746822.45,
+      "p90": 1819401.47,
+      "p95": 1885755.475,
+      "sd": 133627.5442
+     },
+     "net_worth_mean_ci95": [
+      1639793.42,
+      1693873.235
+     ],
+     "net_worth_median_ci95": [
+      1641256.2,
+      1697914.2
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 73898.5,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 455.04
+     },
+     "runtime_mean_s": 1.7437,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4681,
+     "upgrade_payback_days": {
+      "max": 261.84,
+      "mean": 6.1171,
+      "median": 2.765,
+      "min": 0.79,
+      "n": 184,
+      "p05": 1.5735,
+      "p10": 1.916,
+      "p25": 2.2,
+      "p75": 4.2825,
+      "p90": 9.261,
+      "p95": 16.933,
+      "sd": 19.7788
+     },
+     "upgrades_without_measurable_gain": 16
+    },
+    "route_optimizer__pb1": {
+     "activity_mean": {
+      "actions": 886.92,
+      "buy_volume": 2943287.0,
+      "buys": 327.18,
+      "moves": 180,
+      "realized_trading_profit": 1294031.2,
+      "sells": 316.74,
+      "units_bought": 38829.37
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 2.769,
+      "mean": 1.5799,
+      "median": 1.577,
+      "min": 0.142,
+      "n": 206,
+      "p05": 0.7335,
+      "p10": 0.893,
+      "p25": 1.1763,
+      "p75": 1.9863,
+      "p90": 2.314,
+      "p95": 2.479,
+      "sd": 0.5523
+     },
+     "cargo_utilization_mean": 0.9177,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 2711.6,
+      "cash": 1196115.5,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55456.8
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 2711.6,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.06,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2375
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 9.0
+     },
+     "median_net_worth_by_day": {
+      "10": 81809.1,
+      "20": 283160.2,
+      "30": 514381.1,
+      "40": 763942.1,
+      "5": 34655.1,
+      "50": 1000994.3,
+      "60": 1243651.1
+     },
+     "net_worth": {
+      "max": 1498643.0,
+      "mean": 1254283.934,
+      "median": 1243651.05,
+      "min": 1052477.0,
+      "n": 100,
+      "p05": 1105304.415,
+      "p10": 1138609.21,
+      "p25": 1177835.575,
+      "p75": 1312628.575,
+      "p90": 1406694.87,
+      "p95": 1428042.75,
+      "sd": 100012.3957
+     },
+     "net_worth_mean_ci95": [
+      1235889.766,
+      1274492.103
+     ],
+     "net_worth_median_ci95": [
+      1224005.8,
+      1269113.7
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 33101.0,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 444.47
+     },
+     "runtime_mean_s": 3.5199,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4114,
+     "upgrade_payback_days": {
+      "max": 117.93,
+      "mean": 11.2807,
+      "median": 5.855,
+      "min": 1.94,
+      "n": 168,
+      "p05": 2.587,
+      "p10": 2.931,
+      "p25": 3.83,
+      "p75": 11.3775,
+      "p90": 22.061,
+      "p95": 33.646,
+      "sd": 16.4689
+     },
+     "upgrades_without_measurable_gain": 32
+    }
+   },
+   "comparisons": [],
+   "config_fingerprint": "8ee593bb54486e07a945a3ed0c6fdd644188e25bd62b8452a18319ae067daeb8",
+   "diversity": {
+    "buy_volume_share_by_unlock_tier": {
+     "1": 0.9288,
+     "2": 0.0156,
+     "3": 0.0269,
+     "4": 0.0287
+    },
+    "buy_volume_share_by_unlock_tier_in_game_tier": {
+     "1": {
+      "1": 1.0
+     },
+     "2": {
+      "1": 0.9605,
+      "2": 0.0395
+     },
+     "3": {
+      "1": 0.9063,
+      "2": 0.0228,
+      "3": 0.0709
+     },
+     "4": {
+      "1": 0.7327,
+      "2": 0.0251,
+      "3": 0.0822,
+      "4": 0.16
+     }
+    },
+    "commodity_buy_volume_share": {
+     "ai_accelerators": 0.1196,
+     "ai_servers": 0.0601,
+     "battery_cells": 0.017,
+     "chipmaking_equipment": 0.0103,
+     "coal": 0.0044,
+     "construction_machinery": 0.0042,
+     "copper": 0.0494,
+     "crude_oil": 0.1013,
+     "display_panels": 0.0147,
+     "electric_vehicles": 0.1309,
+     "humanoid_robots": 0.0009,
+     "industrial_robots": 0.0925,
+     "laptops_pcs": 0.0472,
+     "lithium": 0.0066,
+     "lng": 0.2022,
+     "logic_chips": 0.0074,
+     "memory_chips": 0.0314,
+     "nickel": 0.0055,
+     "power_transformers": 0.0132,
+     "rare_earth_magnets": 0.0075,
+     "solar_panels": 0.004,
+     "steel": 0.0511,
+     "tungsten_antimony": 0.0016,
+     "wind_turbines": 0.017
+    },
+    "commodity_effective_number": 9.5847,
+    "commodity_hhi": 0.104333,
+    "country_effective_number": 3.617,
+    "country_visits": {
+     "A": 34751,
+     "B": 29966,
+     "C": 32843,
+     "D": 4992,
+     "E": 3245,
+     "F": 2199
+    },
+    "profit_per_slot_by_commodity": {
+     "ai_accelerators": 74.09,
+     "ai_servers": 60.41,
+     "battery_cells": 23.38,
+     "chipmaking_equipment": 174.35,
+     "coal": 28.96,
+     "construction_machinery": 68.72,
+     "copper": 41.39,
+     "crude_oil": 38.11,
+     "display_panels": 11.36,
+     "electric_vehicles": 94.59,
+     "humanoid_robots": 42.78,
+     "industrial_robots": 63.41,
+     "laptops_pcs": 36.03,
+     "lithium": 43.15,
+     "lng": 58.83,
+     "logic_chips": 7.95,
+     "memory_chips": 13.94,
+     "nickel": 58.38,
+     "power_transformers": 190.83,
+     "rare_earth_magnets": 44.47,
+     "solar_panels": 20.33,
+     "steel": 24.77,
+     "tungsten_antimony": 26.92,
+     "wind_turbines": 143.83
+    },
+    "route_effective_number": 8.6655,
+    "top_route_share": 0.156
+   },
+   "economy": {
+    "abs_direct_effect": 0.066625,
+    "abs_residual_daily_move": 0.00924,
+    "abs_supply_chain_effect": 0.006733,
+    "best_spread_by_tier": {
+     "1": 0.418335,
+     "2": 0.454773,
+     "3": 0.459511,
+     "4": 0.477242
+    },
+    "country_price_dispersion_cv": 0.149471,
+    "inventory_ratio": 0.999774,
+    "lower_bound_saturation": 0.0,
+    "news_reader": {
+     "detection_rate": 0.375,
+     "direction_accuracy_when_detected": 0.7222,
+     "spurious_per_episode": 1.833333
+    },
+    "probes": 100,
+    "upper_bound_saturation": 0.0,
+    "zero_inventory_share": 0.0
+   },
+   "paired_vs_baseline": {
+    "arbitrage__pb1": {
+     "a_wins": 54,
+     "b_wins": 37,
+     "diff": {
+      "max": 156386.8,
+      "mean": 2119.013,
+      "median": 555.0,
+      "min": -90209.0,
+      "n": 100,
+      "p05": -44035.705,
+      "p10": -36443.06,
+      "p25": -5165.675,
+      "p75": 10620.575,
+      "p90": 34429.79,
+      "p95": 64833.015,
+      "sd": 31429.1245
+     },
+     "mean_ci95": [
+      -3722.055,
+      9009.344
+     ],
+     "n": 100,
+     "sign_test_p": 0.092947
+    },
+    "diversified": {
+     "a_wins": 51,
+     "b_wins": 49,
+     "diff": {
+      "max": 14071.1,
+      "mean": -503.245,
+      "median": 53.3,
+      "min": -26304.5,
+      "n": 100,
+      "p05": -12377.03,
+      "p10": -8774.73,
+      "p25": -4537.675,
+      "p75": 4002.225,
+      "p90": 7762.64,
+      "p95": 10603.45,
+      "sd": 7287.1382
+     },
+     "mean_ci95": [
+      -2014.649,
+      961.293
+     ],
+     "n": 100,
+     "sign_test_p": 0.920411
+    },
+    "hybrid": {
+     "a_wins": 53,
+     "b_wins": 47,
+     "diff": {
+      "max": 157350.8,
+      "mean": 1387.621,
+      "median": 4871.95,
+      "min": -257814.6,
+      "n": 100,
+      "p05": -108104.765,
+      "p10": -78236.76,
+      "p25": -36088.6,
+      "p75": 43656.0,
+      "p90": 72516.05,
+      "p95": 112700.82,
+      "sd": 65754.0341
+     },
+     "mean_ci95": [
+      -12860.579,
+      13366.111
+     ],
+     "n": 100,
+     "sign_test_p": 0.617299
+    },
+    "inventory_optimizer__pb1": {
+     "a_wins": 60,
+     "b_wins": 40,
+     "diff": {
+      "max": 195412.7,
+      "mean": 10877.377,
+      "median": 7630.8,
+      "min": -128293.6,
+      "n": 100,
+      "p05": -66839.22,
+      "p10": -49188.2,
+      "p25": -19757.275,
+      "p75": 37002.375,
+      "p90": 79091.87,
+      "p95": 98593.605,
+      "sd": 50829.9201
+     },
+     "mean_ci95": [
+      2069.291,
+      21150.561
+     ],
+     "n": 100,
+     "sign_test_p": 0.056888
+    },
+    "inventory_optimizer__pb1__explore_bonus": {
+     "a_wins": 57,
+     "b_wins": 43,
+     "diff": {
+      "max": 98313.0,
+      "mean": 4816.608,
+      "median": 3823.25,
+      "min": -105706.9,
+      "n": 100,
+      "p05": -57343.645,
+      "p10": -36187.36,
+      "p25": -13179.125,
+      "p75": 24400.875,
+      "p90": 44424.03,
+      "p95": 55405.33,
+      "sd": 34248.6553
+     },
+     "mean_ci95": [
+      -2213.608,
+      11326.35
+     ],
+     "n": 100,
+     "sign_test_p": 0.193348
+    },
+    "route_optimizer__pb1": {
+     "a_wins": 60,
+     "b_wins": 38,
+     "diff": {
+      "max": 220973.6,
+      "mean": 5212.378,
+      "median": 3855.0,
+      "min": -125064.9,
+      "n": 100,
+      "p05": -90699.75,
+      "p10": -44961.77,
+      "p25": -13166.675,
+      "p75": 27410.825,
+      "p90": 56619.03,
+      "p95": 77915.2,
+      "sd": 49295.7021
+     },
+     "mean_ci95": [
+      -4587.544,
+      15667.326
+     ],
+     "n": 100,
+     "sign_test_p": 0.03336
+    }
+   },
+   "strategy": {
+    "best_agent": "inventory_optimizer__pb1__explore_bonus",
+    "best_beats_second_share": 0.67,
+    "best_median": 1668059.8,
+    "best_to_second_median_ratio": 1.0336,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median": 1.0,
+    "non_baseline_runs": 600,
+    "second_agent": "inventory_optimizer__pb1",
+    "severe_setback_share": 0.0,
+    "tier1_profit_share": 0.4455,
+    "viable_agents": [
+     "arbitrage__pb1",
+     "hybrid",
+     "inventory_optimizer__pb1",
+     "inventory_optimizer__pb1__explore_bonus",
+     "route_optimizer__pb1"
+    ],
+    "viable_strategies": 5
+   },
+   "values": {}
+  },
+  "newgoods_stock_x2": {
+   "agents": {
+    "arbitrage__pb1": {
+     "activity_mean": {
+      "actions": 853.42,
+      "buy_volume": 2825125.96,
+      "buys": 309.18,
+      "moves": 180,
+      "realized_trading_profit": 1263321.78,
+      "sells": 301.24,
+      "units_bought": 39295.03
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 2.79,
+      "mean": 1.662,
+      "median": 1.6545,
+      "min": 0.524,
+      "n": 206,
+      "p05": 0.9093,
+      "p10": 1.069,
+      "p25": 1.255,
+      "p75": 2.0315,
+      "p90": 2.3145,
+      "p95": 2.4745,
+      "sd": 0.4866
+     },
+     "cargo_utilization_mean": 0.9063,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 3082.4,
+      "cash": 1166183.8,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55451.2
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 3082.4,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.06,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2375
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 9.0
+     },
+     "median_net_worth_by_day": {
+      "10": 82612.4,
+      "20": 298858.8,
+      "30": 548090.8,
+      "40": 782785.8,
+      "5": 34655.1,
+      "50": 1004875.4,
+      "60": 1206209.6
+     },
+     "net_worth": {
+      "max": 1479566.6,
+      "mean": 1224717.407,
+      "median": 1206209.65,
+      "min": 1014770.1,
+      "n": 100,
+      "p05": 1108473.43,
+      "p10": 1123408.75,
+      "p25": 1159904.2,
+      "p75": 1287937.525,
+      "p90": 1357453.14,
+      "p95": 1387514.5,
+      "sd": 94690.3888
+     },
+     "net_worth_mean_ci95": [
+      1206882.793,
+      1243972.27
+     ],
+     "net_worth_median_ci95": [
+      1180876.6,
+      1231007.15
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 31952.7,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 456.25
+     },
+     "runtime_mean_s": 1.2851,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4415,
+     "upgrade_payback_days": {
+      "max": 179.15,
+      "mean": 11.6911,
+      "median": 6.01,
+      "min": 1.94,
+      "n": 169,
+      "p05": 2.548,
+      "p10": 2.94,
+      "p25": 3.93,
+      "p75": 11.18,
+      "p90": 21.86,
+      "p95": 37.028,
+      "sd": 18.548
+     },
+     "upgrades_without_measurable_gain": 31
+    },
+    "diversified": {
+     "activity_mean": {
+      "actions": 1403.76,
+      "buy_volume": 540027.44,
+      "buys": 585.65,
+      "moves": 180,
+      "realized_trading_profit": 183204.01,
+      "sells": 578.11,
+      "units_bought": 4592.83
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "n": 0
+     },
+     "cargo_utilization_mean": 0.9283,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 1013.9,
+      "cash": 179974.4,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 2280.0
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 1013.9,
+     "final_tier": {
+      "1": 100
+     },
+     "first_upgrade_day": {
+      "n": 0
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": null,
+      "3": null,
+      "4": null
+     },
+     "median_net_worth_by_day": {
+      "10": 38390.8,
+      "20": 69191.1,
+      "30": 102101.6,
+      "40": 127735.9,
+      "5": 23328.0,
+      "50": 152747.9,
+      "60": 181229.5
+     },
+     "net_worth": {
+      "max": 240279.1,
+      "mean": 183268.323,
+      "median": 181229.55,
+      "min": 141490.8,
+      "n": 100,
+      "p05": 157757.025,
+      "p10": 161303.54,
+      "p25": 171168.35,
+      "p75": 193841.6,
+      "p90": 206426.76,
+      "p95": 214608.33,
+      "sd": 17753.9831
+     },
+     "net_worth_mean_ci95": [
+      179767.815,
+      186509.789
+     ],
+     "net_worth_median_ci95": [
+      177445.9,
+      185882.9
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 7369.8,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 63.47
+     },
+     "runtime_mean_s": 1.8679,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 0.0,
+     "tier1_profit_share_median": 0.5422,
+     "upgrade_payback_days": {
+      "n": 0
+     },
+     "upgrades_without_measurable_gain": 0
+    },
+    "hybrid": {
+     "activity_mean": {
+      "actions": 1296.61,
+      "buy_volume": 5275638.84,
+      "buys": 567.33,
+      "moves": 179.96,
+      "realized_trading_profit": 1732489.43,
+      "sells": 481.8,
+      "units_bought": 35392.89
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 4.459,
+      "mean": 1.2634,
+      "median": 1.215,
+      "min": 0.002,
+      "n": 200,
+      "p05": 0.5057,
+      "p10": 0.6704,
+      "p25": 0.9397,
+      "p75": 1.5762,
+      "p90": 1.8782,
+      "p95": 2.0866,
+      "sd": 0.5171
+     },
+     "cargo_utilization_mean": 0.9031,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 8324.0,
+      "cash": 1494241.7,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55204.8
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 8324.0,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 1,
+      "mean": 1,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "sd": 0.0
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 3.0,
+      "4": 8.0
+     },
+     "median_net_worth_by_day": {
+      "10": 93236.2,
+      "20": 397056.2,
+      "30": 726426.8,
+      "40": 993798.6,
+      "5": 39317.2,
+      "50": 1264839.1,
+      "60": 1566382.7
+     },
+     "net_worth": {
+      "max": 1836984.0,
+      "mean": 1557770.487,
+      "median": 1566382.75,
+      "min": 1052729.8,
+      "n": 100,
+      "p05": 1358518.195,
+      "p10": 1405925.59,
+      "p25": 1480079.85,
+      "p75": 1645936.875,
+      "p90": 1708187.67,
+      "p95": 1733985.455,
+      "sd": 125380.5055
+     },
+     "net_worth_mean_ci95": [
+      1532032.718,
+      1582587.583
+     ],
+     "net_worth_median_ci95": [
+      1541398.4,
+      1597764.3
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 53703.7,
+      "interest_mean": 1578.0,
+      "loss_value_mean": 67365.9,
+      "max_debt_mean": 6578.0,
+      "premiums_mean": 152842.5,
+      "units_lost_mean": 446.78
+     },
+     "runtime_mean_s": 4.4827,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4522,
+     "upgrade_payback_days": {
+      "max": 582.31,
+      "mean": 21.8438,
+      "median": 5.995,
+      "min": 1.0,
+      "n": 136,
+      "p05": 1.9175,
+      "p10": 2.415,
+      "p25": 3.54,
+      "p75": 11.205,
+      "p90": 29.185,
+      "p95": 79.125,
+      "sd": 71.1114
+     },
+     "upgrades_without_measurable_gain": 55
+    },
+    "inventory_optimizer__pb1": {
+     "activity_mean": {
+      "actions": 1232.72,
+      "buy_volume": 4910614.94,
+      "buys": 540.24,
+      "moves": 180,
+      "realized_trading_profit": 1697918.81,
+      "sells": 449.48,
+      "units_bought": 32240
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 2.753,
+      "mean": 1.4166,
+      "median": 1.3475,
+      "min": 0.328,
+      "n": 208,
+      "p05": 0.6339,
+      "p10": 0.7545,
+      "p25": 0.9775,
+      "p75": 1.7945,
+      "p90": 2.182,
+      "p95": 2.422,
+      "sd": 0.5546
+     },
+     "cargo_utilization_mean": 0.8919,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 14393.7,
+      "cash": 1552839.1,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55403.6
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 14393.7,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.08,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2713
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 9.0
+     },
+     "median_net_worth_by_day": {
+      "10": 82882.1,
+      "20": 351763.5,
+      "30": 694128.9,
+      "40": 1015212.9,
+      "5": 34122.9,
+      "50": 1313983.0,
+      "60": 1632579.9
+     },
+     "net_worth": {
+      "max": 1972919.3,
+      "mean": 1622636.453,
+      "median": 1632579.85,
+      "min": 1238623.7,
+      "n": 100,
+      "p05": 1408112.0,
+      "p10": 1425836.59,
+      "p25": 1533844.325,
+      "p75": 1700721.175,
+      "p90": 1817676.38,
+      "p95": 1865468.625,
+      "sd": 140942.0823
+     },
+     "net_worth_mean_ci95": [
+      1595692.735,
+      1650631.853
+     ],
+     "net_worth_median_ci95": [
+      1585642.05,
+      1654318.05
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 69476.6,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 443.39
+     },
+     "runtime_mean_s": 1.6966,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4221,
+     "upgrade_payback_days": {
+      "max": 993.12,
+      "mean": 30.8528,
+      "median": 7.195,
+      "min": 1.88,
+      "n": 134,
+      "p05": 2.4395,
+      "p10": 2.759,
+      "p25": 3.575,
+      "p75": 17.93,
+      "p90": 44.182,
+      "p95": 135.6035,
+      "sd": 100.7759
+     },
+     "upgrades_without_measurable_gain": 66
+    },
+    "inventory_optimizer__pb1__explore_bonus": {
+     "activity_mean": {
+      "actions": 1223.01,
+      "buy_volume": 4983612.02,
+      "buys": 543.78,
+      "moves": 180,
+      "realized_trading_profit": 1764828.14,
+      "sells": 436.23,
+      "units_bought": 31145.17
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 3.156,
+      "mean": 1.8953,
+      "median": 1.9225,
+      "min": 0.475,
+      "n": 208,
+      "p05": 1.0446,
+      "p10": 1.1269,
+      "p25": 1.5495,
+      "p75": 2.2905,
+      "p90": 2.5143,
+      "p95": 2.6599,
+      "sd": 0.5225
+     },
+     "cargo_utilization_mean": 0.9144,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 13849.6,
+      "cash": 1614776.8,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55213.2
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 13849.6,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.08,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2713
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 8.0
+     },
+     "median_net_worth_by_day": {
+      "10": 120712.4,
+      "20": 452913.7,
+      "30": 791648.7,
+      "40": 1100716.0,
+      "5": 38447.4,
+      "50": 1378085.9,
+      "60": 1687298.4
+     },
+     "net_worth": {
+      "max": 2084832.4,
+      "mean": 1683839.681,
+      "median": 1687298.45,
+      "min": 1380984.9,
+      "n": 100,
+      "p05": 1435904.795,
+      "p10": 1506008.23,
+      "p25": 1610849.025,
+      "p75": 1755486.1,
+      "p90": 1839731.24,
+      "p95": 1919088.535,
+      "sd": 133260.1948
+     },
+     "net_worth_mean_ci95": [
+      1659405.951,
+      1709920.738
+     ],
+     "net_worth_median_ci95": [
+      1654143.2,
+      1712526.15
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 75074.6,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 455.12
+     },
+     "runtime_mean_s": 1.722,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.463,
+     "upgrade_payback_days": {
+      "max": 261.84,
+      "mean": 6.1171,
+      "median": 2.765,
+      "min": 0.79,
+      "n": 184,
+      "p05": 1.5735,
+      "p10": 1.916,
+      "p25": 2.2,
+      "p75": 4.2825,
+      "p90": 9.261,
+      "p95": 16.933,
+      "sd": 19.7788
+     },
+     "upgrades_without_measurable_gain": 16
+    },
+    "route_optimizer__pb1": {
+     "activity_mean": {
+      "actions": 864.43,
+      "buy_volume": 2915351.19,
+      "buys": 315.66,
+      "moves": 180,
+      "realized_trading_profit": 1281393.45,
+      "sells": 305.77,
+      "units_bought": 38403
+     },
+     "assets": {
+      "car_share": 0.0,
+      "house_share": 0.0
+     },
+     "buy_volume_after_over_before_upgrade": {
+      "max": 2.769,
+      "mean": 1.5799,
+      "median": 1.577,
+      "min": 0.142,
+      "n": 206,
+      "p05": 0.7335,
+      "p10": 0.893,
+      "p25": 1.1763,
+      "p75": 1.9863,
+      "p90": 2.314,
+      "p95": 2.479,
+      "sd": 0.5523
+     },
+     "cargo_utilization_mean": 0.9184,
+     "completed": 100,
+     "components_mean": {
+      "car": 0.0,
+      "cargo": 3622.0,
+      "cash": 1182564.6,
+      "debt": 0.0,
+      "house": 0.0,
+      "ship": 55456.8
+     },
+     "constrained_days_mean": 0,
+     "failed": 0,
+     "final_cargo_value_mean": 3622.0,
+     "final_tier": {
+      "4": 100
+     },
+     "first_upgrade_day": {
+      "max": 2,
+      "mean": 1.06,
+      "median": 1.0,
+      "min": 1,
+      "n": 100,
+      "p05": 1.0,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "sd": 0.2375
+     },
+     "games": 100,
+     "incomplete": 0,
+     "invalid_actions_mean": 0,
+     "median_day_reaching_tier": {
+      "2": 1.0,
+      "3": 4.0,
+      "4": 9.0
+     },
+     "median_net_worth_by_day": {
+      "10": 81809.1,
+      "20": 283160.2,
+      "30": 514381.1,
+      "40": 773103.6,
+      "5": 34655.1,
+      "50": 999314.2,
+      "60": 1232784.6
+     },
+     "net_worth": {
+      "max": 1524544.6,
+      "mean": 1241643.361,
+      "median": 1232784.6,
+      "min": 975384.1,
+      "n": 100,
+      "p05": 1078256.52,
+      "p10": 1096726.42,
+      "p25": 1165850.375,
+      "p75": 1303290.55,
+      "p90": 1394504.47,
+      "p95": 1421366.67,
+      "sd": 110416.2531
+     },
+     "net_worth_mean_ci95": [
+      1220130.574,
+      1263383.826
+     ],
+     "net_worth_median_ci95": [
+      1211880.9,
+      1255455.8
+     ],
+     "risk": {
+      "accidents_mean": 6.78,
+      "compensation_mean": 0.0,
+      "interest_mean": 0.0,
+      "loss_value_mean": 33305.0,
+      "max_debt_mean": 0.0,
+      "premiums_mean": 0.0,
+      "units_lost_mean": 445.55
+     },
+     "runtime_mean_s": 3.4749,
+     "severe_setback_share": 0.0,
+     "share_upgrading": 1.0,
+     "tier1_profit_share_median": 0.4147,
+     "upgrade_payback_days": {
+      "max": 117.93,
+      "mean": 11.2807,
+      "median": 5.855,
+      "min": 1.94,
+      "n": 168,
+      "p05": 2.587,
+      "p10": 2.931,
+      "p25": 3.83,
+      "p75": 11.3775,
+      "p90": 22.061,
+      "p95": 33.646,
+      "sd": 16.4689
+     },
+     "upgrades_without_measurable_gain": 32
+    }
+   },
+   "comparisons": [],
+   "config_fingerprint": "9a48371ad290f17fc6b5ae55574dda33a2162d9d21f3a715318cad020c73aaab",
+   "diversity": {
+    "buy_volume_share_by_unlock_tier": {
+     "1": 0.9172,
+     "2": 0.0161,
+     "3": 0.0391,
+     "4": 0.0277
+    },
+    "buy_volume_share_by_unlock_tier_in_game_tier": {
+     "1": {
+      "1": 1.0
+     },
+     "2": {
+      "1": 0.9599,
+      "2": 0.0401
+     },
+     "3": {
+      "1": 0.8765,
+      "2": 0.0234,
+      "3": 0.1
+     },
+     "4": {
+      "1": 0.7058,
+      "2": 0.0258,
+      "3": 0.118,
+      "4": 0.1505
+     }
+    },
+    "commodity_buy_volume_share": {
+     "ai_accelerators": 0.1173,
+     "ai_servers": 0.0591,
+     "battery_cells": 0.0171,
+     "chipmaking_equipment": 0.0102,
+     "coal": 0.0041,
+     "construction_machinery": 0.004,
+     "copper": 0.0476,
+     "crude_oil": 0.1014,
+     "display_panels": 0.0145,
+     "electric_vehicles": 0.1289,
+     "humanoid_robots": 0.0009,
+     "industrial_robots": 0.0911,
+     "laptops_pcs": 0.0481,
+     "lithium": 0.0059,
+     "lng": 0.1995,
+     "logic_chips": 0.0072,
+     "memory_chips": 0.0305,
+     "nickel": 0.003,
+     "power_transformers": 0.0126,
+     "rare_earth_magnets": 0.0085,
+     "solar_panels": 0.0041,
+     "steel": 0.0506,
+     "tungsten_antimony": 0.0017,
+     "wind_turbines": 0.032
+    },
+    "commodity_effective_number": 9.769,
+    "commodity_hhi": 0.102365,
+    "country_effective_number": 3.6486,
+    "country_visits": {
+     "A": 34157,
+     "B": 29967,
+     "C": 32969,
+     "D": 5385,
+     "E": 3344,
+     "F": 2174
+    },
+    "profit_per_slot_by_commodity": {
+     "ai_accelerators": 74.06,
+     "ai_servers": 60.04,
+     "battery_cells": 23.39,
+     "chipmaking_equipment": 168.06,
+     "coal": 29.47,
+     "construction_machinery": 68.28,
+     "copper": 41.16,
+     "crude_oil": 38.05,
+     "display_panels": 11.36,
+     "electric_vehicles": 95.16,
+     "humanoid_robots": 41.73,
+     "industrial_robots": 63.16,
+     "laptops_pcs": 36.55,
+     "lithium": 41.39,
+     "lng": 58.73,
+     "logic_chips": 7.92,
+     "memory_chips": 13.9,
+     "nickel": 54.97,
+     "power_transformers": 193.03,
+     "rare_earth_magnets": 41.62,
+     "solar_panels": 20.15,
+     "steel": 25.28,
+     "tungsten_antimony": 26.46,
+     "wind_turbines": 124.81
+    },
+    "route_effective_number": 8.8397,
+    "top_route_share": 0.1531
+   },
+   "economy": {
+    "abs_direct_effect": 0.066625,
+    "abs_residual_daily_move": 0.00924,
+    "abs_supply_chain_effect": 0.006733,
+    "best_spread_by_tier": {
+     "1": 0.418335,
+     "2": 0.451529,
+     "3": 0.452864,
+     "4": 0.471017
+    },
+    "country_price_dispersion_cv": 0.146577,
+    "inventory_ratio": 0.999786,
+    "lower_bound_saturation": 0.0,
+    "news_reader": {
+     "detection_rate": 0.375,
+     "direction_accuracy_when_detected": 0.7222,
+     "spurious_per_episode": 1.833333
+    },
+    "probes": 100,
+    "upper_bound_saturation": 0.0,
+    "zero_inventory_share": 0.0
+   },
+   "paired_vs_baseline": {
+    "arbitrage__pb1": {
+     "a_wins": 54,
+     "b_wins": 39,
+     "diff": {
+      "max": 89009.8,
+      "mean": 652.004,
+      "median": 374.4,
+      "min": -124776.2,
+      "n": 100,
+      "p05": -50101.51,
+      "p10": -22916.98,
+      "p25": -2729.65,
+      "p75": 5048.55,
+      "p90": 31789.63,
+      "p95": 52707.565,
+      "sd": 30055.9654
+     },
+     "mean_ci95": [
+      -6053.575,
+      6212.066
+     ],
+     "n": 100,
+     "sign_test_p": 0.146177
+    },
+    "diversified": {
+     "a_wins": 0,
+     "b_wins": 0,
+     "diff": {
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "n": 100,
+      "p05": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "sd": 0.0
+     },
+     "mean_ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "sign_test_p": null
+    },
+    "hybrid": {
+     "a_wins": 52,
+     "b_wins": 48,
+     "diff": {
+      "max": 252664.6,
+      "mean": 3231.712,
+      "median": 3823.25,
+      "min": -495196.3,
+      "n": 100,
+      "p05": -124074.715,
+      "p10": -102102.2,
+      "p25": -46053.4,
+      "p75": 60536.125,
+      "p90": 92929.68,
+      "p95": 151843.345,
+      "sd": 97075.9331
+     },
+     "mean_ci95": [
+      -15396.869,
+      21311.397
+     ],
+     "n": 100,
+     "sign_test_p": 0.764353
+    },
+    "inventory_optimizer__pb1": {
+     "a_wins": 70,
+     "b_wins": 30,
+     "diff": {
+      "max": 141185.9,
+      "mean": 25586.591,
+      "median": 24470.1,
+      "min": -87703.9,
+      "n": 100,
+      "p05": -45962.745,
+      "p10": -29123.33,
+      "p25": -5168.225,
+      "p75": 55106.175,
+      "p90": 88149.44,
+      "p95": 98601.215,
+      "sd": 46266.8639
+     },
+     "mean_ci95": [
+      16555.323,
+      35015.79
+     ],
+     "n": 100,
+     "sign_test_p": 7.9e-05
+    },
+    "inventory_optimizer__pb1__explore_bonus": {
+     "a_wins": 77,
+     "b_wins": 23,
+     "diff": {
+      "max": 117537.0,
+      "mean": 19997.832,
+      "median": 17709.95,
+      "min": -134562.0,
+      "n": 100,
+      "p05": -30508.585,
+      "p10": -18272.85,
+      "p25": 1542.225,
+      "p75": 44912.075,
+      "p90": 64661.19,
+      "p95": 74281.455,
+      "sd": 36963.0695
+     },
+     "mean_ci95": [
+      12812.732,
+      26625.953
+     ],
+     "n": 100,
+     "sign_test_p": 0.0
+    },
+    "route_optimizer__pb1": {
+     "a_wins": 48,
+     "b_wins": 52,
+     "diff": {
+      "max": 165346.4,
+      "mean": -7428.195,
+      "median": -4002.9,
+      "min": -173073.3,
+      "n": 100,
+      "p05": -135047.08,
+      "p10": -81294.74,
+      "p25": -41135.6,
+      "p75": 29216.8,
+      "p90": 69880.73,
+      "p95": 93052.455,
+      "sd": 64677.359
+     },
+     "mean_ci95": [
+      -19772.426,
+      5045.827
+     ],
+     "n": 100,
+     "sign_test_p": 0.764353
+    }
+   },
+   "strategy": {
+    "best_agent": "inventory_optimizer__pb1__explore_bonus",
+    "best_beats_second_share": 0.75,
+    "best_median": 1687298.45,
+    "best_to_second_median_ratio": 1.0335,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median": 1.0,
+    "non_baseline_runs": 600,
+    "second_agent": "inventory_optimizer__pb1",
+    "severe_setback_share": 0.0,
+    "tier1_profit_share": 0.4468,
+    "viable_agents": [
+     "arbitrage__pb1",
+     "hybrid",
+     "inventory_optimizer__pb1",
+     "inventory_optimizer__pb1__explore_bonus",
+     "route_optimizer__pb1"
+    ],
+    "viable_strategies": 5
+   },
+   "values": {}
+  }
+ }
+}
