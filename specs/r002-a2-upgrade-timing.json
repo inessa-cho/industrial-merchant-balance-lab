@@ -1,0 +1,242 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "r002-a2-upgrade-timing",
+ "version": 1,
+ "kind": "ablation",
+ "question": {
+  "refs": [
+   "OP-BAL-07",
+   "OP-SHIP-01"
+  ],
+  "text": "Cost-of-delay curve and per-tier contribution: payback-1.0 upgrades allowed from day 1/5/10/20/30, or capped at tier 2/3."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "ec7e67508e38d7819025a62587b7cec3c38d5a34"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "baseline"
+ },
+ "agents": [
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__pb1",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1_from5",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_not_before_day": 5
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1_from10",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_not_before_day": 10
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1_from20",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_not_before_day": 20
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1_from30",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_not_before_day": 30
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1_max2",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_max_tier": 2
+   }
+  },
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__pb1_max3",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_max_tier": 3
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__pb1_from5",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_not_before_day": 5
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__pb1_from10",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_not_before_day": 10
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__pb1_from20",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_not_before_day": 20
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__pb1_from30",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_not_before_day": 30
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__pb1_max2",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_max_tier": 2
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__pb1_max3",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "upgrade_max_tier": 3
+   }
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 100,
+  "offset": 1000
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": false
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [
+  {
+   "a": "arbitrage__pb1",
+   "b": "arbitrage__pb1_from5"
+  },
+  {
+   "a": "arbitrage__pb1",
+   "b": "arbitrage__pb1_from10"
+  },
+  {
+   "a": "arbitrage__pb1",
+   "b": "arbitrage__pb1_from20"
+  },
+  {
+   "a": "arbitrage__pb1",
+   "b": "arbitrage__pb1_from30"
+  },
+  {
+   "a": "hybrid__pb1",
+   "b": "hybrid__pb1_from5"
+  },
+  {
+   "a": "hybrid__pb1",
+   "b": "hybrid__pb1_from10"
+  },
+  {
+   "a": "hybrid__pb1",
+   "b": "hybrid__pb1_from20"
+  },
+  {
+   "a": "hybrid__pb1",
+   "b": "hybrid__pb1_from30"
+  },
+  {
+   "a": "arbitrage__pb1",
+   "b": "arbitrage__pb1_max2"
+  },
+  {
+   "a": "arbitrage__pb1",
+   "b": "arbitrage__pb1_max3"
+  },
+  {
+   "a": "hybrid__pb1",
+   "b": "hybrid__pb1_max2"
+  },
+  {
+   "a": "hybrid__pb1",
+   "b": "hybrid__pb1_max3"
+  }
+ ],
+ "notes": "Requires Agent Lab 0.2.0 (upgrade_not_before_day, upgrade_max_tier; defaults 1 and 4 reproduce 0.1.0 game for game, regression-verified on all round-001 stores). Not approved for execution; Flip-2 still runs Agent Lab 0.1.0.",
+ "limits": {
+  "max_games": 1400,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}
