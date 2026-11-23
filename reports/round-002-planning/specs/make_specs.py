@@ -101,22 +101,33 @@ specs["r002-b2-tier34-price"] = with_limit(spec(
     "Price only; ship base values (depreciation basis and trade-in credit) stay at baseline, so the effective cost of each step changes "
     "by the full price change.", probes=False), 1 + len(PRICE), len(B_AGENTS))
 
-# C1: interaction, conditional on B1/B2 review. Stand-in curves moderate + linear; replaced by the two reviewed curves.
+# C1 (revised after batch-1 review): two shortlisted capacity curves x tier-3/4 price x1 / x2, richer policy set
+C_AGENTS = [agent("arbitrage", "never"), agent("arbitrage", "eager"), agent("arbitrage", "pb1"), agent("arbitrage", "wc"),
+            agent("inventory_optimizer", "pb1"), agent("inventory_optimizer", "wc"), agent("route_optimizer", "pb1"), agent("news", "pb1"),
+            {"name": "hybrid", "label": "hybrid", "config": {}}, agent("hybrid", "wc"), {"name": "aggressive", "label": "aggressive", "config": {}}]
 csets = []
-for n in ("moderate", "linear"):
-    for k in ("x1", "x2"):
-        vals = cap(CURVES[n])
-        if k == "x2":
-            vals.update({"ship.t2.price": 18000, "ship.t3.price": 52000, "ship.t4.price": 140000})
-        csets.append({"name": f"{n}__price_{k}", "values": vals})
-csets.append({"name": "baseline_capacity__price_x2", "values": {"ship.t2.price": 18000, "ship.t3.price": 52000, "ship.t4.price": 140000}})
+for n in ("linear", "moderate"):
+    vals = cap(CURVES[n])
+    vals.update({"ship.t3.price": 52000, "ship.t4.price": 140000})
+    csets.append({"name": f"{n}__t34_price_x2", "values": vals})
 specs["r002-c1-capacity-x-price"] = with_limit(spec(
     "r002-c1-capacity-x-price", "interaction", ["OP-SHIP-01", "OP-SHIP-02", "OP-BAL-07"],
-    "Capacity curve x ship-price level (x1, x2 on tiers 2-4) for the two curves shortlisted after B1/B2 review.",
-    {"method": "candidates", "sets": csets}, B_AGENTS,
-    [{"a": a["label"], "b": "arbitrage__never"} for a in B_AGENTS if a["label"] != "arbitrage__never"],
-    "CONDITIONAL: the curves shown (moderate, linear) are stand-ins for sizing only; replace them with the reviewed shortlist before approval.",
-    probes=False), 1 + len(csets), len(B_AGENTS))
+    "Capacity x tier-3/4 price for the shortlisted curves (linear, moderate) at tier-3/4 price x2: does a higher price make upgrade timing and working capital matter while upgrades stay clearly attractive?",
+    {"method": "candidates", "sets": csets}, C_AGENTS,
+    [{"a": a["label"], "b": "arbitrage__never"} for a in C_AGENTS if a["label"] != "arbitrage__never"]
+    + [{"a": "arbitrage__pb1", "b": "arbitrage__eager"}, {"a": "arbitrage__wc", "b": "arbitrage__pb1"}, {"a": "inventory_optimizer__wc", "b": "inventory_optimizer__pb1"},
+       {"a": "hybrid__wc", "b": "hybrid"}],
+    "Shortlist from batch-1: linear (per-logic upgrade advantage 2.25-2.90x) and moderate (2.57-3.49x); top_trimmed omitted (within 1-4% of moderate). "
+    "The x1 price cells of these curves are already measured in B1 for 8 of these agents on the same seeds (identical games); C1b adds the three working-capital "
+    "arms there. Baseline capacity at tier-3/4 x2 is in B2. Tier-2 price unchanged (round-001: weak lever).",
+    probes=False), 1 + len(csets), len(C_AGENTS))
+
+WC = [agent("arbitrage", "wc"), agent("inventory_optimizer", "wc"), agent("hybrid", "wc")]
+specs["r002-c1b-capacity-wc"] = with_limit(spec(
+    "r002-c1b-capacity-wc", "ablation", ["OP-SHIP-01", "OP-BAL-07"],
+    "Working-capital upgrade arms on the shortlisted capacity curves at baseline prices (complements B1, which lacks these arms).",
+    {"method": "candidates", "sets": [{"name": n, "values": cap(CURVES[n])} for n in ("linear", "moderate")]}, WC, [],
+    "Pairs with B1 (same seeds, identical eager/pb1/never games) to compare wc against pb1 and eager under each curve.", probes=False), 3, len(WC))
 
 # D1: exploration variants (agent configuration only)
 EXPL = {"default": {}, "explore_bonus": {"explore_bonus_fraction": 0.05}, "explore_fresh": {"explore_bonus_fraction": 0.05, "explore_age_days": 2}}
@@ -139,8 +150,9 @@ im_markets = {   # tier-2/3 markets from the pinned content (base_stock), verifi
     "F/tungsten_antimony": 22, "F/rare_earth_magnets": 25, "F/nickel": 30, "F/wind_turbines": 14, "F/coal": 80}
 stock2 = {"content_overrides": {"market": {k: {"base_stock": 2 * v} for k, v in sorted(im_markets.items())}}}
 core_k = {"content_overrides": {"market": {k: {"base_k": 0.80} for k in ("B/lithium", "B/tungsten_antimony", "B/rare_earth_magnets", "B/nickel", "B/wind_turbines")}}}
-d2a = [agent("arbitrage", "pb1"), agent("inventory_optimizer", "pb1"), agent("route_optimizer", "pb1"),
-       {"name": "hybrid", "label": "hybrid", "config": {}}, {"name": "diversified", "label": "diversified", "config": {}}]
+d2a = [agent("arbitrage", "pb1"), agent("inventory_optimizer", "pb1"),
+       {"name": "inventory_optimizer", "label": "inventory_optimizer__pb1__explore_bonus", "config": {**POLICIES["pb1"], "explore_bonus_fraction": 0.05}},
+       agent("route_optimizer", "pb1"), {"name": "hybrid", "label": "hybrid", "config": {}}, {"name": "diversified", "label": "diversified", "config": {}}]
 specs["r002-d2-unlock-economy"] = with_limit(spec(
     "r002-d2-unlock-economy", "sensitivity", ["OP-BAL-03", "OP-DATA-06"],
     "Is low use of tier-2/3 goods an economy effect? (a) double their market stock; (b) move the core exporter hub B to producer price level (K 0.80) for tier-2/3 goods, giving core-country spreads comparable to tier-1 bulk goods.",

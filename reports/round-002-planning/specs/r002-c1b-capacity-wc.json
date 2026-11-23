@@ -1,0 +1,102 @@
+{
+ "spec_schema_version": "1.0",
+ "experiment_id": "r002-c1b-capacity-wc",
+ "version": 1,
+ "kind": "ablation",
+ "question": {
+  "refs": [
+   "OP-SHIP-01",
+   "OP-BAL-07"
+  ],
+  "text": "Working-capital upgrade arms on the shortlisted capacity curves at baseline prices (complements B1, which lacks these arms)."
+ },
+ "dependencies": {
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "agent_lab_commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38"
+ },
+ "baseline": {
+  "name": "baseline",
+  "description": "engine 0.3.0 default configuration (provisional numeric baselines)"
+ },
+ "design": {
+  "method": "candidates",
+  "sets": [
+   {
+    "name": "linear",
+    "values": {
+     "ship.t1.capacity": 40,
+     "ship.t2.capacity": 80,
+     "ship.t3.capacity": 120,
+     "ship.t4.capacity": 160
+    }
+   },
+   {
+    "name": "moderate",
+    "values": {
+     "ship.t1.capacity": 40,
+     "ship.t2.capacity": 70,
+     "ship.t3.capacity": 120,
+     "ship.t4.capacity": 200
+    }
+   }
+  ]
+ },
+ "agents": [
+  {
+   "name": "arbitrage",
+   "label": "arbitrage__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
+  }
+ ],
+ "seeds": {
+  "set": "exploratory",
+  "count": 100,
+  "offset": 1000
+ },
+ "agent_seed_policy": "per_label_and_engine_seed",
+ "repetitions": 1,
+ "instrumentation": {
+  "run": true,
+  "economy_probe": false
+ },
+ "retention": {
+  "store_records": true,
+  "store_daily": true,
+  "keep_traces": false
+ },
+ "retry": {
+  "max_attempts": 2
+ },
+ "completion": {
+  "min_completion_rate": 1.0
+ },
+ "comparisons": [],
+ "notes": "Pairs with B1 (same seeds, identical eager/pb1/never games) to compare wc against pb1 and eager under each curve.",
+ "limits": {
+  "max_games": 900,
+  "max_actions_per_day": 150,
+  "max_total_actions": 6000
+ }
+}

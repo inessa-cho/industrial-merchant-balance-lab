@@ -34,4 +34,4 @@ Complete 2026-11-18 (Balance Lab 0.1.0).
 ## Hardware
 
 - Development on Mac.
-- Bulk simulation on Flip-2 (CPU): deployed and verified 2026-11-18 as a Flip Farm job (docs/FLIP2_OPERATIONS.md, reports/FLIP2_DEPLOYMENT_001.md). Round-001 (priority subset, 10,040 games) completed 2026-11-18: experiments/round-001/README.md. Round-002 plan proposed (reports/round-002-planning/ROUND_002_PLAN_PROPOSAL.md) and waits for owner approval; not started.
+- Bulk simulation on Flip-2 (CPU): deployed and verified 2026-11-18 as a Flip Farm job (docs/FLIP2_OPERATIONS.md, reports/FLIP2_DEPLOYMENT_001.md). Round-001 (priority subset, 10,040 games) completed 2026-11-18: experiments/round-001/README.md. Round-002 batch 1 (A1, B1, B2, D1; 12,900 games) completed 2026-11-19: experiments/round-002/batch-1/README.md. Batch 2 (A2, C1, C1b, D2) proposed; waits for owner approval. Agent Lab 0.2.0 (upgrade timing keys) prepared on branch agent-lab-0.2.0, regression-verified, not merged or deployed.

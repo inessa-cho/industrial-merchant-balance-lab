@@ -1,4 +1,9 @@
-# Round-002 Plan Proposal: PLAN ONLY, NOT APPROVED, NOT SCHEDULED
+# Round-002 Plan Proposal
+
+> **Status update (2026-11-19).**
+> - **Batch 1 approved and executed.** A1, B1, B2 and D1 ran with their specs unchanged; results are in [experiments/round-002/batch-1/README.md](../../experiments/round-002/batch-1/README.md).
+> - **Revised after batch 1.** The C1 and D2 drafts in `specs/` here were revised, C1b was added, and the A2 draft (Agent Lab 0.2.0) lives on branch `agent-lab-0.2.0`. All of them await approval.
+> - **Below:** the original proposal text, unchanged.
 
 Status: proposal for owner review.
 

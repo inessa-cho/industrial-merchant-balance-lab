@@ -165,6 +165,16 @@
    }
   },
   {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__pb1__explore_bonus",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 0.2,
+    "explore_bonus_fraction": 0.05
+   }
+  },
+  {
    "name": "route_optimizer",
    "label": "route_optimizer__pb1",
    "config": {
@@ -209,7 +219,7 @@
  "comparisons": [],
  "notes": "Experiment-local runtime content_overrides only; the approved content dataset is not modified. Requires explicit owner approval because these are content-level values, not registry parameters.",
  "limits": {
-  "max_games": 1800,
+  "max_games": 2100,
   "max_actions_per_day": 150,
   "max_total_actions": 6000
  }

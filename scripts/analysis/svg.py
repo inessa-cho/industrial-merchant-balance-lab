@@ -52,9 +52,9 @@ def _lin_ticks(lo, hi, n=5):
     return out
 
 
-def hbox(rows, title, xlabel, log=True, ref=None, floor=1000.0):
+def hbox(rows, title, xlabel, log=True, ref=None, floor=1000.0, lw=150):
     """Horizontal box plot. rows: [(label, {p05,p25,median,p75,p95})] top to bottom. Log axes clip values below `floor`."""
-    lw, w, rh, top = 150, 760, 22, 40
+    w, rh, top = 610 + lw, 22, 40
     h = top + rh * len(rows) + 50
     vals = [v for _, q in rows for k, v in q.items() if k in ("p05", "p95") and v is not None]
     lo, hi = min(vals), max(vals)
@@ -139,15 +139,16 @@ def lines(series, title, xlabel, ylabel, log=True):
                  f'<text x="{l - 6}" y="{Y(v) + 4:.1f}" text-anchor="end" fill="{MUTED}">{_fmt(v)}</text>')
     for v in _lin_ticks(x0, x1, 6):
         b.append(f'<text x="{X(v):.1f}" y="{h - bt + 16}" text-anchor="middle" fill="{MUTED}">{_fmt(v)}</text>')
-    placed = []
+    ends = []
     for i, (lab, pts) in enumerate(series):
         col = PALETTE[i % len(PALETTE)]
         d = " ".join(f"{'M' if j == 0 else 'L'}{X(x):.1f},{Y(y):.1f}" for j, (x, y) in enumerate(pts) if y and y > 0)
         b.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2"/>')
-        ly = Y(pts[-1][1])
-        while any(abs(ly - p) < 13 for p in placed):
-            ly += 13
-        placed.append(ly)
+        ends.append((Y(pts[-1][1]), lab, col))
+    last = -1e9
+    for y, lab, col in sorted(ends):          # labels in end-value order, nudged apart minimally
+        ly = max(y, last + 13)
+        last = ly
         b.append(f'<text x="{w - r + 6}" y="{ly + 4:.1f}" fill="{col}">{_esc(lab)}</text>')
     b.append(f'<text x="{(l + w - r) / 2}" y="{h - 12}" text-anchor="middle" fill="{MUTED}">{_esc(xlabel)}</text>'
              f'<text x="14" y="{(t + h - bt) / 2}" transform="rotate(-90 14 {(t + h - bt) / 2})" text-anchor="middle" fill="{MUTED}">{_esc(ylabel)}</text>')

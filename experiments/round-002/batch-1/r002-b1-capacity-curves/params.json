@@ -1,0 +1,214 @@
+[
+ {
+  "config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+  "name": "baseline",
+  "overrides": {},
+  "raw_overrides": {},
+  "values": {}
+ },
+ {
+  "config_fingerprint": "63184efbac3789123538556cb706328d721f4fd8e23870b8351d8d43f9325ef6",
+  "name": "moderate",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 70,
+      "tier": 2,
+      "upgrade_cost": 9000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 120,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 200,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t1.capacity": 40,
+   "ship.t2.capacity": 70,
+   "ship.t3.capacity": 120,
+   "ship.t4.capacity": 200
+  }
+ },
+ {
+  "config_fingerprint": "dda49b42856b88b4f2b0256e3416f4225d8943fc87788939fdf3ad60cdd74fc9",
+  "name": "linear",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 80,
+      "tier": 2,
+      "upgrade_cost": 9000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 120,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 160,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t1.capacity": 40,
+   "ship.t2.capacity": 80,
+   "ship.t3.capacity": 120,
+   "ship.t4.capacity": 160
+  }
+ },
+ {
+  "config_fingerprint": "9ddfd7d5e1cf498a22ba9013e3bb1f7d598ab7f87a0ee55f7a224f2ba596e282",
+  "name": "diminishing",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 65,
+      "tier": 2,
+      "upgrade_cost": 9000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 85,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 100,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t1.capacity": 40,
+   "ship.t2.capacity": 65,
+   "ship.t3.capacity": 85,
+   "ship.t4.capacity": 100
+  }
+ },
+ {
+  "config_fingerprint": "ff94fbc520de3bab7fe93e2ea457bdf103f28fd28d295ae0f4f8d9c1e8f8b446",
+  "name": "top_trimmed",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 80,
+      "tier": 2,
+      "upgrade_cost": 9000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 160,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 200,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t1.capacity": 40,
+   "ship.t2.capacity": 80,
+   "ship.t3.capacity": 160,
+   "ship.t4.capacity": 200
+  }
+ },
+ {
+  "config_fingerprint": "81d705accb39b9f7fe977c141c49e1477ca8a8f3e4c963ef1a9b7aa5bb8aaedf",
+  "name": "geometric_1_5",
+  "overrides": {
+   "ship": {
+    "tiers": [
+     {
+      "base_value": 3000,
+      "capacity": 40,
+      "tier": 1,
+      "upgrade_cost": 0
+     },
+     {
+      "base_value": 9000,
+      "capacity": 60,
+      "tier": 2,
+      "upgrade_cost": 9000
+     },
+     {
+      "base_value": 26000,
+      "capacity": 90,
+      "tier": 3,
+      "upgrade_cost": 26000
+     },
+     {
+      "base_value": 70000,
+      "capacity": 135,
+      "tier": 4,
+      "upgrade_cost": 70000
+     }
+    ]
+   }
+  },
+  "raw_overrides": {},
+  "values": {
+   "ship.t1.capacity": 40,
+   "ship.t2.capacity": 60,
+   "ship.t3.capacity": 90,
+   "ship.t4.capacity": 135
+  }
+ }
+]

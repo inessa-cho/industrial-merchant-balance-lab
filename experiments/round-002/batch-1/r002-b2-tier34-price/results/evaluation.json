@@ -1,0 +1,149 @@
+{
+ "pareto_front": [
+  "baseline"
+ ],
+ "pareto_objectives": [
+  {
+   "direction": "max",
+   "metric": "viable_strategies"
+  },
+  {
+   "direction": "min",
+   "metric": "best_to_second_median_ratio"
+  },
+  {
+   "direction": "max",
+   "metric": "commodity_effective_number"
+  },
+  {
+   "direction": "min",
+   "metric": "severe_setback_share"
+  },
+  {
+   "direction": "max",
+   "metric": "first_upgrade_day_median"
+  }
+ ],
+ "sets": {
+  "baseline": {
+   "checks_evaluated": 7,
+   "indicators": {
+    "best_to_second_median_ratio": 1.0,
+    "commodity_effective_number": 9.0489,
+    "country_effective_number": 3.5519,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median": 1.0,
+    "severe_setback_share": 0.0,
+    "tier1_profit_share": 0.4418,
+    "upper_bound_saturation": null,
+    "viable_strategies": 8
+   },
+   "provisional_checks": {
+    "best_to_second_median_ratio_max": true,
+    "commodity_effective_number_min": true,
+    "country_effective_number_min": true,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median_min": false,
+    "severe_setback_share_max": true,
+    "tier1_profit_share_max": true,
+    "upper_bound_saturation_max": null,
+    "viable_strategies_min": true
+   },
+   "provisional_pass_count": 6
+  },
+  "t34_price_x0.5": {
+   "checks_evaluated": 7,
+   "indicators": {
+    "best_to_second_median_ratio": 1.0,
+    "commodity_effective_number": 8.7886,
+    "country_effective_number": 3.5446,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median": 1.0,
+    "severe_setback_share": 0.0,
+    "tier1_profit_share": 0.4665,
+    "upper_bound_saturation": null,
+    "viable_strategies": 8
+   },
+   "provisional_checks": {
+    "best_to_second_median_ratio_max": true,
+    "commodity_effective_number_min": true,
+    "country_effective_number_min": true,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median_min": false,
+    "severe_setback_share_max": true,
+    "tier1_profit_share_max": true,
+    "upper_bound_saturation_max": null,
+    "viable_strategies_min": true
+   },
+   "provisional_pass_count": 6
+  },
+  "t34_price_x2": {
+   "checks_evaluated": 7,
+   "indicators": {
+    "best_to_second_median_ratio": 1.0,
+    "commodity_effective_number": 8.6588,
+    "country_effective_number": 3.4705,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median": 1.0,
+    "severe_setback_share": 0.0,
+    "tier1_profit_share": 0.415,
+    "upper_bound_saturation": null,
+    "viable_strategies": 8
+   },
+   "provisional_checks": {
+    "best_to_second_median_ratio_max": true,
+    "commodity_effective_number_min": true,
+    "country_effective_number_min": true,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median_min": false,
+    "severe_setback_share_max": true,
+    "tier1_profit_share_max": true,
+    "upper_bound_saturation_max": null,
+    "viable_strategies_min": true
+   },
+   "provisional_pass_count": 6
+  },
+  "t34_price_x4": {
+   "checks_evaluated": 7,
+   "indicators": {
+    "best_to_second_median_ratio": 1.0043,
+    "commodity_effective_number": 8.5716,
+    "country_effective_number": 3.4644,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median": 1.0,
+    "severe_setback_share": 0.0,
+    "tier1_profit_share": 0.3982,
+    "upper_bound_saturation": null,
+    "viable_strategies": 4
+   },
+   "provisional_checks": {
+    "best_to_second_median_ratio_max": true,
+    "commodity_effective_number_min": true,
+    "country_effective_number_min": true,
+    "experienced_to_inexperienced_ratio": null,
+    "first_upgrade_day_median_min": false,
+    "severe_setback_share_max": true,
+    "tier1_profit_share_max": true,
+    "upper_bound_saturation_max": null,
+    "viable_strategies_min": true
+   },
+   "provisional_pass_count": 6
+  }
+ },
+ "status": "provisional thresholds (BALANCING_PROTOCOL \u00a76 open); human review required",
+ "thresholds": {
+  "best_to_second_median_ratio_max": 1.5,
+  "commodity_effective_number_min": 6,
+  "country_effective_number_min": 3,
+  "experienced_to_inexperienced_ratio": [
+   3,
+   100
+  ],
+  "first_upgrade_day_median_min": 5,
+  "severe_setback_share_max": 0.05,
+  "tier1_profit_share_max": 0.6,
+  "upper_bound_saturation_max": 0.05,
+  "viable_fraction": 0.5,
+  "viable_strategies_min": 4
+ }
+}

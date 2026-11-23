@@ -46,3 +46,12 @@ Owner decision 2026-11-18: the accident-loss rounding rule, the final cargo valu
 | Upgrade dominance (×4.8) | Measured for one trading logic. Only 3 of 14 agents upgrade, so the population confounds logic with policy (round-002 A1 proposed) |
 | Low use of tier-2/3 goods | Agents under-visit the late countries D–F, where those goods' spreads lie (`reports/round-002-planning/UNLOCK_INVESTIGATION.md`) |
 
+## Agent Lab 0.2.0 (prepared, not adopted)
+
+- `upgrade_not_before_day` and `upgrade_max_tier` are implemented in Agent Lab commit `ec7e675` (tag `v0.2.0`, branch `upgrade-timing-keys`).
+- The Balance Lab dependency update is on branch `agent-lab-0.2.0` (`867621b`).
+- **Regression:** all 10,040 archived round-001 games replay identically.
+- Main still pins Agent Lab 0.1.0, and Flip-2 runs 0.1.0.
+- **Under the 0.2.0 lock, specs pinned to 0.1.0 (every approved spec so far) are refused by design.** Experiments for 0.2.0 must declare it in `dependencies`.
+- **The payback rule rarely binds.** At baseline, the planner's `benefit` upgrade rule passes on Day 1 even at payback 3.0, so `eager`, `pb1` and `pb3` play identical games (round-002 A1). It binds only when the last tier step is small (diminishing capacity curve) or expensive (tier-3/4 price ×4).
+

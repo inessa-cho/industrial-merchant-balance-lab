@@ -9,7 +9,7 @@
    "OP-SHIP-02",
    "OP-BAL-07"
   ],
-  "text": "Capacity curve x ship-price level (x1, x2 on tiers 2-4) for the two curves shortlisted after B1/B2 review."
+  "text": "Capacity x tier-3/4 price for the shortlisted curves (linear, moderate) at tier-3/4 price x2: does a higher price make upgrade timing and working capital matter while upgrades stay clearly attractive?"
  },
  "dependencies": {
   "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
@@ -23,51 +23,23 @@
   "method": "candidates",
   "sets": [
    {
-    "name": "moderate__price_x1",
-    "values": {
-     "ship.t1.capacity": 40,
-     "ship.t2.capacity": 70,
-     "ship.t3.capacity": 120,
-     "ship.t4.capacity": 200
-    }
-   },
-   {
-    "name": "moderate__price_x2",
-    "values": {
-     "ship.t1.capacity": 40,
-     "ship.t2.capacity": 70,
-     "ship.t3.capacity": 120,
-     "ship.t4.capacity": 200,
-     "ship.t2.price": 18000,
-     "ship.t3.price": 52000,
-     "ship.t4.price": 140000
-    }
-   },
-   {
-    "name": "linear__price_x1",
-    "values": {
-     "ship.t1.capacity": 40,
-     "ship.t2.capacity": 80,
-     "ship.t3.capacity": 120,
-     "ship.t4.capacity": 160
-    }
-   },
-   {
-    "name": "linear__price_x2",
+    "name": "linear__t34_price_x2",
     "values": {
      "ship.t1.capacity": 40,
      "ship.t2.capacity": 80,
      "ship.t3.capacity": 120,
      "ship.t4.capacity": 160,
-     "ship.t2.price": 18000,
      "ship.t3.price": 52000,
      "ship.t4.price": 140000
     }
    },
    {
-    "name": "baseline_capacity__price_x2",
+    "name": "moderate__t34_price_x2",
     "values": {
-     "ship.t2.price": 18000,
+     "ship.t1.capacity": 40,
+     "ship.t2.capacity": 70,
+     "ship.t3.capacity": 120,
+     "ship.t4.capacity": 200,
      "ship.t3.price": 52000,
      "ship.t4.price": 140000
     }
@@ -100,11 +72,12 @@
    }
   },
   {
-   "name": "inventory_optimizer",
-   "label": "inventory_optimizer__eager",
+   "name": "arbitrage",
+   "label": "arbitrage__wc",
    "config": {
-    "upgrade_policy": "eager",
-    "upgrade_reserve_fraction": 0.2
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
    }
   },
   {
@@ -114,6 +87,15 @@
     "upgrade_policy": "benefit",
     "upgrade_payback": 1.0,
     "upgrade_reserve_fraction": 0.2
+   }
+  },
+  {
+   "name": "inventory_optimizer",
+   "label": "inventory_optimizer__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
    }
   },
   {
@@ -138,6 +120,15 @@
    "name": "hybrid",
    "label": "hybrid",
    "config": {}
+  },
+  {
+   "name": "hybrid",
+   "label": "hybrid__wc",
+   "config": {
+    "upgrade_policy": "benefit",
+    "upgrade_payback": 1.0,
+    "upgrade_reserve_fraction": 1.0
+   }
   },
   {
    "name": "aggressive",
@@ -177,11 +168,15 @@
    "b": "arbitrage__never"
   },
   {
-   "a": "inventory_optimizer__eager",
+   "a": "arbitrage__wc",
    "b": "arbitrage__never"
   },
   {
    "a": "inventory_optimizer__pb1",
+   "b": "arbitrage__never"
+  },
+  {
+   "a": "inventory_optimizer__wc",
    "b": "arbitrage__never"
   },
   {
@@ -197,13 +192,33 @@
    "b": "arbitrage__never"
   },
   {
+   "a": "hybrid__wc",
+   "b": "arbitrage__never"
+  },
+  {
    "a": "aggressive",
    "b": "arbitrage__never"
+  },
+  {
+   "a": "arbitrage__pb1",
+   "b": "arbitrage__eager"
+  },
+  {
+   "a": "arbitrage__wc",
+   "b": "arbitrage__pb1"
+  },
+  {
+   "a": "inventory_optimizer__wc",
+   "b": "inventory_optimizer__pb1"
+  },
+  {
+   "a": "hybrid__wc",
+   "b": "hybrid"
   }
  ],
- "notes": "CONDITIONAL: the curves shown (moderate, linear) are stand-ins for sizing only; replace them with the reviewed shortlist before approval.",
+ "notes": "Shortlist from batch-1: linear (per-logic upgrade advantage 2.25-2.90x) and moderate (2.57-3.49x); top_trimmed omitted (within 1-4% of moderate). The x1 price cells of these curves are already measured in B1 for 8 of these agents on the same seeds (identical games); C1b adds the three working-capital arms there. Baseline capacity at tier-3/4 x2 is in B2. Tier-2 price unchanged (round-001: weak lever).",
  "limits": {
-  "max_games": 5400,
+  "max_games": 3300,
   "max_actions_per_day": 150,
   "max_total_actions": 6000
  }

@@ -1,0 +1,157 @@
+{
+ "deps": {
+  "agent_lab": {
+   "commit": "55dc337d7c9519cc33bf4ce57a581a681e560e38",
+   "source_fingerprint": "cad0ccbac8a00448417e1513c1480083cc834091a7132aeef915e7228f61c6e0",
+   "version": "0.1.0"
+  },
+  "engine": {
+   "commit": "6cecf127da334d58f899dff865d5860c98337513",
+   "source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+   "version": "0.3.0"
+  }
+ },
+ "specs": {
+  "r002-a1-upgrade-policy": {
+   "agents": [
+    "arbitrage__eager",
+    "arbitrage__never",
+    "arbitrage__pb1",
+    "arbitrage__pb3",
+    "arbitrage__wc",
+    "hybrid__eager",
+    "hybrid__never",
+    "hybrid__pb1",
+    "hybrid__pb3",
+    "hybrid__wc",
+    "inventory_optimizer__eager",
+    "inventory_optimizer__never",
+    "inventory_optimizer__pb1",
+    "inventory_optimizer__pb3",
+    "inventory_optimizer__wc",
+    "news__eager",
+    "news__never",
+    "news__pb1",
+    "news__pb3",
+    "news__wc",
+    "route_optimizer__eager",
+    "route_optimizer__never",
+    "route_optimizer__pb1",
+    "route_optimizer__pb3",
+    "route_optimizer__wc"
+   ],
+   "by_kind": {
+    "agent": 2500,
+    "economy_probe": 100
+   },
+   "engine_seeds": [
+    2000,
+    2099,
+    100
+   ],
+   "max_games": 2600,
+   "parameter_sets": {
+    "baseline": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3"
+   },
+   "plan_id": "p-5cc5c416b8c79574a792fca2",
+   "runs": 2600,
+   "spec_sha256": "402be61abf43f7d02bc90235e85966d0ace21ed7d1eba639bad68133f03b3c34"
+  },
+  "r002-b1-capacity-curves": {
+   "agents": [
+    "aggressive",
+    "arbitrage__eager",
+    "arbitrage__never",
+    "arbitrage__pb1",
+    "hybrid",
+    "inventory_optimizer__eager",
+    "inventory_optimizer__pb1",
+    "news__pb1",
+    "route_optimizer__pb1"
+   ],
+   "by_kind": {
+    "agent": 5400
+   },
+   "engine_seeds": [
+    2000,
+    2099,
+    100
+   ],
+   "max_games": 5400,
+   "parameter_sets": {
+    "baseline": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+    "diminishing": "9ddfd7d5e1cf498a22ba9013e3bb1f7d598ab7f87a0ee55f7a224f2ba596e282",
+    "geometric_1_5": "81d705accb39b9f7fe977c141c49e1477ca8a8f3e4c963ef1a9b7aa5bb8aaedf",
+    "linear": "dda49b42856b88b4f2b0256e3416f4225d8943fc87788939fdf3ad60cdd74fc9",
+    "moderate": "63184efbac3789123538556cb706328d721f4fd8e23870b8351d8d43f9325ef6",
+    "top_trimmed": "ff94fbc520de3bab7fe93e2ea457bdf103f28fd28d295ae0f4f8d9c1e8f8b446"
+   },
+   "plan_id": "p-4b2073ed86848e520e7c7d4c",
+   "runs": 5400,
+   "spec_sha256": "08aa90c8af7d050cda93c6f3c0d48db101b562dc32126f36e82c1faa33fa3cdc"
+  },
+  "r002-b2-tier34-price": {
+   "agents": [
+    "aggressive",
+    "arbitrage__eager",
+    "arbitrage__never",
+    "arbitrage__pb1",
+    "hybrid",
+    "inventory_optimizer__eager",
+    "inventory_optimizer__pb1",
+    "news__pb1",
+    "route_optimizer__pb1"
+   ],
+   "by_kind": {
+    "agent": 3600
+   },
+   "engine_seeds": [
+    2000,
+    2099,
+    100
+   ],
+   "max_games": 3600,
+   "parameter_sets": {
+    "baseline": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+    "t34_price_x0.5": "3c5cc0407ae00ce65fcb63292f82d68aaa63fd4699b760625b781fb5f23f156a",
+    "t34_price_x2": "a7d543665c41abaab51d280f66bc56c7d17f2aaa281143f901c75384955f0ff3",
+    "t34_price_x4": "efe7828c1d5d92dac309ea3392d24b5a1adfd8c0f18a3a357431bc82b640c360"
+   },
+   "plan_id": "p-1cb7c9c06f080b774d469f6a",
+   "runs": 3600,
+   "spec_sha256": "a27121542221c3a7eb95ea8b7bd9a486fec98899ed628fc32dccad0ccd13c80b"
+  },
+  "r002-d1-unlock-exploration": {
+   "agents": [
+    "arbitrage__pb1__default",
+    "arbitrage__pb1__explore_bonus",
+    "arbitrage__pb1__explore_fresh",
+    "hybrid__default",
+    "hybrid__explore_bonus",
+    "hybrid__explore_fresh",
+    "inventory_optimizer__pb1__default",
+    "inventory_optimizer__pb1__explore_bonus",
+    "inventory_optimizer__pb1__explore_fresh",
+    "route_optimizer__pb1__default",
+    "route_optimizer__pb1__explore_bonus",
+    "route_optimizer__pb1__explore_fresh"
+   ],
+   "by_kind": {
+    "agent": 1200,
+    "economy_probe": 100
+   },
+   "engine_seeds": [
+    2000,
+    2099,
+    100
+   ],
+   "max_games": 1300,
+   "parameter_sets": {
+    "baseline": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3"
+   },
+   "plan_id": "p-3b446156295d1d24f9ccc5be",
+   "runs": 1300,
+   "spec_sha256": "3701b33eaecfa7f04afbc1a6a716de442e1fff307b261a430d537189e442b6c2"
+  }
+ }
+}

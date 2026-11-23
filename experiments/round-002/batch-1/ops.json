@@ -1,0 +1,622 @@
+{
+ "jobs": [
+  {
+   "job": "r002-a1-1",
+   "state_line": "r002-a1-1 r002-a1-1 on flip2: completed (desired run) rc=0 launches=1",
+   "events": [
+    "11-18 22:51:39 added",
+    "11-18 22:51:49 launch  #1 pid=15999 class=secondary cpu_workers=2",
+    "11-18 23:42:32 completed  rc=0"
+   ],
+   "launches": 1,
+   "added": 2600,
+   "job_seconds": 3031.4,
+   "games_per_min": 51.5,
+   "device_counts_at_snapshot": {
+    "completed": 2600,
+    "error": 0,
+    "failed": 0,
+    "incomplete": 0,
+    "planned": 0,
+    "running": 0,
+    "total": 2600
+   },
+   "mac_counts_after": {
+    "planned": 0,
+    "running": 0,
+    "completed": 2600,
+    "incomplete": 0,
+    "failed": 0,
+    "error": 0,
+    "total": 2600
+   },
+   "integrity": "ok",
+   "complete": true,
+   "collected_files": [
+    {
+     "path": "im_job_summary.json",
+     "size": 1684,
+     "sha256": "8fe98907f679df5a0d83a97a1be613b89a8e0a5c8833e8f989dd6debac88c3c9"
+    },
+    {
+     "path": "state.sqlite",
+     "size": 22020096,
+     "sha256": "2d93a4a2e9baa5f571d49339f803fcce59fcf321321c407068438a40c2994d5e"
+    }
+   ],
+   "snapshot": {
+    "sha256": "2d93a4a2e9baa5f571d49339f803fcce59fcf321321c407068438a40c2994d5e",
+    "bytes": 22020096
+   },
+   "worker_stats": [
+    {
+     "ended": 1795012938,
+     "games": 1299,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 16007,
+     "seconds": 3026.48,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 0
+    },
+    {
+     "ended": 1795012942,
+     "games": 1301,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 16008,
+     "seconds": 3030.63,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 1
+    }
+   ],
+   "samples": {
+    "n": 207,
+    "active_n": 202,
+    "battery_c": {
+     "min": 23.0,
+     "max": 24.2,
+     "last": 24.2
+    },
+    "soc_c": {
+     "mean": 39.0,
+     "max": 41.0
+    },
+    "thermal_modes": [
+     "normal"
+    ],
+    "throttling_samples": 0,
+    "battery_pct": [
+     79
+    ],
+    "charging": [
+     "NOT_CHARGING"
+    ],
+    "im_cpu_cores_mean": 1.97,
+    "im_rss_mb_max": 110.8,
+    "mem_avail_mb_min": 3359,
+    "free_gb_min": 223.14,
+    "state_bytes_last": 25792640,
+    "cpufreq_capped_samples": 0
+   }
+  },
+  {
+   "job": "r002-b1-1",
+   "state_line": "r002-b1-1 r002-b1-1 on flip2: completed (desired run) rc=0 launches=1",
+   "events": [
+    "11-18 23:43:30 added",
+    "11-18 23:43:33 launch  #1 pid=28429 class=secondary cpu_workers=2",
+    "11-19 00:38:46 completed  rc=0"
+   ],
+   "launches": 1,
+   "added": 3624,
+   "job_seconds": 3301.7,
+   "games_per_min": 65.9,
+   "device_counts_at_snapshot": {
+    "completed": 3624,
+    "error": 0,
+    "failed": 0,
+    "incomplete": 0,
+    "planned": 1776,
+    "running": 0,
+    "total": 5400
+   },
+   "mac_counts_after": {
+    "planned": 1776,
+    "running": 0,
+    "completed": 3624,
+    "incomplete": 0,
+    "failed": 0,
+    "error": 0,
+    "total": 5400
+   },
+   "integrity": "ok",
+   "complete": false,
+   "collected_files": [
+    {
+     "path": "im_job_summary.json",
+     "size": 1691,
+     "sha256": "2c2aca7a86ce714ad76ad1eea09a0bd5673b27a02df1f3be92386ced487d58eb"
+    },
+    {
+     "path": "state.sqlite",
+     "size": 30973952,
+     "sha256": "8255fd655f5041e1e903dd4c87a2e87282917720f78a88fbd6e8be64fc060260"
+    }
+   ],
+   "snapshot": {
+    "sha256": "8255fd655f5041e1e903dd4c87a2e87282917720f78a88fbd6e8be64fc060260",
+    "bytes": 30973952
+   },
+   "worker_stats": [
+    {
+     "ended": 1795016318,
+     "games": 1820,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 28443,
+     "seconds": 3300.91,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 0
+    },
+    {
+     "ended": 1795016318,
+     "games": 1804,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 28444,
+     "seconds": 3300.48,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 1
+    }
+   ],
+   "samples": {
+    "n": 223,
+    "active_n": 220,
+    "battery_c": {
+     "min": 22.6,
+     "max": 24.2,
+     "last": 23.8
+    },
+    "soc_c": {
+     "mean": 38.9,
+     "max": 40.3
+    },
+    "thermal_modes": [
+     "normal"
+    ],
+    "throttling_samples": 0,
+    "battery_pct": [
+     79
+    ],
+    "charging": [
+     "NOT_CHARGING"
+    ],
+    "im_cpu_cores_mean": 1.97,
+    "im_rss_mb_max": 113.9,
+    "mem_avail_mb_min": 3360,
+    "free_gb_min": 223.08,
+    "state_bytes_last": 34545840,
+    "cpufreq_capped_samples": 0
+   }
+  },
+  {
+   "job": "r002-b1-2",
+   "state_line": "r002-b1-2 r002-b1-2 on flip2: completed (desired run) rc=0 launches=1",
+   "events": [
+    "11-19 00:39:27 added",
+    "11-19 00:39:36 launch  #1 pid=11595 class=secondary cpu_workers=2",
+    "11-19 01:06:49 completed  rc=0"
+   ],
+   "launches": 1,
+   "added": 1776,
+   "job_seconds": 1629.4,
+   "games_per_min": 65.4,
+   "device_counts_at_snapshot": {
+    "completed": 5400,
+    "error": 0,
+    "failed": 0,
+    "incomplete": 0,
+    "planned": 0,
+    "running": 0,
+    "total": 5400
+   },
+   "mac_counts_after": {
+    "planned": 0,
+    "running": 0,
+    "completed": 5400,
+    "incomplete": 0,
+    "failed": 0,
+    "error": 0,
+    "total": 5400
+   },
+   "integrity": "ok",
+   "complete": true,
+   "collected_files": [
+    {
+     "path": "im_job_summary.json",
+     "size": 1683,
+     "sha256": "7230d18353ebcb0badc138163824464fe584f9178a9c775da3b50e3f154901b5"
+    },
+    {
+     "path": "state.sqlite",
+     "size": 45281280,
+     "sha256": "c665804f6f3b44bc4b9ecfe62c1c61808a97f0eae7acdd1d0c0bb3ce96f397e7"
+    }
+   ],
+   "snapshot": {
+    "sha256": "c665804f6f3b44bc4b9ecfe62c1c61808a97f0eae7acdd1d0c0bb3ce96f397e7",
+    "bytes": 45281280
+   },
+   "worker_stats": [
+    {
+     "ended": 1795018006,
+     "games": 890,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 11616,
+     "seconds": 1627.82,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 0
+    },
+    {
+     "ended": 1795018007,
+     "games": 886,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 11617,
+     "seconds": 1628.64,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 1
+    }
+   ],
+   "samples": {
+    "n": 110,
+    "active_n": 109,
+    "battery_c": {
+     "min": 22.4,
+     "max": 25.0,
+     "last": 22.4
+    },
+    "soc_c": {
+     "mean": 38.4,
+     "max": 43.4
+    },
+    "thermal_modes": [
+     "normal"
+    ],
+    "throttling_samples": 0,
+    "battery_pct": [
+     79
+    ],
+    "charging": [
+     "NOT_CHARGING"
+    ],
+    "im_cpu_cores_mean": 1.96,
+    "im_rss_mb_max": 109.0,
+    "mem_avail_mb_min": 3374,
+    "free_gb_min": 223.03,
+    "state_bytes_last": 48750584,
+    "cpufreq_capped_samples": 0
+   }
+  },
+  {
+   "job": "r002-b2-1",
+   "state_line": "r002-b2-1 r002-b2-1 on flip2: completed (desired run) rc=0 launches=1",
+   "events": [
+    "11-19 01:07:01 added",
+    "11-19 01:07:09 launch  #1 pid=18963 class=secondary cpu_workers=2",
+    "11-19 02:02:23 completed  rc=0"
+   ],
+   "launches": 1,
+   "added": 3444,
+   "job_seconds": 3304.8,
+   "games_per_min": 62.5,
+   "device_counts_at_snapshot": {
+    "completed": 3444,
+    "error": 0,
+    "failed": 0,
+    "incomplete": 0,
+    "planned": 156,
+    "running": 0,
+    "total": 3600
+   },
+   "mac_counts_after": {
+    "planned": 156,
+    "running": 0,
+    "completed": 3444,
+    "incomplete": 0,
+    "failed": 0,
+    "error": 0,
+    "total": 3600
+   },
+   "integrity": "ok",
+   "complete": false,
+   "collected_files": [
+    {
+     "path": "im_job_summary.json",
+     "size": 1686,
+     "sha256": "f62d0d107853a285428432589882aef7ae7599407c81b3b33145c976c9555f11"
+    },
+    {
+     "path": "state.sqlite",
+     "size": 29605888,
+     "sha256": "d1d14a260b2f4d0300b0033a31d4aa46f26ca77fa630796e45de083936cd9735"
+    }
+   ],
+   "snapshot": {
+    "sha256": "d1d14a260b2f4d0300b0033a31d4aa46f26ca77fa630796e45de083936cd9735",
+    "bytes": 29605888
+   },
+   "worker_stats": [
+    {
+     "ended": 1795021336,
+     "games": 1728,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 18971,
+     "seconds": 3303.65,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 0
+    },
+    {
+     "ended": 1795021336,
+     "games": 1716,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 18972,
+     "seconds": 3304.04,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 1
+    }
+   ],
+   "samples": {
+    "n": 223,
+    "active_n": 220,
+    "battery_c": {
+     "min": 21.7,
+     "max": 25.0,
+     "last": 25.0
+    },
+    "soc_c": {
+     "mean": 38.0,
+     "max": 47.3
+    },
+    "thermal_modes": [
+     "normal"
+    ],
+    "throttling_samples": 0,
+    "battery_pct": [
+     79
+    ],
+    "charging": [
+     "NOT_CHARGING"
+    ],
+    "im_cpu_cores_mean": 1.96,
+    "im_rss_mb_max": 111.2,
+    "mem_avail_mb_min": 3347,
+    "free_gb_min": 222.71,
+    "state_bytes_last": 33743000,
+    "cpufreq_capped_samples": 0
+   }
+  },
+  {
+   "job": "r002-b2-2",
+   "state_line": "r002-b2-2 r002-b2-2 on flip2: completed (desired run) rc=0 launches=1",
+   "events": [
+    "11-19 02:03:01 added",
+    "11-19 02:03:03 launch  #1 pid=4265 class=secondary cpu_workers=2",
+    "11-19 02:06:03 completed  rc=0"
+   ],
+   "launches": 1,
+   "added": 156,
+   "job_seconds": 175.2,
+   "games_per_min": 53.4,
+   "device_counts_at_snapshot": {
+    "completed": 3600,
+    "error": 0,
+    "failed": 0,
+    "incomplete": 0,
+    "planned": 0,
+    "running": 0,
+    "total": 3600
+   },
+   "mac_counts_after": {
+    "planned": 0,
+    "running": 0,
+    "completed": 3600,
+    "incomplete": 0,
+    "failed": 0,
+    "error": 0,
+    "total": 3600
+   },
+   "integrity": "ok",
+   "complete": true,
+   "collected_files": [
+    {
+     "path": "im_job_summary.json",
+     "size": 1672,
+     "sha256": "09ebb6bfad33646e5f33f88103bca0531f890458de81cb1a59684e72d6950a5c"
+    },
+    {
+     "path": "state.sqlite",
+     "size": 30912512,
+     "sha256": "a16996b153d8000b1cf2523b7858a8544dcc15704dad66ea1375205c73cdf125"
+    }
+   ],
+   "snapshot": {
+    "sha256": "a16996b153d8000b1cf2523b7858a8544dcc15704dad66ea1375205c73cdf125",
+    "bytes": 30912512
+   },
+   "worker_stats": [
+    {
+     "ended": 1795021558,
+     "games": 77,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 4287,
+     "seconds": 173.92,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 0
+    },
+    {
+     "ended": 1795021559,
+     "games": 79,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 4288,
+     "seconds": 174.43,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 1
+    }
+   ],
+   "samples": {
+    "n": 12,
+    "active_n": 11,
+    "battery_c": {
+     "min": 23.8,
+     "max": 23.8,
+     "last": 23.8
+    },
+    "soc_c": {
+     "mean": 36.9,
+     "max": 37.5
+    },
+    "thermal_modes": [
+     "normal"
+    ],
+    "throttling_samples": 0,
+    "battery_pct": [
+     79
+    ],
+    "charging": [
+     "NOT_CHARGING"
+    ],
+    "im_cpu_cores_mean": 1.8,
+    "im_rss_mb_max": 107.6,
+    "mem_avail_mb_min": 3381,
+    "free_gb_min": 222.84,
+    "state_bytes_last": 34627432,
+    "cpufreq_capped_samples": 0
+   }
+  },
+  {
+   "job": "r002-d1-1",
+   "state_line": "r002-d1-1 r002-d1-1 on flip2: completed (desired run) rc=0 launches=1",
+   "events": [
+    "11-19 02:06:11 added",
+    "11-19 02:06:13 launch  #1 pid=5657 class=secondary cpu_workers=2",
+    "11-19 02:34:25 completed  rc=0"
+   ],
+   "launches": 1,
+   "added": 1300,
+   "job_seconds": 1684.3,
+   "games_per_min": 46.3,
+   "device_counts_at_snapshot": {
+    "completed": 1300,
+    "error": 0,
+    "failed": 0,
+    "incomplete": 0,
+    "planned": 0,
+    "running": 0,
+    "total": 1300
+   },
+   "mac_counts_after": {
+    "planned": 0,
+    "running": 0,
+    "completed": 1300,
+    "incomplete": 0,
+    "failed": 0,
+    "error": 0,
+    "total": 1300
+   },
+   "integrity": "ok",
+   "complete": true,
+   "collected_files": [
+    {
+     "path": "im_job_summary.json",
+     "size": 1684,
+     "sha256": "4297d9b58454ae5188f7abad231dc83062457e96d74442f299d27435916cc317"
+    },
+    {
+     "path": "state.sqlite",
+     "size": 11223040,
+     "sha256": "81b3ab4397df4e7b0fdb4952026f8834a1894d11a81eece10b11666d7cfcd2b5"
+    }
+   ],
+   "snapshot": {
+    "sha256": "81b3ab4397df4e7b0fdb4952026f8834a1894d11a81eece10b11666d7cfcd2b5",
+    "bytes": 11223040
+   },
+   "worker_stats": [
+    {
+     "ended": 1795023254,
+     "games": 650,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 5665,
+     "seconds": 1679.07,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 0
+    },
+    {
+     "ended": 1795023259,
+     "games": 650,
+     "harness_errors": 0,
+     "interrupted": false,
+     "pid": 5666,
+     "seconds": 1683.56,
+     "stop_reason": null,
+     "throttle_sleep_s": 0.0,
+     "worker": 1
+    }
+   ],
+   "samples": {
+    "n": 113,
+    "active_n": 112,
+    "battery_c": {
+     "min": 23.8,
+     "max": 23.8,
+     "last": 23.8
+    },
+    "soc_c": {
+     "mean": 37.0,
+     "max": 38.7
+    },
+    "thermal_modes": [
+     "normal"
+    ],
+    "throttling_samples": 0,
+    "battery_pct": [
+     79
+    ],
+    "charging": [
+     "NOT_CHARGING"
+    ],
+    "im_cpu_cores_mean": 1.96,
+    "im_rss_mb_max": 108.3,
+    "mem_avail_mb_min": 3396,
+    "free_gb_min": 222.77,
+    "state_bytes_last": 14688696,
+    "cpufreq_capped_samples": 0
+   }
+  }
+ ],
+ "total": {
+  "jobs": 6,
+  "games": 12900,
+  "job_seconds": 13126.8,
+  "games_per_min": 59.0
+ }
+}
