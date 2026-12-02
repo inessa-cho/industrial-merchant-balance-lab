@@ -79,3 +79,7 @@ python3 -m unittest discover -s tests -t tests         # 34 tests (IM_RUN_DEP_SU
 ## Open issue: ID collision
 
 `BALANCING_PROTOCOL.md` §6 calls the undefined acceptance criteria **OP-BAL-01**. The engine's open-parameter register uses OP-BAL-01 for the copper/steel directional bias. This lab follows the engine register for every OP-BAL ID. The acceptance criteria are implemented as provisional, configurable thresholds (`registry/acceptance_provisional.json`). Renaming the protocol's item, for example to `OP-ACC-01`, is a spec decision left to the owner.
+
+## License
+
+[MIT](LICENSE). Experiment records and reports in `experiments/` and `reports/` are released under the same terms. The engine and game content are licensed separately in `industrial-merchant` (code MIT; game content and artwork all rights reserved).
